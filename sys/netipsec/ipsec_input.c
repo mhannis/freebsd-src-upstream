@@ -497,6 +497,12 @@ ipsec4_common_input_cb(struct mbuf *m, struct secasvar *sav, int skip,
 	else
 		ipsec_sahtree_runlock(sahtree_tracker);
 	if (error == 0) {
+		/*
+		 * The flow ID belongs to the outer ESP packet, not the inner IP
+		 * packet. Clear it so netisr distributes SAs by their SPI.
+		 */
+		m->m_pkthdr.flowid = 0;
+		M_HASHTYPE_SET(m, M_HASHTYPE_NONE);
 		error = netisr_queue_src(isr_prot, (uintptr_t)sav->spi, m);
 		if (error) {
 			IPSEC_ISTAT(sproto, qfull);
@@ -741,6 +747,12 @@ ipsec6_common_input_cb(struct mbuf *m, struct secasvar *sav, int skip,
 		else
 			ipsec_sahtree_runlock(sahtree_tracker);
 		if (error == 0) {
+			/*
+			 * The flow ID belongs to the outer ESP packet, not the inner IP
+			 * packet. Clear it so netisr distributes SAs by their SPI.
+			 */
+			m->m_pkthdr.flowid = 0;
+			M_HASHTYPE_SET(m, M_HASHTYPE_NONE);
 			error = netisr_queue_src(isr_prot,
 			    (uintptr_t)sav->spi, m);
 			if (error) {
