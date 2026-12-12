@@ -107,7 +107,10 @@ adf_get_heartbeat_status(struct adf_accel_dev *accel_dev)
 {
 	struct icp_qat_fw_init_admin_hb_cnt *live_s, *last_s, *curr_s;
 	struct adf_hw_device_data *hw_device = accel_dev->hw_device;
-	const size_t max_aes = hw_device->get_num_aes(hw_device);
+	/* Firmware indexes heartbeat counters by physical AE number, not by
+	 * the number of enabled AEs.  A fused-off AE can leave a hole in the
+	 * mask, so the array must span its highest set bit. */
+	const size_t max_aes = flsll(hw_device->ae_mask);
 	const size_t hb_ctrs = hw_device->heartbeat_ctr_num;
 	const size_t stats_size =
 	    max_aes * hb_ctrs * sizeof(struct icp_qat_fw_init_admin_hb_cnt);
@@ -115,6 +118,10 @@ adf_get_heartbeat_status(struct adf_accel_dev *accel_dev)
 	size_t ae, thr;
 	u16 *count_s;
 	u64 ae_mask = 0;
+
+	if (max_aes == 0 ||
+	    2 * stats_size + max_aes * hb_ctrs * sizeof(u16) > PAGE_SIZE)
+		return EINVAL;
 
 	/*
 	 * Memory layout of Heartbeat
