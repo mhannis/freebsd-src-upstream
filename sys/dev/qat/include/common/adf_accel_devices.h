@@ -447,6 +447,7 @@ struct adf_hw_device_data {
 	u64 admin_ae_mask;
 	u32 service_mask;
 	u32 service_to_load_mask;
+	u32 *arb_map;
 	u32 heartbeat_ctr_num;
 	uint16_t tx_rings_mask;
 	uint8_t tx_rx_gap;
