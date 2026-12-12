@@ -19,7 +19,6 @@ static const u32 thrd_to_arb_map[ADF_C62X_MAX_ACCELENGINES] =
 
 enum { DEV_C62X_SKU_1 = 0, DEV_C62X_SKU_2 = 1 };
 
-static u32 thrd_to_arb_map_gen[ADF_C62X_MAX_ACCELENGINES] = { 0 };
 
 static struct adf_hw_device_class c62x_class = {.name = ADF_C62X_DEVICE_NAME,
 						.type = DEV_C62X,
@@ -133,6 +132,7 @@ adf_get_arbiter_mapping(struct adf_accel_dev *accel_dev,
 {
 	int i;
 	struct adf_hw_device_data *hw_device = accel_dev->hw_device;
+	u32 *thrd_to_arb_map_gen = hw_device->arb_map;
 
 	for (i = 0; i < ADF_C62X_MAX_ACCELENGINES; i++) {
 		thrd_to_arb_map_gen[i] = 0;
@@ -342,6 +342,8 @@ adf_init_hw_data_c62x(struct adf_hw_device_data *hw_data)
 	hw_data->num_accel = ADF_C62X_MAX_ACCELERATORS;
 	hw_data->num_logical_accel = 1;
 	hw_data->num_engines = ADF_C62X_MAX_ACCELENGINES;
+	hw_data->arb_map = malloc(sizeof(u32) * ADF_C62X_MAX_ACCELENGINES,
+	    M_QAT, M_WAITOK | M_ZERO);
 	hw_data->tx_rx_gap = ADF_C62X_RX_RINGS_OFFSET;
 	hw_data->tx_rings_mask = ADF_C62X_TX_RINGS_MASK;
 	hw_data->alloc_irq = adf_isr_resource_alloc;
@@ -404,5 +406,7 @@ adf_init_hw_data_c62x(struct adf_hw_device_data *hw_data)
 void
 adf_clean_hw_data_c62x(struct adf_hw_device_data *hw_data)
 {
+	free(hw_data->arb_map, M_QAT);
+	hw_data->arb_map = NULL;
 	hw_data->dev_class->instances--;
 }
