@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "sha256": "434b6d9b19aad872f34e572148445c4e6ad853668c9588b196b064f713123988",
-    "bytes": 4483
+    "sha256": "6b6e2023ddbebcc83fbfa477a663d91803cd2121c4a58c8bbf524915b3f7e8b1",
+    "bytes": 4572
   },
   {
     "path": "CHANGELOG.md",
@@ -270,9 +270,14 @@
     "bytes": 9708
   },
   {
+    "path": "reports/LINUX-INTEL-QAT-FOLLOWUP.md",
+    "sha256": "3ab1304199abbca4c04c6f59dee8fec93b959a48076cb0e5cf7ca385b9276bdb",
+    "bytes": 6633
+  },
+  {
     "path": "reports/linux-intel-source-manifest.json",
-    "sha256": "16ab4f62c1a645954bc6049575bc785c5a4a8836ad4b8435a2a8cdeed7daa0bc",
-    "bytes": 5000
+    "sha256": "a9aebf7662ab67ef1da93a15e373f4e51fab62ac590599334bd20360acf4023e",
+    "bytes": 6434
   },
   {
     "path": "tests/qat-direct-exercise15.c",

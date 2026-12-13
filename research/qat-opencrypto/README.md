@@ -19,6 +19,7 @@ its `sys/` tree is not silently replaced by these experimental source snapshots.
 * [Pending queue traffic controls](experiments/qat-pending-20261213/TRAFFIC.md)
 * [Ring-credit wake experiment](experiments/qat-pending-credits-20261213/REVIEW.md)
 * [Linux/Intel design review](reports/LINUX-INTEL-QAT-REVIEW.md)
+* [Further Linux review after physical owner tests](reports/LINUX-INTEL-QAT-FOLLOWUP.md)
 * [Exclusive-owner submission experiment](experiments/qat-pending-owner-20261213/REVIEW.md)
 * [Second physical 680 correctness results](reports/B-CORRECTNESS.md)
 * [Physical correctness tracker](reports/UNPUBLISHED-QAT-TEST-TRACKER.md)

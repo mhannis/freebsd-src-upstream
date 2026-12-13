@@ -89,5 +89,33 @@
     "path": "drivers/crypto/intel/qat/qat_4xxx/adf_4xxx_hw_data.c",
     "blob": "7d9dd44ca4777ad0b312d8a7034ec9ef2c15d3da",
     "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_4xxx/adf_4xxx_hw_data.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/qat_algs.c",
+    "blob": "2ec19104787ff0a40c9326cc9854ed23ca9b0eb8",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/qat_algs.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/adf_isr.c",
+    "blob": "0df4b398508eb4b406f7f827e9af509d369694b3",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/adf_isr.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/qat_bl.c",
+    "blob": "9b2338f58d97c43143d889ac8831db92d37ac446",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/qat_bl.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/qat_bl.h",
+    "blob": "2827d5055d3c083e54bd5b9e1886d6f9b78cce0d",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/qat_bl.h"
   }
 ]
