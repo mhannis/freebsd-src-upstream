@@ -67,6 +67,19 @@ Selector: `hw.qat_pending_enable`.
 
 A mean delivery change: -4.87%. This is within this fixture, not a comparison across different SA sets.
 
+## pending-traffic-a-forward-20261213-182043
+
+Selector: `hw.qat_pending_inline`.
+
+| Selector | A Gb/s | B Gb/s | A TCP retransmits | A p95 ms | Queue full | Retry attempts | Worker runs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 2.4998 | 2.4998 | 8 | 2.79 | 0 | 19 | 602674 |
+| 8 | 2.2208 | 2.4997 | 10 | 3.06 | 0 | 0 | 53110 |
+| 0 | 2.3721 | 2.4998 | 306 | 3.48 | 0 | 0 | 524366 |
+| 8 | 2.2247 | 2.4998 | 3 | 2.22 | 0 | 0 | 54889 |
+
+A mean delivery change: -8.75%. This is within this fixture, not a comparison across different SA sets.
+
 ## Interpretation and limits
 
 The initial 8/8 balanced-session comparison had no QAT ring/cookie/session

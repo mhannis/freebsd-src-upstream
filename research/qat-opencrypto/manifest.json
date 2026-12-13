@@ -16,8 +16,8 @@
   },
   {
     "path": "STATUS.md",
-    "sha256": "7543202cf035ec3bc59e7810355ed7f8757ca4e4638b18ed4885e8b795f4dd63",
-    "bytes": 8726
+    "sha256": "9079e892ce94be31fb36a11f4a139c17c7f4da46cf960e53342e2e96a442f974",
+    "bytes": 9265
   },
   {
     "path": "historical-patches/audit-followup-1600028/0001-qat-size-heartbeat-state-by-highest-enabled-AE-index.patch",
@@ -426,8 +426,8 @@
   },
   {
     "path": "experiments/qat-pending-owner-20261213/REVIEW.md",
-    "sha256": "f03b1ba2d107ca9b1bba6d60fc2a06864c0f617980a39361fdcf9e2446fa3ac8",
-    "bytes": 6172
+    "sha256": "d6716b067b835f4668601c2a6478a58d4435109a6b0c9b80db18627416eedeea",
+    "bytes": 6773
   },
   {
     "path": "experiments/qat-pending-owner-20261213/DIRECT-A.md",
@@ -461,13 +461,23 @@
   },
   {
     "path": "experiments/qat-pending-owner-20261213/NETWORK.md",
-    "sha256": "51d00abebf9b905777a3a3c21971cbe6c310afb73473bae865990e2ceb3b7e03",
-    "bytes": 1826
+    "sha256": "15bc5cb05d65b3cbbab3ccb85cb5933dbc11fb5bba779df670017ad951a7ab45",
+    "bytes": 2365
   },
   {
     "path": "experiments/qat-pending-owner-20261213/network-measurements.json",
     "sha256": "9350afe2ea829c147bb1a09446da71d1e3fe9ef1b5fac511fe7e5b66ac96f62d",
     "bytes": 16462
+  },
+  {
+    "path": "experiments/qat-pending-owner-20261213/PROTOCOL.md",
+    "sha256": "73d3322df5aff017c4a1a0e909c4a69b297ba32e5761cd8a796aa63ebc3ec38a",
+    "bytes": 4535
+  },
+  {
+    "path": "experiments/qat-pending-owner-20261213/INLINE.md",
+    "sha256": "dc7da7c034ca422ec05798905582811abed66c18fffed853ace0cac4367a458f",
+    "bytes": 3012
   },
   {
     "path": "experiments/qat-pending-20261213/baseline.c",
@@ -521,8 +531,8 @@
   },
   {
     "path": "experiments/qat-pending-20261213/TRAFFIC.md",
-    "sha256": "3b6181f9ab697cc1f50a03b17e11d9cffca7a8a7966307f60b4fbedabcc53e6a",
-    "bytes": 5184
+    "sha256": "2df5a3291ce20fd236e3255110bc5fa6722055dd5940a4118a30c1a20719b63d",
+    "bytes": 5729
   },
   {
     "path": "experiments/qat-pending-20261213/HARNESS-FAILURES.md",
@@ -536,8 +546,8 @@
   },
   {
     "path": "experiments/qat-pending-20261213/traffic-measurements.json",
-    "sha256": "759f7440d35055dfc53c63c350726ee7db68855b3140348e0afc947acd4275d4",
-    "bytes": 35282
+    "sha256": "4bd4cdf1ec206a6695405cf510088ef6bc4ebf6ed241c8a9a635a80eaa59745b",
+    "bytes": 43000
   },
   {
     "path": "experiments/qat-pending-credits-20261213/baseline.c",

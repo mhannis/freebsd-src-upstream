@@ -3,6 +3,17 @@
 AI-assisted experimental development, December 13, 2026. No new DCO/PR.
 No OpenCrypto modifications. Built on the retained ring-credit candidate.
 
+## Acceptance result
+
+The independent cryptographic checks passed on both 680s and the 3400.
+Direct same-candidate controls show modest 32-request gains on the 680s and
+mixed results on the 3400. These do not establish an overall IPsec gain.
+The inline drain failed the forward return control (8.75% lower A delivery)
+and is disabled. Rekey integration passed crypto/lifetime checks but produced
+bounded-queue admission drops, so the prototype has not passed zero-loss or
+production acceptance. See [INLINE.md](INLINE.md), [NETWORK.md](NETWORK.md),
+and the reproducible [test protocol](PROTOCOL.md).
+
 ## Separate controls
 
 * `hw.qat_pending_inline=0`: retain worker handoff behavior.

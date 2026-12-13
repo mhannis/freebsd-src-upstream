@@ -1522,5 +1522,329 @@
       "unchanged_a_and_b_spis": true,
       "native_backpressure": 0
     }
+  },
+  {
+    "source": "pending-traffic-a-forward-20261213-182043",
+    "trial": 1,
+    "selector": "hw.qat_pending_inline",
+    "value": 0,
+    "peer_gbps": {
+      "a": 2.4997986742172147,
+      "b": 2.4998173874090512
+    },
+    "peer_retransmits": {
+      "a": 8,
+      "b": 347
+    },
+    "a_retransmits_per_delivered_gbit": 0.10667525725853523,
+    "ping": {
+      "a": {
+        "received": 80,
+        "p50_ms": 1.28,
+        "p95_ms": 2.79,
+        "max_ms": 9.43
+      },
+      "b": {
+        "received": 80,
+        "p50_ms": 0.685,
+        "p95_ms": 1.48,
+        "max_ms": 7.3
+      }
+    },
+    "pending_delta": [
+      {
+        "admitted": 5945569,
+        "submitted": 5945569,
+        "retries": 15,
+        "full": 0,
+        "errors": 0,
+        "runs": 551740,
+        "kicks": 551731,
+        "credit_waits": 1698,
+        "inline_drains": 0,
+        "inline_requests": 0
+      },
+      {
+        "admitted": 4246773,
+        "submitted": 4246773,
+        "retries": 4,
+        "full": 0,
+        "errors": 0,
+        "runs": 50934,
+        "kicks": 50931,
+        "credit_waits": 677,
+        "inline_drains": 0,
+        "inline_requests": 0
+      }
+    ],
+    "received_gbps": 4.9996160616262655,
+    "retransmits": 355,
+    "seconds": 30,
+    "ipv4_queue_drops": 0,
+    "esp_queue_full_drops": 0,
+    "peer_counters": {
+      "11": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      },
+      "12": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      }
+    },
+    "controls": {
+      "fixed_tcp_tuples": true,
+      "unchanged_a_and_b_spis": true,
+      "native_backpressure": 0
+    }
+  },
+  {
+    "source": "pending-traffic-a-forward-20261213-182043",
+    "trial": 2,
+    "selector": "hw.qat_pending_inline",
+    "value": 8,
+    "peer_gbps": {
+      "a": 2.2207603899290635,
+      "b": 2.4997170167700045
+    },
+    "peer_retransmits": {
+      "a": 10,
+      "b": 86
+    },
+    "a_retransmits_per_delivered_gbit": 0.1500987386324829,
+    "ping": {
+      "a": {
+        "received": 80,
+        "p50_ms": 0.946,
+        "p95_ms": 3.06,
+        "max_ms": 4.88
+      },
+      "b": {
+        "received": 80,
+        "p50_ms": 0.649,
+        "p95_ms": 1.57,
+        "max_ms": 6.89
+      }
+    },
+    "pending_delta": [
+      {
+        "admitted": 5307931,
+        "submitted": 5307931,
+        "retries": 0,
+        "full": 0,
+        "errors": 0,
+        "runs": 49951,
+        "kicks": 49951,
+        "credit_waits": 0,
+        "inline_drains": 3099391,
+        "inline_requests": 1483570
+      },
+      {
+        "admitted": 3740217,
+        "submitted": 3740217,
+        "retries": 0,
+        "full": 0,
+        "errors": 0,
+        "runs": 3159,
+        "kicks": 3159,
+        "credit_waits": 0,
+        "inline_drains": 3449779,
+        "inline_requests": 200390
+      }
+    ],
+    "received_gbps": 4.720477406699068,
+    "retransmits": 96,
+    "seconds": 30,
+    "ipv4_queue_drops": 0,
+    "esp_queue_full_drops": 0,
+    "peer_counters": {
+      "11": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      },
+      "12": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      }
+    },
+    "controls": {
+      "fixed_tcp_tuples": true,
+      "unchanged_a_and_b_spis": true,
+      "native_backpressure": 0
+    }
+  },
+  {
+    "source": "pending-traffic-a-forward-20261213-182043",
+    "trial": 3,
+    "selector": "hw.qat_pending_inline",
+    "value": 0,
+    "peer_gbps": {
+      "a": 2.3720510350971145,
+      "b": 2.4998170034198055
+    },
+    "peer_retransmits": {
+      "a": 306,
+      "b": 183
+    },
+    "a_retransmits_per_delivered_gbit": 4.300076115176164,
+    "ping": {
+      "a": {
+        "received": 80,
+        "p50_ms": 1.67,
+        "p95_ms": 3.48,
+        "max_ms": 211.0
+      },
+      "b": {
+        "received": 80,
+        "p50_ms": 0.581,
+        "p95_ms": 1.22,
+        "max_ms": 1.65
+      }
+    },
+    "pending_delta": [
+      {
+        "admitted": 5609267,
+        "submitted": 5609267,
+        "retries": 0,
+        "full": 0,
+        "errors": 0,
+        "runs": 482298,
+        "kicks": 482296,
+        "credit_waits": 150,
+        "inline_drains": 0,
+        "inline_requests": 0
+      },
+      {
+        "admitted": 4056214,
+        "submitted": 4056214,
+        "retries": 0,
+        "full": 0,
+        "errors": 0,
+        "runs": 42068,
+        "kicks": 42068,
+        "credit_waits": 0,
+        "inline_drains": 0,
+        "inline_requests": 0
+      }
+    ],
+    "received_gbps": 4.87186803851692,
+    "retransmits": 489,
+    "seconds": 30,
+    "ipv4_queue_drops": 0,
+    "esp_queue_full_drops": 0,
+    "peer_counters": {
+      "11": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      },
+      "12": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      }
+    },
+    "controls": {
+      "fixed_tcp_tuples": true,
+      "unchanged_a_and_b_spis": true,
+      "native_backpressure": 0
+    }
+  },
+  {
+    "source": "pending-traffic-a-forward-20261213-182043",
+    "trial": 4,
+    "selector": "hw.qat_pending_inline",
+    "value": 8,
+    "peer_gbps": {
+      "a": 2.2246743431230365,
+      "b": 2.4998492991198233
+    },
+    "peer_retransmits": {
+      "a": 3,
+      "b": 322
+    },
+    "a_retransmits_per_delivered_gbit": 0.044950399283887214,
+    "ping": {
+      "a": {
+        "received": 80,
+        "p50_ms": 0.669,
+        "p95_ms": 2.22,
+        "max_ms": 2.58
+      },
+      "b": {
+        "received": 80,
+        "p50_ms": 0.633,
+        "p95_ms": 1.57,
+        "max_ms": 6.5
+      }
+    },
+    "pending_delta": [
+      {
+        "admitted": 5317603,
+        "submitted": 5317603,
+        "retries": 0,
+        "full": 0,
+        "errors": 0,
+        "runs": 49806,
+        "kicks": 49806,
+        "credit_waits": 0,
+        "inline_drains": 2962340,
+        "inline_requests": 1401387
+      },
+      {
+        "admitted": 3746653,
+        "submitted": 3746653,
+        "retries": 0,
+        "full": 0,
+        "errors": 0,
+        "runs": 5083,
+        "kicks": 5083,
+        "credit_waits": 0,
+        "inline_drains": 3281669,
+        "inline_requests": 338544
+      }
+    ],
+    "received_gbps": 4.724523642242859,
+    "retransmits": 325,
+    "seconds": 30,
+    "ipv4_queue_drops": 0,
+    "esp_queue_full_drops": 0,
+    "peer_counters": {
+      "11": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      },
+      "12": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      }
+    },
+    "controls": {
+      "fixed_tcp_tuples": true,
+      "unchanged_a_and_b_spis": true,
+      "native_backpressure": 0
+    }
   }
 ]

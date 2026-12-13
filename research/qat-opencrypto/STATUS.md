@@ -19,6 +19,13 @@ its ordinary compatibility baseline but regressed paced balanced delivery by
 4.87%. Those observations are not silently promoted to a general improvement.
 The current owner experiment is distinct and still needs broader acceptance,
 including reset/recovery and stronger network controls before upstream review.
+The final same-session inline0/8/0/8 control reduced A delivery by 8.75%; that
+optional path is rejected and disabled on all three lab devices. Owner mode1
+remains loaded for research, with pending/deferred work drained and all sixteen
+lab children installed. Rekey checks also recorded explicit QAT admission
+ENOBUFS drops; successful crypto/lifetime checks are not zero-loss acceptance.
+Direct mutex-omission gains used inline8 in both modes and are not measured
+performance claims for the final inline0 state. See owner INLINE/NETWORK.
 
 The following planning-state paragraph is historical, preceding A's stock-core
 boot and the new driver-only experiments:
