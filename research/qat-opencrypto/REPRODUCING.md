@@ -16,7 +16,9 @@ diffs to preserve the exact implementation that was tested.
 4. Build environment, patch ancestry, binary SHA-256, runtime selectors,
    boot environment and rollback identity.
 5. Test fixture, traffic direction, offered rate, duration, number of peers,
-   session placement, endpoint versions and unrelated settings held fixed.
+   session placement, endpoint versions, TCP tuples and unrelated settings
+   held fixed. Same IPsec SAs do not guarantee identical inner-flow RSS
+   placement when a fresh iperf run chooses new TCP ports.
 6. Same-binary old/new and return controls where feasible; correctness,
    authentication failures, dropped packets, latency, queue recovery and
    session reclamation as well as throughput.
@@ -44,6 +46,14 @@ Edge 680 peers. The generator's D-1528 host is not an IPsec peer. Sixteen
 TCP flows use iperf 3.22.1 and route MTU 1440. No production connections are
 part of these tests. Operational SSH keys, IPsec PSKs, host configurations and
 access scripts are deliberately excluded from this public archive.
+
+The later fixed-flow harness passes `--cport` to iperf and verifies the
+reported connected tuples in every trial. Timestamp-safe TIME_WAIT reuse
+is temporarily enabled only in the isolated Linux test namespace, with
+the host namespace verified unchanged and the original namespace setting
+restored afterward. Earlier ephemeral-port runs remain historical evidence
+with a flow-placement qualification; they are not silently relabelled as
+fixed-flow controls.
 
 ## Release gate
 

@@ -1,5 +1,17 @@
 # Research checkpoint history
 
+## 2026-12-13 — fixed-flow confirmation and follow-up validation
+
+* Added fixed TCP tuples to the traffic runner and verified actual sockets;
+  earlier ephemeral-port comparisons retain that explicit qualification.
+* Reproduced the blocked-scan gain with unchanged A SPIs and fixed tuples:
+  5.379/3.470/5.432/3.386 Gb/s enabled/disabled/enabled/disabled.
+* Added three further eight-child rekey cycles and asymmetric session
+  close/refill reference checks, including invalid authentication tags.
+* Located remaining reverse loss at router NIC/post-decrypt queues; neither
+  a larger queue nor completion coalescing earned a retained setting change.
+* No new kernel/module was deployed in this follow-up, and no DCO or PR added.
+
 ## 2026-12-13 — queue contention and combined acceptance
 
 * Added the four same-session blocked-queue fast-path controls, including

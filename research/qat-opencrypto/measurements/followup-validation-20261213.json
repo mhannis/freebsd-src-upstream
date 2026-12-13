@@ -1,0 +1,635 @@
+{
+  "rekey_cycles": [
+    {
+      "cycle": 0,
+      "placement_before": [
+        11,
+        5
+      ],
+      "placement_after": [
+        11,
+        5
+      ],
+      "peer_gbps": {
+        "a": 3.8481207091427923,
+        "b": 3.2025008433836026
+      },
+      "latency": {
+        "a": {
+          "received": 150,
+          "p95_ms": 7.89,
+          "max_ms": 71.7
+        },
+        "b": {
+          "received": 150,
+          "p95_ms": 9.55,
+          "max_ms": 19.1
+        }
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:38:03.577594+00:00",
+        "direction": "VM-to-680",
+        "flows": 16,
+        "seconds": 30,
+        "received_gbps": 7.050621552526393,
+        "retransmits": 12964,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0,
+        "680": {
+          "11": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          },
+          "12": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          }
+        }
+      }
+    },
+    {
+      "cycle": 1,
+      "placement_before": [
+        12,
+        12
+      ],
+      "placement_after": [
+        5,
+        11
+      ],
+      "peer_gbps": {
+        "a": 3.2474098903346733,
+        "b": 3.232178635121844
+      },
+      "latency": {
+        "a": {
+          "received": 149,
+          "p95_ms": 43.7,
+          "max_ms": 68.1
+        },
+        "b": {
+          "received": 150,
+          "p95_ms": 8.57,
+          "max_ms": 11.7
+        }
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:38:51.517581+00:00",
+        "direction": "VM-to-680",
+        "flows": 16,
+        "seconds": 30,
+        "received_gbps": 6.479588525456517,
+        "retransmits": 16767,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0,
+        "680": {
+          "11": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          },
+          "12": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          }
+        }
+      }
+    },
+    {
+      "cycle": 2,
+      "placement_before": [
+        13,
+        11
+      ],
+      "placement_after": [
+        8,
+        8
+      ],
+      "peer_gbps": {
+        "a": 3.392667227584594,
+        "b": 3.233526267487959
+      },
+      "latency": {
+        "a": {
+          "received": 150,
+          "p95_ms": 16.1,
+          "max_ms": 24.8
+        },
+        "b": {
+          "received": 150,
+          "p95_ms": 10.1,
+          "max_ms": 14.3
+        }
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:39:39.037691+00:00",
+        "direction": "VM-to-680",
+        "flows": 16,
+        "seconds": 30,
+        "received_gbps": 6.626193495072552,
+        "retransmits": 10289,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0,
+        "680": {
+          "11": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          },
+          "12": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          }
+        }
+      }
+    },
+    {
+      "cycle": 3,
+      "placement_before": [
+        12,
+        12
+      ],
+      "placement_after": [
+        10,
+        6
+      ],
+      "peer_gbps": {
+        "a": 3.6878613543595207,
+        "b": 3.2075858536970103
+      },
+      "latency": {
+        "a": {
+          "received": 150,
+          "p95_ms": 45.6,
+          "max_ms": 160.0
+        },
+        "b": {
+          "received": 150,
+          "p95_ms": 10.1,
+          "max_ms": 22.8
+        }
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:40:27.961750+00:00",
+        "direction": "VM-to-680",
+        "flows": 16,
+        "seconds": 30,
+        "received_gbps": 6.89544720805653,
+        "retransmits": 15747,
+        "ipv4_queue_drops": 521,
+        "esp_queue_full_drops": 521,
+        "680": {
+          "11": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          },
+          "12": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          }
+        }
+      }
+    }
+  ],
+  "reverse_stage_loss": [
+    {
+      "trial": 1,
+      "edge_deltas": {
+        "hw.qat_retry_enqueue": 0,
+        "hw.qat_retry_cookie": 0,
+        "hw.qat_retry_session": 0,
+        "dev.mce.0.vstats.rx_out_of_buffer": 463,
+        "dev.mce.0.vstats.tx_queue_dropped": 0,
+        "dev.mce.0.pstats.crc_align_errors": 0,
+        "dev.mce.1.vstats.rx_out_of_buffer": 0,
+        "dev.mce.1.vstats.tx_queue_dropped": 0,
+        "dev.mce.1.pstats.crc_align_errors": 0
+      },
+      "host_deltas": {
+        "Receive missed errors": 0,
+        "Receive CRC errors": 0,
+        "droppedClientRx": 0,
+        "LRO pkts rx ok": 2377083,
+        "running out of buffers": 50,
+        "# of times the 1st ring is full": 0,
+        "# of times the 2nd ring is full": 50
+      },
+      "peer_qat_retry_deltas": {
+        "a": 0,
+        "b": null
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:41:23.335005+00:00",
+        "direction": "680-to-VM",
+        "seconds": 30,
+        "received_gbps": 5.000661871756873,
+        "retransmits": 1623,
+        "ipv4_queue_drops": 1043,
+        "esp_queue_full_drops": 1042,
+        "680": {
+          "11": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          },
+          "12": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          }
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "edge_deltas": {
+        "hw.qat_retry_enqueue": 0,
+        "hw.qat_retry_cookie": 0,
+        "hw.qat_retry_session": 0,
+        "dev.mce.0.vstats.rx_out_of_buffer": 26,
+        "dev.mce.0.vstats.tx_queue_dropped": 0,
+        "dev.mce.0.pstats.crc_align_errors": 0,
+        "dev.mce.1.vstats.rx_out_of_buffer": 0,
+        "dev.mce.1.vstats.tx_queue_dropped": 0,
+        "dev.mce.1.pstats.crc_align_errors": 0
+      },
+      "host_deltas": {
+        "Receive missed errors": 0,
+        "Receive CRC errors": 0,
+        "droppedClientRx": 0,
+        "LRO pkts rx ok": 2596148,
+        "running out of buffers": 199,
+        "# of times the 1st ring is full": 0,
+        "# of times the 2nd ring is full": 199
+      },
+      "peer_qat_retry_deltas": {
+        "a": 0,
+        "b": null
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:42:42.312262+00:00",
+        "direction": "680-to-VM",
+        "seconds": 30,
+        "received_gbps": 5.000721605782109,
+        "retransmits": 1126,
+        "ipv4_queue_drops": 1061,
+        "esp_queue_full_drops": 1061,
+        "680": {
+          "11": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          },
+          "12": {
+            "net.inet.ip.intr_queue_drops": 0,
+            "dev.ix.1.mac_stats.rx_missed_packets": 0,
+            "fragmented_datagrams": 0,
+            "esp_replay_rejections": 0,
+            "esp_bad_authentication": 0
+          }
+        }
+      }
+    }
+  ],
+  "notification_interaction": {
+    "source": "a-forward-notification-max-20261213-154316",
+    "trials": [
+      {
+        "coalesce": 1,
+        "peer_gbps": {
+          "a": 3.9487440383147323,
+          "b": 3.210522205178602
+        },
+        "ping": {
+          "a": {
+            "received": 120,
+            "p50_ms": 6.62,
+            "p95_ms": 12.0,
+            "max_ms": 22.7
+          },
+          "b": {
+            "received": 119,
+            "p50_ms": 7.07,
+            "p95_ms": 12.5,
+            "max_ms": 30.9
+          }
+        },
+        "received_gbps": 7.159266243493335,
+        "retransmits": 56874,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0
+      },
+      {
+        "coalesce": 0,
+        "peer_gbps": {
+          "a": 3.882167903271957,
+          "b": 3.200211114043602
+        },
+        "ping": {
+          "a": {
+            "received": 120,
+            "p50_ms": 8.93,
+            "p95_ms": 47.6,
+            "max_ms": 709.0
+          },
+          "b": {
+            "received": 120,
+            "p50_ms": 8.14,
+            "p95_ms": 13.4,
+            "max_ms": 481.0
+          }
+        },
+        "received_gbps": 7.082379017315559,
+        "retransmits": 51948,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0
+      },
+      {
+        "coalesce": 1,
+        "peer_gbps": {
+          "a": 3.0506586573123733,
+          "b": 3.2019848300207183
+        },
+        "ping": {
+          "a": {
+            "received": 120,
+            "p50_ms": 6.27,
+            "p95_ms": 74.4,
+            "max_ms": 92.2
+          },
+          "b": {
+            "received": 118,
+            "p50_ms": 7.28,
+            "p95_ms": 9.96,
+            "max_ms": 12.6
+          }
+        },
+        "received_gbps": 6.252643487333092,
+        "retransmits": 52679,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0
+      },
+      {
+        "coalesce": 0,
+        "peer_gbps": {
+          "a": 3.7637809166647758,
+          "b": 3.2046253027748848
+        },
+        "ping": {
+          "a": {
+            "received": 120,
+            "p50_ms": 9.01,
+            "p95_ms": 66.6,
+            "max_ms": 125.0
+          },
+          "b": {
+            "received": 118,
+            "p50_ms": 7.86,
+            "p95_ms": 9.54,
+            "max_ms": 19.6
+          }
+        },
+        "received_gbps": 6.968406219439661,
+        "retransmits": 53937,
+        "ipv4_queue_drops": 127,
+        "esp_queue_full_drops": 127
+      }
+    ]
+  },
+  "placement_churn": [
+    {
+      "iteration": 1,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          16,
+          0
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 128,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 1,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          0,
+          16
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 256,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 2,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          16,
+          0
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 128,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 2,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          0,
+          16
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 256,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 3,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          16,
+          0
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 128,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 3,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          0,
+          16
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 256,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 4,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          16,
+          0
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 128,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 4,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          0,
+          16
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 256,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    }
+  ],
+  "drop_workers": [
+    {
+      "trial": 1,
+      "workers": {
+        "8": {
+          "drops": 1043,
+          "queued": 2789900,
+          "handled": 2851675
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "workers": {
+        "2": {
+          "drops": 1061,
+          "queued": 2789945,
+          "handled": 2916695
+        }
+      }
+    }
+  ]
+}

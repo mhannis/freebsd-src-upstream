@@ -1,0 +1,118 @@
+[
+  {
+    "selector": "kern.crypto.blocked_driver_fastpath",
+    "value": 1,
+    "ping": {
+      "a": {
+        "received": 120,
+        "p50_ms": 20.5,
+        "p95_ms": 23.4,
+        "max_ms": 25.0
+      },
+      "b": {
+        "received": 119,
+        "p50_ms": 7.83,
+        "p95_ms": 9.01,
+        "max_ms": 118.0
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T15:58:14.639143+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 5.379036944744795,
+      "retransmits": 21908,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  },
+  {
+    "selector": "kern.crypto.blocked_driver_fastpath",
+    "value": 0,
+    "ping": {
+      "a": {
+        "received": 120,
+        "p50_ms": 319.0,
+        "p95_ms": 392.0,
+        "max_ms": 423.0
+      },
+      "b": {
+        "received": 120,
+        "p50_ms": 7.91,
+        "p95_ms": 8.86,
+        "max_ms": 10.6
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T15:59:10.663501+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 3.470011022725214,
+      "retransmits": 8474,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  },
+  {
+    "selector": "kern.crypto.blocked_driver_fastpath",
+    "value": 1,
+    "ping": {
+      "a": {
+        "received": 120,
+        "p50_ms": 37.3,
+        "p95_ms": 46.1,
+        "max_ms": 48.0
+      },
+      "b": {
+        "received": 119,
+        "p50_ms": 7.48,
+        "p95_ms": 8.81,
+        "max_ms": 12.3
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T16:00:08.212643+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 5.4316898454578455,
+      "retransmits": 14001,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  },
+  {
+    "selector": "kern.crypto.blocked_driver_fastpath",
+    "value": 0,
+    "ping": {
+      "a": {
+        "received": 120,
+        "p50_ms": 314.0,
+        "p95_ms": 381.0,
+        "max_ms": 415.0
+      },
+      "b": {
+        "received": 120,
+        "p50_ms": 7.9,
+        "p95_ms": 8.95,
+        "max_ms": 19.0
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T16:01:05.735385+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 3.385621987007231,
+      "retransmits": 9346,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  }
+]

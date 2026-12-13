@@ -1,0 +1,118 @@
+{
+  "same_tcp_tuples": true,
+  "namespace_restored": true,
+  "trials": [
+    {
+      "limit": 1000,
+      "ping": {
+        "a": {
+          "received": 100,
+          "p50_ms": 0.391,
+          "p95_ms": 1.03,
+          "max_ms": 3.48
+        },
+        "b": {
+          "received": 100,
+          "p50_ms": 0.432,
+          "p95_ms": 1.01,
+          "max_ms": 1.84
+        }
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:54:35.320887+00:00",
+        "received_gbps": 5.00054228458071,
+        "retransmits": 337,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0,
+        "client_port_base": 42000,
+        "seconds": 30,
+        "flows": 16,
+        "target_bitrate_per_flow": 312500000
+      }
+    },
+    {
+      "limit": 2048,
+      "ping": {
+        "a": {
+          "received": 100,
+          "p50_ms": 0.366,
+          "p95_ms": 0.741,
+          "max_ms": 3.26
+        },
+        "b": {
+          "received": 100,
+          "p50_ms": 0.516,
+          "p95_ms": 0.948,
+          "max_ms": 1.65
+        }
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:55:21.435251+00:00",
+        "received_gbps": 5.000484466185791,
+        "retransmits": 0,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0,
+        "client_port_base": 42000,
+        "seconds": 30,
+        "flows": 16,
+        "target_bitrate_per_flow": 312500000
+      }
+    },
+    {
+      "limit": 1000,
+      "ping": {
+        "a": {
+          "received": 100,
+          "p50_ms": 0.573,
+          "p95_ms": 1.35,
+          "max_ms": 3.38
+        },
+        "b": {
+          "received": 100,
+          "p50_ms": 0.546,
+          "p95_ms": 1.18,
+          "max_ms": 3.96
+        }
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:56:08.770367+00:00",
+        "received_gbps": 5.00054583972717,
+        "retransmits": 0,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0,
+        "client_port_base": 42000,
+        "seconds": 30,
+        "flows": 16,
+        "target_bitrate_per_flow": 312500000
+      }
+    },
+    {
+      "limit": 2048,
+      "ping": {
+        "a": {
+          "received": 100,
+          "p50_ms": 0.43,
+          "p95_ms": 0.843,
+          "max_ms": 3.65
+        },
+        "b": {
+          "received": 100,
+          "p50_ms": 0.507,
+          "p95_ms": 1.2,
+          "max_ms": 4.43
+        }
+      },
+      "traffic": {
+        "at_utc": "2026-12-13T15:56:55.652624+00:00",
+        "received_gbps": 5.000409779209983,
+        "retransmits": 0,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0,
+        "client_port_base": 42000,
+        "seconds": 30,
+        "flows": 16,
+        "target_bitrate_per_flow": 312500000
+      }
+    }
+  ]
+}

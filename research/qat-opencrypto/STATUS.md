@@ -53,3 +53,26 @@ both directions had retransmissions; see the combined-acceptance report.
 All sixteen child SAs rekeyed successfully under a 5 Gb/s offered load and
 A's pending queues drained. Session placement changed from 8/8 to 11/5 after
 old SAs retired, so the allocation policy does not guarantee lasting balance.
+
+Follow-up: four post-rekey forward trials delivered 6.48-7.05 Gb/s aggregate,
+without the prior collapse. Reverse-stage counters demonstrated router NIC/
+post-decrypt queue loss with zero measured QAT retries and zero VM client RX
+drops in two paced trials. Completion coalescing still has no repeatable
+benefit and remains off. Asymmetric close/refill passed 30,720 independent
+AES-GCM comparisons and rejected 1,024 invalid tags, with counts draining.
+See FOLLOWUP-VALIDATION.md for limitations, ping losses and exact controls.
+
+The newer fixed-TCP-tuple confirmation reproduced the blocked-scan result:
+enabled/disabled/enabled/disabled aggregate was 5.379/3.470/5.432/3.386 Gb/s.
+A alone delivered 2.174/0.203/2.169/0.164 Gb/s; its loaded ping p95 was
+23.4/392/46.1/381 ms. A's SPIs were unchanged and all sixteen TCP tuples
+were verified. This is a same-experimental-stack comparison under deliberate
+16/0 concentration, not a stock-versus-fixed pfSense benchmark. Earlier
+comparisons above used ephemeral TCP ports and do not hold inner RSS flow
+placement constant. See reports/FIXED-FLOW-BLOCKED.md for complete limits.
+
+Fixed-flow queue-limit controls sustained 5 Gb/s with no software queue
+loss at either 1000 or 2048, providing no reason to retain a larger queue.
+This does not establish that every flow assignment is loss-free. A was
+restored to balanced 8/8 sessions, fast path enabled, and coalescing disabled;
+the router queue limit and Linux namespace settings were restored.

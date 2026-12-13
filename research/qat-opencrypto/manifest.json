@@ -1,23 +1,23 @@
 [
   {
     "path": "README.md",
-    "sha256": "9b10fbb861a7c29b61cdcd9301cdba77751828952197ec49151a786080d6a4da",
-    "bytes": 3431
+    "sha256": "6fe02008acbb4b984c7a9ab68a81075ca85808568bfbbcb997e8fdbb7dee67fe",
+    "bytes": 3635
   },
   {
     "path": "CHANGELOG.md",
-    "sha256": "946853c683306461e052ba92883fd6c3b9a4733b3689a35cabeba37f6588056f",
-    "bytes": 994
+    "sha256": "e6c2cc2219dfe5288c47a798809d9a7fe7203d26725bc67f02e5444e31d38e54",
+    "bytes": 1727
   },
   {
     "path": "REPRODUCING.md",
-    "sha256": "16bd86be062dea5cab1a00596e3f7137770b0d1c6a02f770f1916ab1e8347cd2",
-    "bytes": 3216
+    "sha256": "a35d137b99c75ac13d949833e026674568719e1610e3717a0473535b927c552c",
+    "bytes": 3806
   },
   {
     "path": "STATUS.md",
-    "sha256": "d02966ff7c8ede14bb7418bbd60a31661c7a75ce0f4ae408880b71232456e7e7",
-    "bytes": 4045
+    "sha256": "7f900d625d5a0e250c0eaccbf5aaa853745d6932c1eac1b02ba556f84087bcbf",
+    "bytes": 5538
   },
   {
     "path": "historical-patches/audit-followup-1600028/0001-qat-size-heartbeat-state-by-highest-enabled-AE-index.patch",
@@ -265,6 +265,46 @@
     "bytes": 2979
   },
   {
+    "path": "reports/FOLLOWUP-VALIDATION.md",
+    "sha256": "8b980c0670c52518c1f74b668d9e1bb16747da26b6b62e78aeb7cfbe71608a9d",
+    "bytes": 5376
+  },
+  {
+    "path": "reports/FOLLOWUP-PLAN.md",
+    "sha256": "eb83df79e521cb95f2bee5840813d79df3f33f781318f2a7ec67a9c5122c03e7",
+    "bytes": 2261
+  },
+  {
+    "path": "measurements/followup-validation-20261213.json",
+    "sha256": "e7653cc2d0c18bcc4b6e178ca971910b2d667d5c710ff5c63a47c2fef2103bad",
+    "bytes": 14603
+  },
+  {
+    "path": "reports/FIXED-FLOW-CONTROLS.md",
+    "sha256": "fcdee3b9ee1912b99df58af8829a5619a7bf3feb16734e58979b3675eb068a25",
+    "bytes": 2222
+  },
+  {
+    "path": "measurements/fixed-queue-20261213.json",
+    "sha256": "02a3340169c48e1c498896fa31a30286dc626d8734d7832cfe34772160a40ff5",
+    "bytes": 2722
+  },
+  {
+    "path": "reports/FIXED-FLOW-BLOCKED.md",
+    "sha256": "a6ae9eaf72ec91517088c57e316dc61a6eaf97fffa67d509edd62a4f7eb0c377",
+    "bytes": 2280
+  },
+  {
+    "path": "measurements/fixed-blocked-20261213.json",
+    "sha256": "630e9d9dbb97e5a9d0db6b852079af0f19bb18c45967bf8de9df87138f0e4bdf",
+    "bytes": 2308
+  },
+  {
+    "path": "tests/iperf_namespace_runner.py",
+    "sha256": "cb3930fdab014cc45142a937b056bcb4852bd47949ab3de87612dd0711d8e951",
+    "bytes": 3597
+  },
+  {
     "path": "measurements/balanced-blocked-rekey-20261213-152842.json",
     "sha256": "7cfade67b429824ac5a83967ae3813888669cc67c9ca7159ac3e12c82eb0fe6d",
     "bytes": 743
@@ -490,8 +530,18 @@
     "bytes": 2570
   },
   {
+    "path": "measurements/a-forward-notification-max-20261213-154316.json",
+    "sha256": "ff62bf65f2798432650ef715e2dca3aa6a8ab5ffe3ae148d4d81974faad086c7",
+    "bytes": 2554
+  },
+  {
     "path": "measurements/a-forward-blocked-max-20261213-151807.json",
     "sha256": "6be01593d01c2766732d547d1da79bac0ca59f0b298a307c5b7f3b810b23f053",
+    "bytes": 2608
+  },
+  {
+    "path": "measurements/a-forward-blocked-max-20261213-155719.json",
+    "sha256": "89ba75c1430b6e63300ec09a60ebfa6cce6c158c831a202ad0a2ecf50babc633",
     "bytes": 2608
   },
   {
