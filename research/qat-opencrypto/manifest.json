@@ -995,6 +995,16 @@
     "bytes": 4096
   },
   {
+    "path": "reports/LINUX-QAT-LEGACY-COMPLETION-COMPARISON.md",
+    "sha256": "3ffe2a9c8dd4c09b01272ff332064bd369cd75e099b47da1dfb366acb5d1eb5b",
+    "bytes": 9107
+  },
+  {
+    "path": "measurements/linux-qat-legacy-4.28-provenance.json",
+    "sha256": "903e4e682b3d7456e52cd8eed3fed5e2415ddebf9f403e0ee9e08a95ae844127",
+    "bytes": 9654
+  },
+  {
     "path": "reports/QAT-CPU-BANK-ALLOCATION.md",
     "sha256": "11bd2b80e8ee65afa5156a2688a2c63776b97e6e13e853bfa4d53dd7dab6c139",
     "bytes": 10040

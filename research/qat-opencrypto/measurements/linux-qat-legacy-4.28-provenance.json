@@ -1,0 +1,222 @@
+{
+  "url": "https://downloadmirror.intel.com/852035/QAT.L.4.28.0-00004.tar.gz",
+  "sha256": "0ac77429774c6571cff48cc6ddb0d1a44b2696612ddc89e9f5c563d0350eb716",
+  "files": [
+    {
+      "path": "quickassist/lookaside/access_layer/src/common/crypto/sym/lac_sym_dp.c",
+      "sha256": "a378d1f8e2f258cb3f7e279d79c10eaed01866fafcbad2b86b63bd96e27b4561"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_cfg.c",
+      "sha256": "683c5a9eb38265aacb96a0a49800a90ebc82c1acb51120dff6b475568e1acb06"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_cfg_bundle.c",
+      "sha256": "77b970a9aae14b128abbf33ad79584d8d6c422b5f16c57a4d9160934bfcd32fc"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_cfg_common.h",
+      "sha256": "40634bef2d7a347a388720a0e7d9b1b1c4706310fcf2dbb1c222707e73b0001f"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_cfg_device.c",
+      "sha256": "11ae55239701b2dcc112526dadf5237a51676e661c42695687a4a8a9636197f3"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_cfg_section.c",
+      "sha256": "034b90e7441956bdab2b87c9ac65deb2b34f6e686af7b51fa5d31059a1c30a47"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_cfg_strings.h",
+      "sha256": "f7a0ad24c5424209b1c96e12edfa3402754d45cc784a9c2b3b9fb840e2847562"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_isr.c",
+      "sha256": "55acc2667e575cb09a6a598ab931455d50d777a1c5798418f9dad9037b209262"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_transport.c",
+      "sha256": "3d62446a0a930b40f1ca3adb028a43422ae9bfb2785bf82a0c8c5118e27bff02"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/adf_transport_access_macros.h",
+      "sha256": "5fcf65c77e93c14edbe577b61ed87df575b84838af363cbdadb0e1a06a912ea1"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/qat_algs.c",
+      "sha256": "bc29311fff129038a1a68fca21d027ccae1e9ad009b94f791315e93278707819"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/qat_algs_send.c",
+      "sha256": "c37b3139ac5657e03b4f610bb2d3d803ef9b59561c359ecb30a7c344d704b704"
+    },
+    {
+      "path": "quickassist/qat/drivers/crypto/qat/qat_common/qat_crypto.c",
+      "sha256": "34d07695ede5eaa1beeb89bce2f8b09f5473fc1162b876f5809b515955c79482"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxx_dev0.conf",
+      "sha256": "9dcf49a6fe8e84baec1433b733d3026c8573b5fcb0fe69f69830275bfb919a71"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxx_dev0.conf.dc",
+      "sha256": "0784cccd4267b72ca7d1d47382d8ddc941f88358ecb2ec3fe3d2c7f4575550d2"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxx_dev0.conf.dc.km",
+      "sha256": "85d66244692876b13fdc875432675318c45ec74e9eaa09bfa28a332671998889"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxx_dev0.conf.dc.sym",
+      "sha256": "9630577ba66c06c438b79c7150dc9aab4c2b33c919ab102a6094f88314a9944c"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxx_dev0.conf.dc.sym.km",
+      "sha256": "118e498d09e84a28390df18eb1cffc0c43741207a02e8b412926386dd841986f"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxx_dev0.conf.km",
+      "sha256": "b78439dca5cb8cc1a47b86b07aa4123df7eca4d5b0f31f307c15781a042db29f"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxxpf_dev0.conf",
+      "sha256": "6ca788009417a591ee67dea3837565b2c26917fe342cdfa37d95525e5390737c"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxxvf_dev0.conf.dc.sym.vm",
+      "sha256": "16070d3bd8032cd83ec340c7ce5d645a465f4ec8d48da69de0fe45a89f9bdc71"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxxvf_dev0.conf.dc.sym.vm.km",
+      "sha256": "b2ea71e9329bbb2a01481079c61aae538b5e1b0dbdc3682bb27270ac8b89531c"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxxvf_dev0.conf.dc.vm",
+      "sha256": "8a0afbf60a331c1c23b4d5be63ddee2c7c3b995f30a74bc5be3962b78812f137"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxxvf_dev0.conf.dc.vm.km",
+      "sha256": "e44cc5a8f2e7d07a2809cb6bdfe969917120f6b323f08789475bc4537ecdd206"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxxvf_dev0.conf.vm",
+      "sha256": "06b194fd1008ef38264d777eaa2ea66bad3b0b01b6456c1f00f01206cb204e38"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c3xxxvf_dev0.conf.vm.km",
+      "sha256": "4494f6c78c7f74f982eeeeee0478ed25f7efd6e2a94ac8db663c9370f6b7d236"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev0.conf",
+      "sha256": "1f034c713f45ed32b6bbcd273bad619ef9d9872c3b4dbd9e898390f4460eddf1"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev0.conf.dc",
+      "sha256": "18c503b141c01c5f603a01a1322fb4093eee03f9d3630cae652aff6fbcf1a9a4"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev0.conf.dc.km",
+      "sha256": "62da7d7a040e1e1fbda1aebe36895dcc2893b512b58396c51da660dcd934e205"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev0.conf.dc.sym",
+      "sha256": "677d1092397e83eaa1bc9491ecdf755811f5b9b60184dbd3600bec61965c8959"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev0.conf.dc.sym.km",
+      "sha256": "e0f43982bf28b8002a2a17b7c1478e95c94fbf5babfc94a529cf24064d6f4214"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev0.conf.km",
+      "sha256": "2ba02f0ac6e945317ff28008df76d6439946b7825e2516272d8f52f00cb2a79d"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev0.conf.xen",
+      "sha256": "75ce32d8e12f1235bdf8257a5bf07af7f1471fbaa4fd552103afdade0c0f9943"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev1.conf",
+      "sha256": "1f034c713f45ed32b6bbcd273bad619ef9d9872c3b4dbd9e898390f4460eddf1"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev1.conf.dc",
+      "sha256": "18c503b141c01c5f603a01a1322fb4093eee03f9d3630cae652aff6fbcf1a9a4"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev1.conf.dc.km",
+      "sha256": "bc5ae77fc4042b1520cac9f2a886488453c44154d6464523ac04d8c87b46ab47"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev1.conf.dc.sym",
+      "sha256": "a839e9b5a35661675d008f32cc7291c33cc5ffb985be5b010ae436bab492b6f6"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev1.conf.dc.sym.km",
+      "sha256": "655740153ceac3fefa1719c19492d5121a839d5cfb27bb228d84c3a4dd858b75"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev1.conf.km",
+      "sha256": "2ba02f0ac6e945317ff28008df76d6439946b7825e2516272d8f52f00cb2a79d"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev1.conf.xen",
+      "sha256": "75ce32d8e12f1235bdf8257a5bf07af7f1471fbaa4fd552103afdade0c0f9943"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev2.conf",
+      "sha256": "1f034c713f45ed32b6bbcd273bad619ef9d9872c3b4dbd9e898390f4460eddf1"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev2.conf.dc",
+      "sha256": "18c503b141c01c5f603a01a1322fb4093eee03f9d3630cae652aff6fbcf1a9a4"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev2.conf.dc.km",
+      "sha256": "bc5ae77fc4042b1520cac9f2a886488453c44154d6464523ac04d8c87b46ab47"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev2.conf.dc.sym",
+      "sha256": "a839e9b5a35661675d008f32cc7291c33cc5ffb985be5b010ae436bab492b6f6"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev2.conf.dc.sym.km",
+      "sha256": "655740153ceac3fefa1719c19492d5121a839d5cfb27bb228d84c3a4dd858b75"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev2.conf.km",
+      "sha256": "2ba02f0ac6e945317ff28008df76d6439946b7825e2516272d8f52f00cb2a79d"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xx_dev2.conf.xen",
+      "sha256": "75ce32d8e12f1235bdf8257a5bf07af7f1471fbaa4fd552103afdade0c0f9943"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xxpf_dev0.conf",
+      "sha256": "0988dcb119ac8c9cede3de67436e37acca3a0f6869f4450762d9e308e7a271cc"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xxvf_dev0.conf.dc.sym.vm",
+      "sha256": "16070d3bd8032cd83ec340c7ce5d645a465f4ec8d48da69de0fe45a89f9bdc71"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xxvf_dev0.conf.dc.sym.vm.km",
+      "sha256": "34241d4fa5887e7b132027dbc10f79dde6484e614a76ca86c76a57405f1b3f94"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xxvf_dev0.conf.dc.vm",
+      "sha256": "8a0afbf60a331c1c23b4d5be63ddee2c7c3b995f30a74bc5be3962b78812f137"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xxvf_dev0.conf.dc.vm.km",
+      "sha256": "e44cc5a8f2e7d07a2809cb6bdfe969917120f6b323f08789475bc4537ecdd206"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xxvf_dev0.conf.vm",
+      "sha256": "06b194fd1008ef38264d777eaa2ea66bad3b0b01b6456c1f00f01206cb204e38"
+    },
+    {
+      "path": "quickassist/utilities/adf_ctl/conf_files/c6xxvf_dev0.conf.vm.km",
+      "sha256": "e9ba980e0a65d871b70af40bed104173811adacb3b7a96bc81f521bd525603d1"
+    }
+  ]
+}
