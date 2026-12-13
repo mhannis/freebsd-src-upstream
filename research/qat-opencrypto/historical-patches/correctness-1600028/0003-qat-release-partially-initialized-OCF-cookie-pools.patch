@@ -1,0 +1,66 @@
+From e8840bf37f62b9ad8eb48f5f9ea387cce7d8fbf9 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 23:46:09 -0500
+Subject: [PATCH 03/16] qat: release partially initialized OCF cookie pools
+
+---
+ sys/dev/qat/qat/qat_ocf.c          | 4 ++++
+ sys/dev/qat/qat/qat_ocf_mem_pool.c | 8 +++++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 74f113e46..36446f059 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -1035,6 +1035,7 @@ qat_ocf_start_instances(struct qat_ocf_softc *qat_softc, device_t dev)
+ 
+ 	for (i = 0; i < numInstances; i++) {
+ 		struct qat_ocf_instance *qat_ocf_instance;
++		bool pool_initialized = false;
+ 
+ 		cyInstHandle = cyInstHandles[i];
+ 		if (!cyInstHandle)
+@@ -1077,6 +1078,7 @@ qat_ocf_start_instances(struct qat_ocf_softc *qat_softc, device_t dev)
+ 				      "unable to create cookie pool\n");
+ 			goto fail;
+ 		}
++		pool_initialized = true;
+ 
+ 		/* Disable forcing HW MAC validation for AEAD */
+ 		status = icp_sal_setForceAEADMACVerify(cyInstHandle, CPA_FALSE);
+@@ -1092,6 +1094,8 @@ qat_ocf_start_instances(struct qat_ocf_softc *qat_softc, device_t dev)
+ 		startedInstances++;
+ 		continue;
+ 	fail:
++		if (pool_initialized)
++			qat_ocf_cookie_pool_deinit(qat_ocf_instance);
+ 		mtx_destroy(&qat_ocf_instance->cyInstMtx);
+ 
+ 		/* Stop instance */
+diff --git a/sys/dev/qat/qat/qat_ocf_mem_pool.c b/sys/dev/qat/qat/qat_ocf_mem_pool.c
+index 2a160e239..cec5b0dbe 100644
+--- a/sys/dev/qat/qat/qat_ocf_mem_pool.c
++++ b/sys/dev/qat/qat/qat_ocf_mem_pool.c
+@@ -287,8 +287,11 @@ qat_ocf_dma_tag_and_map(device_t dev,
+ 	error = bus_dmamap_create(dma_mem->dma_tag,
+ 				  BUS_DMA_COHERENT,
+ 				  &dma_mem->dma_map);
+-	if (error != 0)
++	if (error != 0) {
++		bus_dma_tag_destroy(dma_mem->dma_tag);
++		dma_mem->dma_tag = NULL;
+ 		return error;
++	}
+ 
+ 	return 0;
+ }
+@@ -489,6 +492,9 @@ qat_ocf_cookie_pool_init(struct qat_ocf_instance *instance, device_t dev)
+ 		instance->free_cookie_ptr++;
+ 	}
+ 
++	if (error != 0)
++		qat_ocf_cookie_pool_deinit(instance);
++
+ 	return error;
+ }
+ 

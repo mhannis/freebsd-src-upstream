@@ -1,0 +1,67 @@
+From 41a46d331fc82f9481466883701e6c044bd9b0ce Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 02:25:18 -0500
+Subject: [PATCH 6/6] qat: apply experimental settings to active symmetric path
+ and log hardware timer
+
+---
+ sys/dev/qat/qat_common/adf_cfg_section.c | 15 ++++++++++++---
+ sys/dev/qat/qat_common/adf_transport.c   |  4 ++++
+ 2 files changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/sys/dev/qat/qat_common/adf_cfg_section.c b/sys/dev/qat/qat_common/adf_cfg_section.c
+index b318929d2..737f9cd60 100644
+--- a/sys/dev/qat/qat_common/adf_cfg_section.c
++++ b/sys/dev/qat/qat_common/adf_cfg_section.c
+@@ -265,7 +265,9 @@ adf_cfg_add_cy_inst_info(struct adf_accel_dev *accel_dev,
+ 	    accel_dev, derived_sec, key, (void *)&asym_req, ADF_DEC);
+ 
+ 	strlcpy(key, ADF_CY_RING_SYM_SIZE, ADF_CFG_MAX_KEY_LEN_IN_BYTES);
+-	if (adf_cfg_set_value(accel_dev, ADF_GENERAL_SEC, key, &sym_req))
++	if (qat_sym_ring_depth != ADF_CFG_DEF_CY_RING_SYM_SIZE)
++		sym_req = qat_sym_ring_depth;
++	else if (adf_cfg_set_value(accel_dev, ADF_GENERAL_SEC, key, &sym_req))
+ 		sym_req = qat_sym_ring_depth;
+ 
+ 	snprintf(key,
+@@ -419,8 +421,13 @@ adf_cfg_add_sym_inst_info(struct adf_accel_dev *accel_dev,
+ 	    accel_dev, derived_sec, key, (void *)&ring_number, ADF_DEC);
+ 
+ 	strlcpy(key, ADF_CY_RING_SYM_SIZE, ADF_CFG_MAX_KEY_LEN_IN_BYTES);
+-	if (adf_cfg_set_value(accel_dev, ADF_GENERAL_SEC, key, &sym_req))
++	if (qat_sym_ring_depth != ADF_CFG_DEF_CY_RING_SYM_SIZE)
++		sym_req = qat_sym_ring_depth;
++	else if (adf_cfg_set_value(accel_dev, ADF_GENERAL_SEC, key, &sym_req))
+ 		sym_req = ADF_CFG_DEF_CY_RING_SYM_SIZE;
++	if (inst_index == 0)
++		device_printf(GET_DEV(accel_dev),
++		    "QAT symmetric ring depth %lu requests\n", sym_req);
+ 
+ 	snprintf(key,
+ 		 ADF_CFG_MAX_KEY_LEN_IN_BYTES,
+@@ -991,7 +998,9 @@ adf_cfg_create_accel_section(struct adf_accel_dev *accel_dev,
+ 		accel_coales = ADF_CFG_ACCEL_DEF_COALES;
+ 
+ 	strlcpy(key, ADF_ETRMGR_COALESCE_TIMER, ADF_CFG_MAX_KEY_LEN_IN_BYTES);
+-	if (adf_cfg_set_value(
++	if (qat_irq_coalesce_ns != ADF_CFG_ACCEL_DEF_COALES_TIMER)
++		accel_coales_timer = qat_irq_coalesce_ns;
++	else if (adf_cfg_set_value(
+ 		accel_dev, ADF_GENERAL_SEC, key, &accel_coales_timer))
+ 		accel_coales_timer = qat_irq_coalesce_ns;
+ 
+diff --git a/sys/dev/qat/qat_common/adf_transport.c b/sys/dev/qat/qat_common/adf_transport.c
+index b0bbb9af8..97a5ef46d 100644
+--- a/sys/dev/qat/qat_common/adf_transport.c
++++ b/sys/dev/qat/qat_common/adf_transport.c
+@@ -608,6 +608,10 @@ adf_init_bank(struct adf_accel_dev *accel_dev,
+ 		adf_get_coalesc_timer(bank, "Accelerator0", bank_num);
+ 	else
+ 		bank->irq_coalesc_timer = ADF_COALESCING_MIN_TIME;
++	if (bank_num == 0)
++		device_printf(GET_DEV(accel_dev),
++		    "QAT IRQ coalescing enabled %u, timer %u hardware ticks\n",
++		    coalesc_enabled, bank->irq_coalesc_timer);
+ 
+ 	for (i = 0; i < num_rings_per_bank; i++) {
+ 		csr_ops->write_csr_ring_config(csr_addr, bank_num, i, 0);

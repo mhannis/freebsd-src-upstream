@@ -1,0 +1,120 @@
+From a503934b76209d2733a6683f381c6f61c4f910a2 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:26:27 -0500
+Subject: [PATCH 1/6] qat: expose per-instance OCF submission and resource
+ counters
+
+---
+ sys/dev/qat/include/qat_ocf_mem_pool.h |  5 +++
+ sys/dev/qat/qat/qat_ocf.c              | 47 ++++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+
+diff --git a/sys/dev/qat/include/qat_ocf_mem_pool.h b/sys/dev/qat/include/qat_ocf_mem_pool.h
+index 75e7b627f..4e09e18fd 100644
+--- a/sys/dev/qat/include/qat_ocf_mem_pool.h
++++ b/sys/dev/qat/include/qat_ocf_mem_pool.h
+@@ -109,6 +109,11 @@ struct qat_ocf_instance {
+ 	int free_cookie_ptr;
+ 	struct mtx cookie_pool_mtx;
+ 	int32_t driver_id;
++	uint64_t submitted;
++	uint64_t completed;
++	uint64_t doorbells;
++	uint64_t enqueue_retries;
++	uint64_t cookie_misses;
+ };
+ 
+ /* Init/deinit */
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 55460f1f0..7feb9ee56 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -12,6 +12,7 @@
+ #include <sys/sysctl.h>
+ #include <sys/sx.h>
+ #include <sys/taskqueue.h>
++#include <sys/sbuf.h>
+ 
+ /* Cryptodev headers */
+ #include <opencrypto/cryptodev.h>
+@@ -100,6 +101,7 @@ symDpCallback(CpaCySymDpOpData *pOpData,
+ 
+ 	qat_dsession = crypto_get_driver_session(crp->crp_session);
+ 	qat_instance = qat_dsession->qatInstance;
++	atomic_add_64(&qat_instance->completed, 1);
+ 
+ 	status = qat_ocf_cookie_dma_post_sync(crp, pOpData);
+ 	if (CPA_STATUS_SUCCESS != status) {
+@@ -937,6 +939,7 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 
+ 	status = qat_ocf_cookie_alloc(qat_instance, &qat_cookie);
+ 	if (CPA_STATUS_SUCCESS != status) {
++		atomic_add_64(&qat_instance->cookie_misses, 1);
+ 		rc = EAGAIN;
+ 		goto fail;
+ 	}
+@@ -1001,6 +1004,12 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 	}
+ 	pOpData->sessionCtx = qat_session->sessionCtx;
+ 	status = cpaCySymDpEnqueueOp(pOpData, CPA_TRUE);
++	if (status == CPA_STATUS_SUCCESS) {
++		qat_instance->submitted++;
++		qat_instance->doorbells++;
++	} else if (status == CPA_STATUS_RETRY) {
++		qat_instance->enqueue_retries++;
++	}
+ 	mtx_unlock(&qat_instance->cyInstMtx);
+ 	if (CPA_STATUS_SUCCESS != status) {
+ 		if (CPA_STATUS_RETRY == status) {
+@@ -1288,6 +1297,40 @@ qat_ocf_init(struct qat_ocf_softc *qat_softc)
+ 	return ENXIO;
+ }
+ 
++static int
++qat_ocf_stats(SYSCTL_HANDLER_ARGS)
++{
++	struct qat_ocf_softc *sc = arg1;
++	struct sbuf sb;
++	int error, i, free_cookies;
++
++	sbuf_new_for_sysctl(&sb, NULL, 256, req);
++	sx_slock(&sc->control_sx);
++	for (i = 0; i < sc->numCyInstances; i++) {
++		struct qat_ocf_instance *instance = &sc->cyInstHandles[i];
++		uint64_t submitted, completed, doorbells, retries, misses;
++		mtx_lock(&instance->cyInstMtx);
++		mtx_lock(&instance->cookie_pool_mtx);
++		free_cookies = instance->free_cookie_ptr;
++		mtx_unlock(&instance->cookie_pool_mtx);
++		submitted = instance->submitted;
++		completed = atomic_load_64(&instance->completed);
++		doorbells = instance->doorbells;
++		retries = instance->enqueue_retries;
++		misses = atomic_load_64(&instance->cookie_misses);
++		mtx_unlock(&instance->cyInstMtx);
++		sbuf_printf(&sb, "\ninstance=%d submitted=%ju completed=%ju "
++		    "doorbells=%ju retries=%ju cookie_misses=%ju free_cookies=%d",
++		    i, (uintmax_t)submitted, (uintmax_t)completed,
++		    (uintmax_t)doorbells, (uintmax_t)retries, (uintmax_t)misses,
++		    free_cookies);
++	}
++	sx_sunlock(&sc->control_sx);
++	error = sbuf_finish(&sb);
++	sbuf_delete(&sb);
++	return error;
++}
++
+ static int qat_ocf_sysctl_handle(SYSCTL_HANDLER_ARGS)
+ {
+ 	struct qat_ocf_softc *qat_softc = NULL;
+@@ -1333,6 +1376,10 @@ qat_ocf_attach(device_t dev)
+ 	qat_softc->enabled = 1;
+ 	mtx_init(&qat_softc->state_mtx, "QAT OCF state", NULL, MTX_DEF);
+ 	sx_init(&qat_softc->control_sx, "QAT OCF control");
++	SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
++	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
++	    "stats", CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_MPSAFE,
++	    qat_softc, 0, qat_ocf_stats, "A", "Per-instance QAT OCF statistics");
+ 	STAILQ_INIT(&qat_softc->retired);
+ 	TIMEOUT_TASK_INIT(taskqueue_thread, &qat_softc->reclaim_task, 0,
+ 	    qat_ocf_reclaim, qat_softc);

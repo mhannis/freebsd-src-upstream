@@ -1,0 +1,84 @@
+From 8425e0d27cf91d27075dd44837365086b4a8b895 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 23:52:37 -0500
+Subject: [PATCH 8/9] qat: reject failed cookie DMA address mappings
+
+---
+ sys/dev/qat/qat/qat_ocf_mem_pool.c | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
+
+diff --git a/sys/dev/qat/qat/qat_ocf_mem_pool.c b/sys/dev/qat/qat/qat_ocf_mem_pool.c
+index b82ce41..6224f0b 100644
+--- a/sys/dev/qat/qat/qat_ocf_mem_pool.c
++++ b/sys/dev/qat/qat/qat_ocf_mem_pool.c
+@@ -19,16 +19,26 @@
+ #include "cpa.h"
+ 
+ /* Private functions */
++struct qat_ocf_alloc_cb_arg {
++	struct qat_ocf_dma_mem *dma_mem;
++	int error;
++	bool mapped;
++};
++
+ static void
+ qat_ocf_alloc_single_cb(void *arg, bus_dma_segment_t *segs, int nseg, int error)
+ {
+-	struct qat_ocf_dma_mem *dma_mem;
++	struct qat_ocf_alloc_cb_arg *result = arg;
+ 
++	result->error = error;
+ 	if (error != 0)
+ 		return;
+-
+-	dma_mem = arg;
+-	dma_mem->dma_seg = segs[0];
++	result->mapped = true;
++	if (nseg != 1) {
++		result->error = EFBIG;
++		return;
++	}
++	result->dma_mem->dma_seg = segs[0];
+ }
+ 
+ static int
+@@ -194,6 +204,10 @@ qat_ocf_alloc_dma_mem(device_t dev,
+ 		      bus_size_t alignment)
+ {
+ 	int error;
++	struct qat_ocf_alloc_cb_arg cb_arg = {
++		.dma_mem = dma_mem,
++		.error = EIO,
++	};
+ 
+ 	error = bus_dma_tag_create(bus_get_dma_tag(dev),
+ 				   alignment,
+@@ -233,8 +247,10 @@ qat_ocf_alloc_dma_mem(device_t dev,
+ 				dma_mem->dma_vaddr,
+ 				size,
+ 				qat_ocf_alloc_single_cb,
+-				dma_mem,
++				&cb_arg,
+ 				BUS_DMA_NOWAIT);
++	if (error == 0)
++		error = cb_arg.error;
+ 	if (error) {
+ 		device_printf(dev,
+ 			      "couldn't load dmamem map, error = %d\n",
+@@ -244,9 +260,13 @@ qat_ocf_alloc_dma_mem(device_t dev,
+ 
+ 	return 0;
+ fail_1:
++	if (cb_arg.mapped)
++		bus_dmamap_unload(dma_mem->dma_tag, dma_mem->dma_map);
+ 	bus_dmamem_free(dma_mem->dma_tag, dma_mem->dma_vaddr, dma_mem->dma_map);
++	dma_mem->dma_vaddr = NULL;
+ fail_0:
+ 	bus_dma_tag_destroy(dma_mem->dma_tag);
++	dma_mem->dma_tag = NULL;
+ 
+ 	return error;
+ }
+-- 
+2.45.0.windows.1
+

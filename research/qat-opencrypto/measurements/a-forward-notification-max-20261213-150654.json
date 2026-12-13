@@ -1,0 +1,118 @@
+[
+  {
+    "selector": "hw.qat_retry_coalesce",
+    "value": 1,
+    "ping": {
+      "a": {
+        "received": 120,
+        "p50_ms": 2349.0,
+        "p95_ms": 4470.0,
+        "max_ms": 4830.0
+      },
+      "b": {
+        "received": 120,
+        "p50_ms": 7.63,
+        "p95_ms": 8.94,
+        "max_ms": 43.5
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T15:07:49.116191+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 3.322641285448821,
+      "retransmits": 2911,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  },
+  {
+    "selector": "hw.qat_retry_coalesce",
+    "value": 0,
+    "ping": {
+      "a": {
+        "received": 120,
+        "p50_ms": 944.0,
+        "p95_ms": 2224.0,
+        "max_ms": 2648.0
+      },
+      "b": {
+        "received": 119,
+        "p50_ms": 8.14,
+        "p95_ms": 11.2,
+        "max_ms": 15.4
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T15:08:46.561062+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 3.3214818742656185,
+      "retransmits": 2576,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  },
+  {
+    "selector": "hw.qat_retry_coalesce",
+    "value": 1,
+    "ping": {
+      "a": {
+        "received": 120,
+        "p50_ms": 1764.0,
+        "p95_ms": 3652.0,
+        "max_ms": 4148.0
+      },
+      "b": {
+        "received": 119,
+        "p50_ms": 8.18,
+        "p95_ms": 8.88,
+        "max_ms": 38.5
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T15:09:44.777961+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 3.3128183074514146,
+      "retransmits": 2708,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  },
+  {
+    "selector": "hw.qat_retry_coalesce",
+    "value": 0,
+    "ping": {
+      "a": {
+        "received": 120,
+        "p50_ms": 2917.0,
+        "p95_ms": 6080.0,
+        "max_ms": 6591.0
+      },
+      "b": {
+        "received": 119,
+        "p50_ms": 8.18,
+        "p95_ms": 8.74,
+        "max_ms": 177.0
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T15:10:42.730812+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 3.3128666240292546,
+      "retransmits": 1741,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  }
+]

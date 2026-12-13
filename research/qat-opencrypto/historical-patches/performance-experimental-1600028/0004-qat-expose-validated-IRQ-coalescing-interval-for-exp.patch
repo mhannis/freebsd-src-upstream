@@ -1,0 +1,54 @@
+From 3358db35ff969f7cc0bc743065a868f076e302a8 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 02:14:39 -0500
+Subject: [PATCH 4/6] qat: expose validated IRQ coalescing interval for
+ experiments
+
+---
+ sys/dev/qat/qat_common/adf_cfg_section.c | 26 +++++++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
+
+diff --git a/sys/dev/qat/qat_common/adf_cfg_section.c b/sys/dev/qat/qat_common/adf_cfg_section.c
+index 003cab517..c9a6dbdb7 100644
+--- a/sys/dev/qat/qat_common/adf_cfg_section.c
++++ b/sys/dev/qat/qat_common/adf_cfg_section.c
+@@ -3,6 +3,30 @@
+ #include "adf_cfg_instance.h"
+ #include "adf_cfg_device.h"
+ #include "adf_cfg_section.h"
++#include <sys/sysctl.h>
++
++static int qat_irq_coalesce_ns = ADF_CFG_ACCEL_DEF_COALES_TIMER;
++
++static int
++qat_coalesce_tuning(SYSCTL_HANDLER_ARGS)
++{
++	int value, error;
++
++	value = qat_irq_coalesce_ns;
++	error = sysctl_handle_int(oidp, &value, 0, req);
++	if (error != 0 || req->newptr == NULL)
++		return error;
++	if (value != 2000 && value != 5000 && value != 10000 &&
++	    value != 20000 && value != 50000)
++		return EINVAL;
++	qat_irq_coalesce_ns = value;
++	return 0;
++}
++
++SYSCTL_PROC(_hw, OID_AUTO, qat_irq_coalesce_ns,
++    CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_MPSAFE, NULL, 0,
++    qat_coalesce_tuning, "I",
++    "QAT IRQ coalescing nanoseconds for next device startup");
+ 
+ static bool
+ adf_cfg_is_svc_enabled(struct adf_accel_dev *accel_dev, const u8 svc)
+@@ -948,7 +972,7 @@ adf_cfg_create_accel_section(struct adf_accel_dev *accel_dev,
+ 	strlcpy(key, ADF_ETRMGR_COALESCE_TIMER, ADF_CFG_MAX_KEY_LEN_IN_BYTES);
+ 	if (adf_cfg_set_value(
+ 		accel_dev, ADF_GENERAL_SEC, key, &accel_coales_timer))
+-		accel_coales_timer = ADF_CFG_ACCEL_DEF_COALES_TIMER;
++		accel_coales_timer = qat_irq_coalesce_ns;
+ 
+ 	strlcpy(key,
+ 		ADF_ETRMGR_COALESCING_MSG_ENABLED,

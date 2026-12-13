@@ -1,0 +1,23 @@
+From a0e2a5b44c590228f88ceb7b05643e42997230cc Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 23:45:13 -0500
+Subject: [PATCH 02/16] qat: tolerate missing config during early detach
+
+---
+ sys/dev/qat/qat_common/adf_freebsd_cfg_dev_dbg.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/sys/dev/qat/qat_common/adf_freebsd_cfg_dev_dbg.c b/sys/dev/qat/qat_common/adf_freebsd_cfg_dev_dbg.c
+index 6068d7d99..86b4c5eb2 100644
+--- a/sys/dev/qat/qat_common/adf_freebsd_cfg_dev_dbg.c
++++ b/sys/dev/qat/qat_common/adf_freebsd_cfg_dev_dbg.c
+@@ -73,6 +73,9 @@ adf_cfg_dev_dbg_remove(struct adf_accel_dev *accel_dev)
+ {
+ 	struct adf_cfg_device_data *dev_cfg_data = accel_dev->cfg;
+ 
++	if (dev_cfg_data == NULL)
++		return;
++
+ 	if (dev_cfg_data->dev) {
+ 		adf_cfg_device_clear(dev_cfg_data->dev, accel_dev);
+ 		free(dev_cfg_data->dev, M_QAT);

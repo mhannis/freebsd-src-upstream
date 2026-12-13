@@ -1,0 +1,184 @@
+From a94ace27b98cdbfe2a711605ba593d929262208b Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:17:50 -0500
+Subject: [PATCH 13/16] qat: serialize OCF controls and refuse teardown with
+ active sessions
+
+---
+ sys/dev/qat/qat/qat_ocf.c | 61 ++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 53 insertions(+), 8 deletions(-)
+
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 923b5a457..60bde79e4 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -10,6 +10,7 @@
+ #include <sys/module.h>
+ #include <sys/mutex.h>
+ #include <sys/sysctl.h>
++#include <sys/sx.h>
+ 
+ /* Cryptodev headers */
+ #include <opencrypto/cryptodev.h>
+@@ -49,6 +50,10 @@ struct qat_ocf_softc {
+ 	int32_t cryptodev_id;
+ 	struct qat_ocf_instance cyInstHandles[QAT_OCF_MAX_INSTANCES];
+ 	int32_t numCyInstances;
++	struct mtx state_mtx;
++	struct sx control_sx;
++	u_int active_sessions;
++	bool accepting_sessions;
+ };
+ 
+ /* Function definitions */
+@@ -562,22 +567,27 @@ qat_ocf_newsession(device_t dev,
+ 
+ 	/* Create cryptodev session */
+ 	qat_softc = device_get_softc(dev);
+-	if (qat_softc->numCyInstances > 0) {
++	mtx_lock(&qat_softc->state_mtx);
++	if (qat_softc->accepting_sessions && qat_softc->numCyInstances > 0) {
+ 		qat_instance =
+ 		    &qat_softc
+ 			 ->cyInstHandles[cpu_id % qat_softc->numCyInstances];
+ 		qat_dsession = crypto_get_driver_session(cses);
+ 		if (NULL == qat_dsession) {
+ 			device_printf(dev, "Unable to create new session\n");
++			mtx_unlock(&qat_softc->state_mtx);
+ 			return (EINVAL);
+ 		}
+ 
+ 		/* Add only instance at this point remaining operations moved to
+ 		 * lazy session init */
+ 		qat_dsession->qatInstance = qat_instance;
++		qat_softc->active_sessions++;
+ 	} else {
++		mtx_unlock(&qat_softc->state_mtx);
+ 		return ENXIO;
+ 	}
++	mtx_unlock(&qat_softc->state_mtx);
+ 
+ 	return 0;
+ }
+@@ -620,6 +630,7 @@ qat_ocf_remove_session(device_t dev,
+ static void
+ qat_ocf_freesession(device_t dev, crypto_session_t cses)
+ {
++	struct qat_ocf_softc *qat_softc = device_get_softc(dev);
+ 	CpaStatus status = CPA_STATUS_SUCCESS;
+ 	struct qat_ocf_dsession *qat_dsession = NULL;
+ 	struct qat_ocf_instance *qat_instance = NULL;
+@@ -638,6 +649,9 @@ qat_ocf_freesession(device_t dev, crypto_session_t cses)
+ 	if (CPA_STATUS_SUCCESS != status)
+ 		device_printf(dev, "unable to remove decrypt session\n");
+ 	mtx_unlock(&qat_instance->cyInstMtx);
++	mtx_lock(&qat_softc->state_mtx);
++	qat_softc->active_sessions--;
++	mtx_unlock(&qat_softc->state_mtx);
+ }
+ 
+ /* QAT GCM/CCM FW API are only algorithms which support separated AAD. */
+@@ -1150,6 +1164,13 @@ qat_ocf_deinit(struct qat_ocf_softc *qat_softc)
+ {
+ 	int status = 0;
+ 	CpaStatus cpaStatus;
++	mtx_lock(&qat_softc->state_mtx);
++	if (qat_softc->active_sessions != 0) {
++		mtx_unlock(&qat_softc->state_mtx);
++		return EBUSY;
++	}
++	qat_softc->accepting_sessions = false;
++	mtx_unlock(&qat_softc->state_mtx);
+ 
+ 	if (qat_softc->cryptodev_id >= 0) {
+ 		crypto_unregister_all(qat_softc->cryptodev_id);
+@@ -1191,6 +1212,9 @@ qat_ocf_init(struct qat_ocf_softc *qat_softc)
+ 		}
+ 		qat_softc->cryptodev_id = cryptodev_id;
+ 	}
++	mtx_lock(&qat_softc->state_mtx);
++	qat_softc->accepting_sessions = qat_softc->numCyInstances != 0;
++	mtx_unlock(&qat_softc->state_mtx);
+ 
+ 	return 0;
+ fail:
+@@ -1207,11 +1231,14 @@ static int qat_ocf_sysctl_handle(SYSCTL_HANDLER_ARGS)
+ 	u_int enabled;
+ 
+ 	qat_softc = device_get_softc(dev);
++	sx_xlock(&qat_softc->control_sx);
+ 	enabled = qat_softc->enabled;
+ 
+ 	ret = sysctl_handle_int(oidp, &enabled, 0, req);
+-	if (ret || !req->newptr)
++	if (ret || !req->newptr) {
++		sx_xunlock(&qat_softc->control_sx);
+ 		return (ret);
++	}
+ 
+ 	if (qat_softc->enabled != enabled) {
+ 		if (enabled) {
+@@ -1225,6 +1252,7 @@ static int qat_ocf_sysctl_handle(SYSCTL_HANDLER_ARGS)
+ 			qat_softc->enabled = enabled;
+ 	}
+ 
++	sx_xunlock(&qat_softc->control_sx);
+ 	return ret;
+ }
+ 
+@@ -1238,6 +1266,12 @@ qat_ocf_attach(device_t dev)
+ 	qat_softc->sc_dev = dev;
+ 	qat_softc->cryptodev_id = -1;
+ 	qat_softc->enabled = 1;
++	mtx_init(&qat_softc->state_mtx, "QAT OCF state", NULL, MTX_DEF);
++	sx_init(&qat_softc->control_sx, "QAT OCF control");
++	SYSCTL_ADD_UINT(device_get_sysctl_ctx(dev),
++	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
++	    "active_sessions", CTLFLAG_RD, &qat_softc->active_sessions, 0,
++	    "Sessions holding QAT instance resources");
+ 
+ 	qat_softc->rc =
+ 	    SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
+@@ -1251,8 +1285,10 @@ qat_ocf_attach(device_t dev)
+ 			    "I",
+ 			    "QAT OCF support enablement");
+ 
+-	if (!qat_softc->rc)
+-		return ENOMEM;
++	if (!qat_softc->rc) {
++		status = ENOMEM;
++		goto fail;
++	}
+ 	if (qat_softc->enabled) {
+ 		status = qat_ocf_init(qat_softc);
+ 		if (status) {
+@@ -1264,16 +1300,25 @@ qat_ocf_attach(device_t dev)
+ 	return 0;
+ fail:
+ 	qat_ocf_deinit(qat_softc);
+-
+-	return (ENXIO);
++	sx_destroy(&qat_softc->control_sx);
++	mtx_destroy(&qat_softc->state_mtx);
++	return (status);
+ }
+ 
+ static int
+ qat_ocf_detach(device_t dev)
+ {
+ 	struct qat_ocf_softc *qat_softc = device_get_softc(dev);
+-
+-	return qat_ocf_deinit(qat_softc);
++	int error;
++
++	sx_xlock(&qat_softc->control_sx);
++	error = qat_ocf_deinit(qat_softc);
++	sx_xunlock(&qat_softc->control_sx);
++	if (error == 0) {
++		sx_destroy(&qat_softc->control_sx);
++		mtx_destroy(&qat_softc->state_mtx);
++	}
++	return error;
+ }
+ 
+ static device_method_t qat_ocf_methods[] =

@@ -1,0 +1,92 @@
+From 6ad102bb605ae7339af905d0d9afd87509c86d15 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 02:08:41 -0500
+Subject: [PATCH 3/6] qat: allow round-robin OCF session distribution for
+ comparison
+
+---
+ sys/dev/qat/qat/qat_ocf.c | 38 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 35 insertions(+), 3 deletions(-)
+
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 0f776539c..b7d4dc202 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -70,6 +70,8 @@ struct qat_ocf_softc {
+ 	u_int reclaimed_sessions;
+ 	u_int batch_size;
+ 	u_int batch_timeout_us;
++	u_int session_policy;
++	u_int next_session_instance;
+ };
+ 
+ /* Function definitions */
+@@ -617,14 +619,16 @@ qat_ocf_newsession(device_t dev,
+ 	struct qat_ocf_dsession *qat_dsession;
+ 	struct qat_ocf_instance *qat_instance;
+ 	u_int cpu_id = PCPU_GET(cpuid);
++	u_int instance_id;
+ 
+ 	/* Create cryptodev session */
+ 	qat_softc = device_get_softc(dev);
+ 	mtx_lock(&qat_softc->state_mtx);
+ 	if (qat_softc->accepting_sessions && qat_softc->numCyInstances > 0) {
+-		qat_instance =
+-		    &qat_softc
+-			 ->cyInstHandles[cpu_id % qat_softc->numCyInstances];
++		instance_id = qat_softc->session_policy == 0 ?
++		    cpu_id % qat_softc->numCyInstances :
++		    qat_softc->next_session_instance % qat_softc->numCyInstances;
++		qat_instance = &qat_softc->cyInstHandles[instance_id];
+ 		qat_dsession = crypto_get_driver_session(cses);
+ 		if (NULL == qat_dsession) {
+ 			device_printf(dev, "Unable to create new session\n");
+@@ -642,6 +646,8 @@ qat_ocf_newsession(device_t dev,
+ 		}
+ 		qat_dsession->qatInstance = qat_instance;
+ 		qat_softc->active_sessions++;
++		if (qat_softc->session_policy != 0)
++			qat_softc->next_session_instance++;
+ 	} else {
+ 		mtx_unlock(&qat_softc->state_mtx);
+ 		return ENXIO;
+@@ -1439,6 +1445,27 @@ qat_ocf_batch_config(SYSCTL_HANDLER_ARGS)
+ 	return error;
+ }
+ 
++static int
++qat_ocf_session_policy(SYSCTL_HANDLER_ARGS)
++{
++	struct qat_ocf_softc *sc = arg1;
++	u_int value;
++	int error;
++
++	mtx_lock(&sc->state_mtx);
++	value = sc->session_policy;
++	mtx_unlock(&sc->state_mtx);
++	error = sysctl_handle_int(oidp, &value, 0, req);
++	if (error != 0 || req->newptr == NULL)
++		return error;
++	if (value > 1)
++		return EINVAL;
++	mtx_lock(&sc->state_mtx);
++	sc->session_policy = value;
++	mtx_unlock(&sc->state_mtx);
++	return 0;
++}
++
+ static int qat_ocf_sysctl_handle(SYSCTL_HANDLER_ARGS)
+ {
+ 	struct qat_ocf_softc *qat_softc = NULL;
+@@ -1486,6 +1513,11 @@ qat_ocf_attach(device_t dev)
+ 	sx_init(&qat_softc->control_sx, "QAT OCF control");
+ 	qat_softc->batch_size = 1;
+ 	qat_softc->batch_timeout_us = 20;
++	SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
++	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
++	    "session_policy", CTLTYPE_UINT | CTLFLAG_RW | CTLFLAG_MPSAFE,
++	    qat_softc, 0, qat_ocf_session_policy, "IU",
++	    "Session assignment: 0=CPU (default), 1=round robin");
+ 	SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
+ 	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
+ 	    "batch_size", CTLTYPE_UINT | CTLFLAG_RW | CTLFLAG_MPSAFE,

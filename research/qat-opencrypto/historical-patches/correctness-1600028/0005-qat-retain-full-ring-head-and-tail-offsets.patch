@@ -1,0 +1,24 @@
+From 0e19c2706b602d3b65f1bad04d1504af4301d02f Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 23:48:24 -0500
+Subject: [PATCH 05/16] qat: retain full ring head and tail offsets
+
+---
+ sys/dev/qat/include/common/adf_transport_internal.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/sys/dev/qat/include/common/adf_transport_internal.h b/sys/dev/qat/include/common/adf_transport_internal.h
+index 0dacd0ea7..08d73ea2b 100644
+--- a/sys/dev/qat/include/common/adf_transport_internal.h
++++ b/sys/dev/qat/include/common/adf_transport_internal.h
+@@ -17,8 +17,8 @@ struct adf_etr_ring_data {
+ 	adf_callback_fn callback;
+ 	struct adf_etr_bank_data *bank;
+ 	bus_addr_t dma_addr;
+-	uint16_t head;
+-	uint16_t tail;
++	u32 head;
++	u32 tail;
+ 	uint8_t ring_number;
+ 	uint8_t ring_size;
+ 	uint8_t msg_size;

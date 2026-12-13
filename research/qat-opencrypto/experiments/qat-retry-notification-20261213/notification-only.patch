@@ -1,0 +1,35 @@
+--- placement/qat_ocf.c
++++ notification/qat_ocf.c
+@@ -71,6 +71,14 @@
+ static u_int qat_balance_sessions;
+ SYSCTL_UINT(_hw, OID_AUTO, qat_balance_sessions, CTLFLAG_RWTUN,
+     &qat_balance_sessions, 0, "Use least-session QAT instance instead of creator CPU");
++
++/* Diagnostic control: consume one published retry notification per wake. */
++static u_int qat_retry_coalesce;
++SYSCTL_UINT(_hw, OID_AUTO, qat_retry_coalesce, CTLFLAG_RWTUN,
++    &qat_retry_coalesce, 0, "Consume native retry marker before completion wake");
++static u_long qat_retry_callback_wakes;
++SYSCTL_ULONG(_hw, OID_AUTO, qat_retry_callback_wakes, CTLFLAG_RD,
++    &qat_retry_callback_wakes, 0, "Native retry completion wake notifications");
+ 
+ MALLOC_DEFINE(M_QAT_OCF, "qat_ocf", "qat_ocf(4) memory allocations");
+ 
+@@ -222,9 +230,15 @@
+ 
+ exit:
+ 	qat_ocf_cookie_free(qat_instance, qat_cookie);
+-	if (atomic_load_int(&qat_instance->softc->retry_pending) != 0 &&
+-	    qat_instance->softc->cryptodev_id >= 0)
++	if (qat_instance->softc->cryptodev_id >= 0 &&
++	    atomic_load_int(&qat_instance->softc->retry_pending) != 0 &&
++	    (atomic_load_int(&qat_retry_coalesce) == 0 ||
++	    atomic_cmpset_int(&qat_instance->softc->retry_pending, 1, 0))) {
++		/* A retry published after this consume remains visible. The
++		 * separately armed timeout also covers the no-completion case. */
++		atomic_add_long(&qat_retry_callback_wakes, 1);
+ 		crypto_unblock(qat_instance->softc->cryptodev_id, CRYPTO_SYMQ);
++	}
+ 	crp->crp_etype = rc;
+ 	crypto_done(crp);
+ 

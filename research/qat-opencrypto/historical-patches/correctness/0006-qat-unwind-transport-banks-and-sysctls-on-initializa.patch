@@ -1,0 +1,124 @@
+From ce3e54b0f7adfeb47e57de6b3e27601c21612ed3 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 23:49:29 -0500
+Subject: [PATCH 6/9] qat: unwind transport banks and sysctls on initialization
+ failure
+
+---
+ .../qat_common/adf_freebsd_transport_debug.c  | 15 ++++++++++++
+ sys/dev/qat/qat_common/adf_transport.c        | 23 +++++++++++++++++--
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+
+diff --git a/sys/dev/qat/qat_common/adf_freebsd_transport_debug.c b/sys/dev/qat/qat_common/adf_freebsd_transport_debug.c
+index 78ea6a7..bc7c6f5 100644
+--- a/sys/dev/qat/qat_common/adf_freebsd_transport_debug.c
++++ b/sys/dev/qat/qat_common/adf_freebsd_transport_debug.c
+@@ -114,6 +114,9 @@ void
+ adf_ring_debugfs_rm(struct adf_etr_ring_data *ring)
+ {
+ 	if (ring->ring_debug) {
++		sysctl_ctx_entry_del(&ring->bank->accel_dev->sysctl_ctx,
++		    ring->ring_debug->debug);
++		sysctl_remove_oid(ring->ring_debug->debug, 1, 1);
+ 		free(ring->ring_debug, M_QAT);
+ 		ring->ring_debug = NULL;
+ 	}
+@@ -215,4 +218,16 @@ adf_bank_debugfs_add(struct adf_etr_bank_data *bank)
+ void
+ adf_bank_debugfs_rm(struct adf_etr_bank_data *bank)
+ {
++	struct sysctl_ctx_list *ctx = &bank->accel_dev->sysctl_ctx;
++
++	if (bank->bank_debug_cfg != NULL) {
++		sysctl_ctx_entry_del(ctx, bank->bank_debug_cfg);
++		sysctl_remove_oid(bank->bank_debug_cfg, 1, 1);
++		bank->bank_debug_cfg = NULL;
++	}
++	if (bank->bank_debug_dir != NULL) {
++		sysctl_ctx_entry_del(ctx, bank->bank_debug_dir);
++		sysctl_remove_oid(bank->bank_debug_dir, 1, 1);
++		bank->bank_debug_dir = NULL;
++	}
+ }
+diff --git a/sys/dev/qat/qat_common/adf_transport.c b/sys/dev/qat/qat_common/adf_transport.c
+index e75e2e3..d3fb169 100644
+--- a/sys/dev/qat/qat_common/adf_transport.c
++++ b/sys/dev/qat/qat_common/adf_transport.c
+@@ -644,10 +644,15 @@ adf_init_bank(struct adf_accel_dev *accel_dev,
+ 			ring->inflights = NULL;
+ 		}
+ 	}
++	adf_bank_debugfs_rm(bank);
+ 	kfree(bank->rings);
++	bank->rings = NULL;
++	mtx_destroy(&bank->lock);
+ 	return ENOMEM;
+ }
+ 
++static void cleanup_bank(struct adf_etr_bank_data *bank);
++
+ /**
+  * adf_init_etr_data() - Initialize transport rings for acceleration device
+  * @accel_dev:  Pointer to acceleration device.
+@@ -666,7 +671,7 @@ adf_init_etr_data(struct adf_accel_dev *accel_dev)
+ 	struct resource *csr_addr;
+ 	u32 size;
+ 	u32 num_banks = 0;
+-	int i, ret;
++	int i, ret, initialized_banks = 0;
+ 
+ 	etr_data = kzalloc_node(sizeof(*etr_data),
+ 				M_WAITOK | M_ZERO,
+@@ -703,11 +708,18 @@ adf_init_etr_data(struct adf_accel_dev *accel_dev)
+ 		    adf_init_bank(accel_dev, &etr_data->banks[i], i, csr_addr);
+ 		if (ret)
+ 			goto err_bank_all;
++		initialized_banks++;
+ 	}
+ 
+ 	return 0;
+ 
+ err_bank_all:
++	while (initialized_banks > 0)
++		cleanup_bank(&etr_data->banks[--initialized_banks]);
++	if (etr_data->debug != NULL) {
++		sysctl_ctx_entry_del(&accel_dev->sysctl_ctx, etr_data->debug);
++		sysctl_remove_oid(etr_data->debug, 1, 1);
++	}
+ 	kfree(etr_data->banks);
+ 	kfree(etr_data);
+ 	accel_dev->transport = NULL;
+@@ -727,6 +739,8 @@ cleanup_bank(struct adf_etr_bank_data *bank)
+ 		struct adf_hw_device_data *hw_data = accel_dev->hw_device;
+ 		struct adf_etr_ring_data *ring = &bank->rings[i];
+ 
++		if (bank->ring_mask & (1 << i))
++			adf_ring_debugfs_rm(ring);
+ 		if (bank->ring_mask & (1 << i))
+ 			adf_cleanup_ring(ring);
+ 
+@@ -735,8 +749,8 @@ cleanup_bank(struct adf_etr_bank_data *bank)
+ 			ring->inflights = NULL;
+ 		}
+ 	}
+-	kfree(bank->rings);
+ 	adf_bank_debugfs_rm(bank);
++	kfree(bank->rings);
+ 	mtx_destroy(&bank->lock);
+ 	explicit_bzero(bank, sizeof(*bank));
+ }
+@@ -768,6 +782,11 @@ adf_cleanup_etr_data(struct adf_accel_dev *accel_dev)
+ 
+ 	if (etr_data) {
+ 		adf_cleanup_etr_handles(accel_dev);
++		if (etr_data->debug != NULL) {
++			sysctl_ctx_entry_del(&accel_dev->sysctl_ctx,
++			    etr_data->debug);
++			sysctl_remove_oid(etr_data->debug, 1, 1);
++		}
+ 		kfree(etr_data->banks);
+ 		kfree(etr_data);
+ 		accel_dev->transport = NULL;
+-- 
+2.45.0.windows.1
+

@@ -1,0 +1,58 @@
+From fa9e891f186130ca198efe0d0a10dcb206b85cf7 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 02:15:01 -0500
+Subject: [PATCH 5/6] qat: expose validated symmetric ring depth for
+ experiments
+
+---
+ sys/dev/qat/qat_common/adf_cfg_section.c | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/sys/dev/qat/qat_common/adf_cfg_section.c b/sys/dev/qat/qat_common/adf_cfg_section.c
+index c9a6dbdb7..b318929d2 100644
+--- a/sys/dev/qat/qat_common/adf_cfg_section.c
++++ b/sys/dev/qat/qat_common/adf_cfg_section.c
+@@ -6,6 +6,7 @@
+ #include <sys/sysctl.h>
+ 
+ static int qat_irq_coalesce_ns = ADF_CFG_ACCEL_DEF_COALES_TIMER;
++static int qat_sym_ring_depth = ADF_CFG_DEF_CY_RING_SYM_SIZE;
+ 
+ static int
+ qat_coalesce_tuning(SYSCTL_HANDLER_ARGS)
+@@ -28,6 +29,26 @@ SYSCTL_PROC(_hw, OID_AUTO, qat_irq_coalesce_ns,
+     qat_coalesce_tuning, "I",
+     "QAT IRQ coalescing nanoseconds for next device startup");
+ 
++static int
++qat_ring_tuning(SYSCTL_HANDLER_ARGS)
++{
++	int value, error;
++
++	value = qat_sym_ring_depth;
++	error = sysctl_handle_int(oidp, &value, 0, req);
++	if (error != 0 || req->newptr == NULL)
++		return error;
++	if (value != 256 && value != 512 && value != 1024 && value != 2048)
++		return EINVAL;
++	qat_sym_ring_depth = value;
++	return 0;
++}
++
++SYSCTL_PROC(_hw, OID_AUTO, qat_sym_ring_depth,
++    CTLTYPE_INT | CTLFLAG_RW | CTLFLAG_MPSAFE, NULL, 0,
++    qat_ring_tuning, "I",
++    "QAT symmetric ring request depth for next device startup");
++
+ static bool
+ adf_cfg_is_svc_enabled(struct adf_accel_dev *accel_dev, const u8 svc)
+ {
+@@ -245,7 +266,7 @@ adf_cfg_add_cy_inst_info(struct adf_accel_dev *accel_dev,
+ 
+ 	strlcpy(key, ADF_CY_RING_SYM_SIZE, ADF_CFG_MAX_KEY_LEN_IN_BYTES);
+ 	if (adf_cfg_set_value(accel_dev, ADF_GENERAL_SEC, key, &sym_req))
+-		sym_req = ADF_CFG_DEF_CY_RING_SYM_SIZE;
++		sym_req = qat_sym_ring_depth;
+ 
+ 	snprintf(key,
+ 		 ADF_CFG_MAX_KEY_LEN_IN_BYTES,

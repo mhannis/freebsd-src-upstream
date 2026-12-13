@@ -1,0 +1,79 @@
+From 697a69d6f201d9c1adb44510748b59e90acc8fe5 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:14:27 -0500
+Subject: [PATCH 12/16] qat: propagate admin DMA callback errors without
+ treating address zero as failure
+
+---
+ sys/dev/qat/qat_common/adf_freebsd_admin.c | 23 ++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/sys/dev/qat/qat_common/adf_freebsd_admin.c b/sys/dev/qat/qat_common/adf_freebsd_admin.c
+index 0402605e7..eed6aea6e 100644
+--- a/sys/dev/qat/qat_common/adf_freebsd_admin.c
++++ b/sys/dev/qat/qat_common/adf_freebsd_admin.c
+@@ -119,6 +119,7 @@ ADF_CONST_TABLE_VERSION,
+ struct adf_dma_map_result {
+ 	bus_addr_t *addr;
+ 	bool *loaded;
++	int error;
+ };
+ 
+ static void
+@@ -127,10 +128,14 @@ dma_callback(void *arg, bus_dma_segment_t *segs, int nseg, int error)
+ 	struct adf_dma_map_result *result = arg;
+ 
+ 	*result->loaded = (error == 0);
+-	if (error == 0 && nseg == 1)
+-		*result->addr = segs[0].ds_addr;
+-	else
+-		*result->addr = 0;
++	result->error = error;
++	if (error != 0)
++		return;
++	if (nseg != 1) {
++		result->error = EFBIG;
++		return;
++	}
++	*result->addr = segs[0].ds_addr;
+ }
+ 
+ static void
+@@ -515,6 +520,7 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 	bzero(admin->virt_addr, PAGE_SIZE);
+ 	map_result.addr = &admin->const_tbl_addr;
+ 	map_result.loaded = &admin->const_tbl_loaded;
++	map_result.error = EIO;
+ 
+ 	ret = bus_dmamap_create(accel_dev->dma_tag, 0, &admin->const_tbl_map);
+ 	if (ret != 0) {
+@@ -534,8 +540,8 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 			      BUS_DMA_NOWAIT);
+ 	if (ret != 0)
+ 		admin->const_tbl_loaded = false;
+-	if (ret == 0 && admin->const_tbl_addr == 0)
+-		ret = EFBIG;
++	if (ret == 0)
++		ret = map_result.error;
+ 	if (ret != 0) {
+ 		device_printf(GET_DEV(accel_dev),
+ 			      "Failed to map const table for DMA\n");
+@@ -549,6 +555,7 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 	if (accel_dev->aram_info) {
+ 		map_result.addr = &admin->aram_map_phys_addr;
+ 		map_result.loaded = &admin->aram_map_loaded;
++		map_result.error = EIO;
+ 		ret =
+ 		    bus_dmamap_create(accel_dev->dma_tag, 0, &admin->aram_map);
+ 		if (ret != 0) {
+@@ -570,8 +577,8 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 		if (ret != 0)
+ 			admin->aram_map_loaded = false;
+ 
+-		if (ret == 0 && admin->aram_map_phys_addr == 0)
+-			ret = EFBIG;
++		if (ret == 0)
++			ret = map_result.error;
+ 		if (ret != 0) {
+ 			device_printf(GET_DEV(accel_dev),
+ 				      "Failed to map aram phys addr for DMA\n");

@@ -1,0 +1,23 @@
+From 23c6471b1de629db1e2971e0992129b9d99b0d05 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:21:25 -0500
+Subject: [PATCH 15/16] qat: release temporary configuration after failed
+ startup
+
+---
+ sys/dev/qat/qat_common/adf_cfg_sysctl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sys/dev/qat/qat_common/adf_cfg_sysctl.c b/sys/dev/qat/qat_common/adf_cfg_sysctl.c
+index 8fa25e4a8..04ca4d28b 100644
+--- a/sys/dev/qat/qat_common/adf_cfg_sysctl.c
++++ b/sys/dev/qat/qat_common/adf_cfg_sysctl.c
+@@ -81,7 +81,7 @@ adf_cfg_up(struct adf_accel_dev *accel_dev)
+ 		adf_dev_shutdown(accel_dev);
+ 	}
+ 
+-	if (!ret) {
++	if (accel_dev->cfg != NULL && accel_dev->cfg->dev != NULL) {
+ 		struct adf_cfg_device *cfg_dev = NULL;
+ 
+ 		cfg_dev = accel_dev->cfg->dev;

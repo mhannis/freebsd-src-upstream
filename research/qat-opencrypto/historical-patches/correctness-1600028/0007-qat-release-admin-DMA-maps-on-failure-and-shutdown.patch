@@ -1,0 +1,163 @@
+From 11252403172be33000afd5f2dc4d58907a810b87 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 23:51:10 -0500
+Subject: [PATCH 07/16] qat: release admin DMA maps on failure and shutdown
+
+---
+ .../qat/include/common/adf_accel_devices.h    |  2 +
+ sys/dev/qat/qat_common/adf_freebsd_admin.c    | 56 +++++++++++++++----
+ 2 files changed, 46 insertions(+), 12 deletions(-)
+
+diff --git a/sys/dev/qat/include/common/adf_accel_devices.h b/sys/dev/qat/include/common/adf_accel_devices.h
+index 1da5c8a7a..2de804bdd 100644
+--- a/sys/dev/qat/include/common/adf_accel_devices.h
++++ b/sys/dev/qat/include/common/adf_accel_devices.h
+@@ -614,6 +614,8 @@ struct adf_admin_comms {
+ 	bus_addr_t phy_hb_addr;
+ 	bus_dmamap_t aram_map;
+ 	bus_dmamap_t const_tbl_map;
++	bool aram_map_loaded;
++	bool const_tbl_loaded;
+ 	bus_dmamap_t hb_map;
+ 	char *virt_addr;
+ 	char *virt_hb_addr;
+diff --git a/sys/dev/qat/qat_common/adf_freebsd_admin.c b/sys/dev/qat/qat_common/adf_freebsd_admin.c
+index a2213c032..2fcf56613 100644
+--- a/sys/dev/qat/qat_common/adf_freebsd_admin.c
++++ b/sys/dev/qat/qat_common/adf_freebsd_admin.c
+@@ -116,16 +116,40 @@ ADF_CONST_TABLE_VERSION,
+ #define ADF_ADMIN_POLL_INTERVAL_US 20
+ #define ADF_ADMIN_POLL_RETRIES 5000
+ 
++struct adf_dma_map_result {
++	bus_addr_t *addr;
++	bool *loaded;
++};
++
+ static void
+ dma_callback(void *arg, bus_dma_segment_t *segs, int nseg, int error)
+ {
+-	bus_addr_t *addr;
++	struct adf_dma_map_result *result = arg;
+ 
+-	addr = arg;
++	*result->loaded = (error == 0);
+ 	if (error == 0 && nseg == 1)
+-		*addr = segs[0].ds_addr;
++		*result->addr = segs[0].ds_addr;
+ 	else
+-		*addr = 0;
++		*result->addr = 0;
++}
++
++static void
++adf_free_admin_maps(struct adf_accel_dev *accel_dev,
++    struct adf_admin_comms *admin)
++{
++	if (admin->aram_map != NULL) {
++		if (admin->aram_map_loaded)
++			bus_dmamap_unload(accel_dev->dma_tag, admin->aram_map);
++		bus_dmamap_destroy(accel_dev->dma_tag, admin->aram_map);
++		admin->aram_map = NULL;
++	}
++	if (admin->const_tbl_map != NULL) {
++		if (admin->const_tbl_loaded)
++			bus_dmamap_unload(accel_dev->dma_tag,
++			    admin->const_tbl_map);
++		bus_dmamap_destroy(accel_dev->dma_tag, admin->const_tbl_map);
++		admin->const_tbl_map = NULL;
++	}
+ }
+ 
+ int
+@@ -462,6 +486,7 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 	unsigned int adminmsg_u, adminmsg_l;
+ 	u64 reg_val = 0;
+ 	int ret = 0;
++	struct adf_dma_map_result map_result;
+ 
+ 	admin = kzalloc_node(sizeof(*accel_dev->admin),
+ 			     M_WAITOK | M_ZERO,
+@@ -484,6 +509,8 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 	admin->virt_addr = admin->dma_mem.dma_vaddr;
+ 	admin->phy_addr = admin->dma_mem.dma_baddr;
+ 	bzero(admin->virt_addr, PAGE_SIZE);
++	map_result.addr = &admin->const_tbl_addr;
++	map_result.loaded = &admin->const_tbl_loaded;
+ 
+ 	ret = bus_dmamap_create(accel_dev->dma_tag, 0, &admin->const_tbl_map);
+ 	if (ret != 0) {
+@@ -498,14 +525,16 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 			      (void *)const_tab,
+ 			      1024,
+ 			      dma_callback,
+-			      &admin->const_tbl_addr,
++			      &map_result,
+ 			      BUS_DMA_NOWAIT);
++	if (ret != 0)
++		admin->const_tbl_loaded = false;
+ 	if (ret == 0 && admin->const_tbl_addr == 0)
+ 		ret = EFBIG;
+ 	if (ret != 0) {
+ 		device_printf(GET_DEV(accel_dev),
+ 			      "Failed to map const table for DMA\n");
+-		bus_dmamap_destroy(accel_dev->dma_tag, admin->const_tbl_map);
++		adf_free_admin_maps(accel_dev, admin);
+ 		bus_dma_mem_free(&admin->dma_mem);
+ 		kfree(admin);
+ 		return ret;
+@@ -513,11 +542,14 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 
+ 	/* DMA ARAM address map */
+ 	if (accel_dev->aram_info) {
++		map_result.addr = &admin->aram_map_phys_addr;
++		map_result.loaded = &admin->aram_map_loaded;
+ 		ret =
+ 		    bus_dmamap_create(accel_dev->dma_tag, 0, &admin->aram_map);
+ 		if (ret != 0) {
+ 			device_printf(GET_DEV(accel_dev),
+ 				      "Failed to create DMA map\n");
++			adf_free_admin_maps(accel_dev, admin);
+ 			bus_dma_mem_free(&admin->dma_mem);
+ 			kfree(admin);
+ 			return ret;
+@@ -527,15 +559,17 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 				      (void *)accel_dev->aram_info,
+ 				      sizeof(*accel_dev->aram_info),
+ 				      dma_callback,
+-				      &admin->aram_map_phys_addr,
++				      &map_result,
+ 				      BUS_DMA_NOWAIT);
++		if (ret != 0)
++			admin->aram_map_loaded = false;
+ 
+ 		if (ret == 0 && admin->aram_map_phys_addr == 0)
+ 			ret = EFBIG;
+ 		if (ret != 0) {
+ 			device_printf(GET_DEV(accel_dev),
+ 				      "Failed to map aram phys addr for DMA\n");
+-			bus_dmamap_destroy(accel_dev->dma_tag, admin->aram_map);
++			adf_free_admin_maps(accel_dev, admin);
+ 			bus_dma_mem_free(&admin->dma_mem);
+ 			kfree(admin);
+ 			return ret;
+@@ -551,8 +585,7 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 	if (ret != 0) {
+ 		device_printf(GET_DEV(accel_dev),
+ 			      "Failed to allocate dma buff\n");
+-		bus_dmamap_unload(accel_dev->dma_tag, admin->const_tbl_map);
+-		bus_dmamap_destroy(accel_dev->dma_tag, admin->const_tbl_map);
++		adf_free_admin_maps(accel_dev, admin);
+ 		bus_dma_mem_free(&admin->dma_mem);
+ 		kfree(admin);
+ 		return ret;
+@@ -589,8 +622,7 @@ adf_exit_admin_comms(struct adf_accel_dev *accel_dev)
+ 	if (admin->virt_hb_addr)
+ 		bus_dma_mem_free(&admin->dma_hb);
+ 
+-	bus_dmamap_unload(accel_dev->dma_tag, admin->const_tbl_map);
+-	bus_dmamap_destroy(accel_dev->dma_tag, admin->const_tbl_map);
++	adf_free_admin_maps(accel_dev, admin);
+ 	sx_destroy(&admin->lock);
+ 	kfree(admin);
+ 	accel_dev->admin = NULL;

@@ -1,0 +1,106 @@
+[
+  {
+    "mode": 0,
+    "placement": [
+      32,
+      0
+    ],
+    "bits": 128,
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  },
+  {
+    "mode": 0,
+    "placement": [
+      32,
+      0
+    ],
+    "bits": 256,
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  },
+  {
+    "mode": 1,
+    "placement": [
+      16,
+      16
+    ],
+    "bits": 128,
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  },
+  {
+    "mode": 1,
+    "placement": [
+      16,
+      16
+    ],
+    "bits": 256,
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  },
+  {
+    "mode": 0,
+    "placement": [
+      32,
+      0
+    ],
+    "bits": 128,
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  },
+  {
+    "mode": 0,
+    "placement": [
+      32,
+      0
+    ],
+    "bits": 256,
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  },
+  {
+    "mode": 1,
+    "placement": [
+      16,
+      16
+    ],
+    "bits": 128,
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  },
+  {
+    "mode": 1,
+    "placement": [
+      16,
+      16
+    ],
+    "bits": 256,
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  }
+]

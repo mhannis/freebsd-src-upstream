@@ -1,0 +1,492 @@
+[
+  {
+    "path": "README.md",
+    "sha256": "ba38ee688baafeba8ec1b7c7a5d9db7c9d8be29815f04c59453590d4241df705",
+    "bytes": 3308
+  },
+  {
+    "path": "STATUS.md",
+    "sha256": "f670a4567249dcc320b02ab20f4da391943241a173835bd073a6f7e0d1a7bfca",
+    "bytes": 2650
+  },
+  {
+    "path": "historical-patches/audit-followup-1600028/0001-qat-size-heartbeat-state-by-highest-enabled-AE-index.patch",
+    "sha256": "c3e827ad14f545937ee40a1325942bd4ba29c90b1f1a7536c56db89b927618a0",
+    "bytes": 1512
+  },
+  {
+    "path": "historical-patches/audit-followup-1600028/0002-qat-return-ERESTART-for-transient-OCF-resource-press.patch",
+    "sha256": "490ed70b7bc728e75ecb073f4d46575b21c9819db1ee5cacd12af1d1dcfe1188",
+    "bytes": 5196
+  },
+  {
+    "path": "historical-patches/correctness/0001-qat-report-device-state-transition-failures.patch",
+    "sha256": "90615e6315ef0723fcafb02c8d2bcad88a7d1c2290616a6032852388572e4edd",
+    "bytes": 939
+  },
+  {
+    "path": "historical-patches/correctness/0002-qat-tolerate-missing-config-during-early-detach.patch",
+    "sha256": "2eb5e6e1a38c29f6b49dbd78480ffde8984e4d636183f8dcf7db05a91b54dfcf",
+    "bytes": 907
+  },
+  {
+    "path": "historical-patches/correctness/0003-qat-release-partially-initialized-OCF-cookie-pools.patch",
+    "sha256": "991ef4dda5f69a80e36b2ff8b1c688488a95d914e5cc7fa3d0f9c9fa6b7ceaa3",
+    "bytes": 2153
+  },
+  {
+    "path": "historical-patches/correctness/0004-qat-honor-DMA-callback-errors-and-unwind-partial-map.patch",
+    "sha256": "99847890ed52bd294be942afd5c99dec037e108a462e1114ce85c74b512d1aa5",
+    "bytes": 6516
+  },
+  {
+    "path": "historical-patches/correctness/0005-qat-retain-full-ring-head-and-tail-offsets.patch",
+    "sha256": "49bf4843d8ef76006af4925eae98b858710a3d4521492edbf1dd6fcdad0efb49",
+    "bytes": 888
+  },
+  {
+    "path": "historical-patches/correctness/0006-qat-unwind-transport-banks-and-sysctls-on-initializa.patch",
+    "sha256": "ed5853bdf548dc435419030a8bc65020d363d5e5dd43bf20537f54133a63df7d",
+    "bytes": 3980
+  },
+  {
+    "path": "historical-patches/correctness/0007-qat-release-admin-DMA-maps-on-failure-and-shutdown.patch",
+    "sha256": "a203137e87215786a938298fd10d157c5fa14873ff78ea044be2b18c777bc4a3",
+    "bytes": 5559
+  },
+  {
+    "path": "historical-patches/correctness/0008-qat-reject-failed-cookie-DMA-address-mappings.patch",
+    "sha256": "0418d223d1d8eb2650036418e01dca629cdbc781dd90616b1d1c3e6b7f4c5d03",
+    "bytes": 2098
+  },
+  {
+    "path": "historical-patches/correctness/0009-qat-keep-C62x-arbiter-mapping-per-accelerator.patch",
+    "sha256": "cdbb1d1f2a83f58efb6990f1315e85b9865a71b2822454e512fdde434727b6d2",
+    "bytes": 2422
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0001-qat-report-device-state-transition-failures.patch",
+    "sha256": "e1bfa605be46c42d2f1861139160fb9f65cb51a5debefc7237b933c1879f03ca",
+    "bytes": 923
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0002-qat-tolerate-missing-config-during-early-detach.patch",
+    "sha256": "4df88df572138232e7902d83aa30c8447789007bc718d0c2017fd0ae11c0f342",
+    "bytes": 891
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0003-qat-release-partially-initialized-OCF-cookie-pools.patch",
+    "sha256": "a04d3518bb01c0ad44596c90002dccc4e947fdedf8be2efef7c3da7cdd9a7466",
+    "bytes": 2141
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0004-qat-honor-DMA-callback-errors-and-unwind-partial-map.patch",
+    "sha256": "8696af5405492d9cbc154fc14e1b22bde8e27b915b298c84d5b2ef22224d3f7d",
+    "bytes": 6508
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0005-qat-retain-full-ring-head-and-tail-offsets.patch",
+    "sha256": "f8171f5f7bf0bc5febcdfc8f4c39ba502e54e43fec89e73dc35e503b1233cad1",
+    "bytes": 872
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0006-qat-unwind-transport-banks-and-sysctls-on-initializa.patch",
+    "sha256": "4aa7d869a2a26e5c4f658075c3647948e3c48a27c26396dde79bdea612dc24bf",
+    "bytes": 3968
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0007-qat-release-admin-DMA-maps-on-failure-and-shutdown.patch",
+    "sha256": "cf95f0d9a1f16b4e167da84f1b8929eceea5a57e9437363713ba494d6901e6e2",
+    "bytes": 5547
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0008-qat-reject-failed-cookie-DMA-address-mappings.patch",
+    "sha256": "886a7fa52491b4fb5910f9bd1ebd74088778e5f0409a03cd80c763abd932dadc",
+    "bytes": 2082
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0009-qat-keep-C62x-arbiter-mapping-per-accelerator.patch",
+    "sha256": "eff6ee4c0dfd9005a1b173895c13ed737af0a050ee6ffef5440b9e5e485b75d7",
+    "bytes": 2410
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0010-qat-track-successful-admin-map-creation-independentl.patch",
+    "sha256": "00526c33dc133f80b484982390e53ab9bafac0c440a165180eb1f9c024478b29",
+    "bytes": 2453
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0011-qat-avoid-removing-transport-sysctls-already-freed-b.patch",
+    "sha256": "9bf5b0a67b10ec34abccc8c42265f2f096f01fa12a82e8e279e49918e78a2325",
+    "bytes": 3085
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0012-qat-propagate-admin-DMA-callback-errors-without-trea.patch",
+    "sha256": "0b7856f6b633b90ea28f8ac99326e53d456932db64825256f94ccc0cb2a62eb2",
+    "bytes": 2572
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0013-qat-serialize-OCF-controls-and-refuse-teardown-with-.patch",
+    "sha256": "a7bd5f8d6866704bbd7270d1ac028a3201e21ee5a2f4e55bfcce494bcfba27ed",
+    "bytes": 5416
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0014-qat-defer-session-context-reclamation-until-hardware.patch",
+    "sha256": "aef18b2ce9680b63069bac2988f28b807fb152064f45f97fd771c464ecc9d81c",
+    "bytes": 8326
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0015-qat-release-temporary-configuration-after-failed-sta.patch",
+    "sha256": "08f0b47f1371591b05edccb9d0d43a7618e323dbbfac9874e6e07ea8c4b35510",
+    "bytes": 826
+  },
+  {
+    "path": "historical-patches/correctness-1600028/0016-qat-fail-OCF-initialization-when-no-instances-could-.patch",
+    "sha256": "b68df32289879da97a44d904f895ac386652a31b4af67771aa8345bd0e51d4bf",
+    "bytes": 818
+  },
+  {
+    "path": "historical-patches/edge680-c3xxx-1600028/0001-qat-preserve-PCI-path-payload-size-on-C3xxx.patch",
+    "sha256": "708ed302282b25a1794cc83f848cdf0a43c90439e57c2ae16f970d676afdee8a",
+    "bytes": 1079
+  },
+  {
+    "path": "historical-patches/edge680-c3xxx-1600028/0002-qat-keep-C3xxx-arbiter-mapping-per-accelerator.patch",
+    "sha256": "09da5be5529e01005000128323777307f64ed33593c80b922151760e1717ede0",
+    "bytes": 1976
+  },
+  {
+    "path": "historical-patches/edge680-c3xxx-freebsd15.1/0001-qat-preserve-PCI-path-payload-size-on-C3xxx.patch",
+    "sha256": "708ed302282b25a1794cc83f848cdf0a43c90439e57c2ae16f970d676afdee8a",
+    "bytes": 1079
+  },
+  {
+    "path": "historical-patches/edge680-c3xxx-freebsd15.1/0002-qat-keep-C3xxx-arbiter-mapping-per-accelerator.patch",
+    "sha256": "09da5be5529e01005000128323777307f64ed33593c80b922151760e1717ede0",
+    "bytes": 1976
+  },
+  {
+    "path": "historical-patches/edge680-c3xxx-freebsd15.1/0003-qat-add-per-device-arbiter-storage.patch",
+    "sha256": "bb907a744aaae9a2b32eec6a871929f88b8d961a0d3b4bb043a2cdcd9eb53ac7",
+    "bytes": 284
+  },
+  {
+    "path": "historical-patches/edge680-c3xxx-freebsd15.1/README.md",
+    "sha256": "1bf32adf75f14c7134e2830c06fb30d5d0b573b0cfa89bb8498a07d92ce4d237",
+    "bytes": 923
+  },
+  {
+    "path": "historical-patches/edge680-correctness-freebsd15.1/0001-preserve-shared-arb-map-field.patch",
+    "sha256": "d69ab34726d683354aaa92eed33aff0dd2f21167e5c8dc70e7815c195f1af0a8",
+    "bytes": 311
+  },
+  {
+    "path": "historical-patches/edge680-correctness-freebsd15.1/0002-qat-diagnostic-failpoints.patch",
+    "sha256": "ac0548e0c126486241a8e23c57b52c69dfab2225a842cf71b938f841e630a73f",
+    "bytes": 3848
+  },
+  {
+    "path": "historical-patches/edge680-correctness-freebsd15.1/0003-qat-diagnostic-session-retry.patch",
+    "sha256": "ade28c04c85655fec8d73b1dd213fb960d5ab7a2e98c5db646058153d66c3ace",
+    "bytes": 1040
+  },
+  {
+    "path": "historical-patches/opencrypto-unblock-generation.patch",
+    "sha256": "c5789411411a1356cde92fd43463c647d78a5e7167304d625516b6ea0cd3f78b",
+    "bytes": 1817
+  },
+  {
+    "path": "historical-patches/pcie-stability/0001-qat-preserve-platform-MPS-on-C62x-attach.patch",
+    "sha256": "18faa283f713f48ffcf19c6e40dbc84d17f60cc0ac7c1b16c093dcf7669c2ad0",
+    "bytes": 1213
+  },
+  {
+    "path": "historical-patches/pcie-stability-1600028/0001-qat-preserve-PCI-core-negotiated-MPS-on-C62x.patch",
+    "sha256": "21029db0098106871febfb5ac28f4df897d7c3f181ec3468436a5ebe8830ff41",
+    "bytes": 1191
+  },
+  {
+    "path": "historical-patches/performance-experimental-1600028/0001-qat-expose-per-instance-OCF-submission-and-resource-.patch",
+    "sha256": "cb4573f3422d3ffc5fd0ce84a3e259f755fcfdbbf11cfd9d478f617bd4c2d00a",
+    "bytes": 4251
+  },
+  {
+    "path": "historical-patches/performance-experimental-1600028/0002-qat-add-opt-in-bounded-per-instance-submission-batch.patch",
+    "sha256": "ed8af5266a1bba9b7ca2345ead4de1c14a9e39df9ae7eaef8d4a5b4cfcaa0bf8",
+    "bytes": 8767
+  },
+  {
+    "path": "historical-patches/performance-experimental-1600028/0003-qat-allow-round-robin-OCF-session-distribution-for-c.patch",
+    "sha256": "64ed7a777484fd1ec07112b11bc94c97a3fe1cf54152289369c992e08eaef799",
+    "bytes": 3133
+  },
+  {
+    "path": "historical-patches/performance-experimental-1600028/0004-qat-expose-validated-IRQ-coalescing-interval-for-exp.patch",
+    "sha256": "9da0a3a17cc8e3a3f3763fe99ed507e357bf52dd795895fa3095d5e30ba4a144",
+    "bytes": 1869
+  },
+  {
+    "path": "historical-patches/performance-experimental-1600028/0005-qat-expose-validated-symmetric-ring-depth-for-experi.patch",
+    "sha256": "e3e7b63f4550ca948e6f24b2e597b2ccf365a7d02d19b6bfd9f6c9f18f0864ee",
+    "bytes": 1971
+  },
+  {
+    "path": "historical-patches/performance-experimental-1600028/0006-qat-apply-experimental-settings-to-active-symmetric-.patch",
+    "sha256": "265a970c6c6ad65e1f527209ab9f70692b9f117c58ab0ce33297ae37543679f9",
+    "bytes": 2980
+  },
+  {
+    "path": "historical-patches/qat-backpressure-1600028.diff",
+    "sha256": "a9e845c8eb22ca8b5f49c0d208a55dd60338bce85417d419c7ee2a3761a0214a",
+    "bytes": 4774
+  },
+  {
+    "path": "historical-patches/README.md",
+    "sha256": "428548141bb5238f2703f0b80349dfdbef89f2367ec7c376b376be7d24cca92e",
+    "bytes": 5644
+  },
+  {
+    "path": "reports/UNPUBLISHED-QAT-TEST-TRACKER.md",
+    "sha256": "8a4614b6e83eda60cd6def8673f6e4da24a09ac94514e88373993ad5f02e1cb2",
+    "bytes": 6226
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/baseline.c",
+    "sha256": "b20d98c9d01c52ac4019c9511c7535b5132d91cbe77009cc4c9ae94b6f720d58",
+    "bytes": 41115
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/baseline.h",
+    "sha256": "b48b6a6df15bc143ebb6a193ddfad1d66909dfa2809e448c6e9d1028646d8af4",
+    "bytes": 4046
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/baseline_pool.c",
+    "sha256": "d4b7e993f0dbeefd1a3ebef7acdbcf4e83d82ff5109f63c87ae028c7a2f12e7f",
+    "bytes": 15257
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/candidate.c",
+    "sha256": "b1b38f3ac6cb06b096c5c20f1766e818cbbb424b8536b9a2f59739906584a5a7",
+    "bytes": 45800
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/candidate.h",
+    "sha256": "91cee2d0190af924b207838cf4db385bcb32d07e954347bff01e2affb572ca1f",
+    "bytes": 4223
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/DESIGN.md",
+    "sha256": "6884e64039a862ae4f6d02e04f209f3164004e4cc9a0f1c74f866f981c70f8b2",
+    "bytes": 7138
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/TRAFFIC-REVIEW.md",
+    "sha256": "4dc027b04338462e75ad46ad79555a6053a046beb65adc4089c75bf2c9eb2f1a",
+    "bytes": 6625
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/shared_aad_test.c",
+    "sha256": "f0f5c3f2cb8410585ae096473cc9210c42217a2bc8a424b2dd455f3f3cd125ad",
+    "bytes": 5247
+  },
+  {
+    "path": "experiments/qat-retry-wakeup-20261213/candidate.c",
+    "sha256": "82961e71185865751312e28cfa97137f897d2ef75a4b36fc847ff1197a35d3b8",
+    "bytes": 42307
+  },
+  {
+    "path": "experiments/qat-retry-wakeup-20261213/wakeup-only.patch",
+    "sha256": "b338a36cec221d0d7bf4cdecc738f993771e3c2ce9d68b6337f996007dc23cdf",
+    "bytes": 2173
+  },
+  {
+    "path": "experiments/qat-retry-wakeup-20261213/REVIEW.md",
+    "sha256": "607031d7aab2120bf84709e585d89c99c180804ad83100fc628ede5d736a10e5",
+    "bytes": 4352
+  },
+  {
+    "path": "experiments/qat-retry-wakeup-20261213/build.sh",
+    "sha256": "b95db49a18bb8a06041e585f78a5737b000d9fabb5615a2e601734c506aa5214",
+    "bytes": 1183
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/candidate.c",
+    "sha256": "18fd60c200b0acf564aedc9026df348fdac263fe28797a874d2a71068c6f54fa",
+    "bytes": 44701
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/baseline.h",
+    "sha256": "b48b6a6df15bc143ebb6a193ddfad1d66909dfa2809e448c6e9d1028646d8af4",
+    "bytes": 4046
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/baseline_pool.c",
+    "sha256": "d4b7e993f0dbeefd1a3ebef7acdbcf4e83d82ff5109f63c87ae028c7a2f12e7f",
+    "bytes": 15257
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/placement-only.patch",
+    "sha256": "14adf0878c657c34b6aaa7626b103def760893e58f6f303b5afd2d09ef9cac51",
+    "bytes": 5270
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/REVIEW.md",
+    "sha256": "fdce54813cd8f78f6db15f79ca89e54bf515baeb8e64fb17d626776fbae28069",
+    "bytes": 6342
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/build.sh",
+    "sha256": "525a04e18a77a88b4e2bd6803b87ee20a9073ce1f842028a68fd32e5002ceea0",
+    "bytes": 1187
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/build16.sh",
+    "sha256": "5bf8a77c432a7a7ad1a2782933dc348af5b46533e4ba6039ab76c94d9c4d8237",
+    "bytes": 1328
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/placement_reference.c",
+    "sha256": "fe49c94be645a912b2fcf497ffce17f5139b3959e18b9e7a35f2381bac70eca4",
+    "bytes": 6033
+  },
+  {
+    "path": "experiments/qat-instance-balance-20261213/placement_churn.c",
+    "sha256": "50eebba0537bc003bb2b8bcc53cbd2fc6bc4e59e77fe78f5996243d7046bde8c",
+    "bytes": 6876
+  },
+  {
+    "path": "experiments/qat-retry-notification-20261213/candidate.c",
+    "sha256": "a0507727d2567a2ee46b9414328714c462b48137b402348ba00856231b25f98d",
+    "bytes": 45451
+  },
+  {
+    "path": "experiments/qat-retry-notification-20261213/notification-only.patch",
+    "sha256": "19f9908522615bedb9eb20aca75138f88b07be8489b0ebb10073b14d7db15943",
+    "bytes": 1516
+  },
+  {
+    "path": "experiments/qat-retry-notification-20261213/REVIEW.md",
+    "sha256": "0216d2ed248c2234fc36a2304188814005110d1fe4227f97b91b6b589ab0f83e",
+    "bytes": 3840
+  },
+  {
+    "path": "experiments/qat-retry-notification-20261213/build.sh",
+    "sha256": "0a29183cf8e55e556c6f364150c1839115796fe6c7f01878033e277ddee7b050",
+    "bytes": 1189
+  },
+  {
+    "path": "experiments/ocf-blocked-fastpath-20261213/baseline.c",
+    "sha256": "80dbb6d7a4503845f581605319dbdeb9965ba803e4395f4e0d40086901b4ad0a",
+    "bytes": 53440
+  },
+  {
+    "path": "experiments/ocf-blocked-fastpath-20261213/candidate.c",
+    "sha256": "a91a74eb60114a92d1b4cfb8c75f05ba9452e28ed3b2ad1c9fa3bdc4b715997c",
+    "bytes": 54652
+  },
+  {
+    "path": "experiments/ocf-blocked-fastpath-20261213/blocked-only.patch",
+    "sha256": "b7c903deb046908c2744fcf544f665fb4f8945d5174ebcc00e51f8f2ae35f705",
+    "bytes": 2751
+  },
+  {
+    "path": "experiments/ocf-blocked-fastpath-20261213/build.sh",
+    "sha256": "22bbf5da0484255592a8c67eeea4eed53234ff10ea09c55c1bd2e8723233c258",
+    "bytes": 510
+  },
+  {
+    "path": "experiments/ocf-blocked-fastpath-20261213/ocf_queue_test.c",
+    "sha256": "b029465e72a6c9005dc0de8416a688e763b0356dc1763426c5c6c857e55e4596",
+    "bytes": 10807
+  },
+  {
+    "path": "experiments/queue-fairness-20261213/crypto-generation.c",
+    "sha256": "5a28b43bdad54ffbcbfea2213b789b2f7ecdedd363b370411830a41b1f66c22c",
+    "bytes": 52478
+  },
+  {
+    "path": "experiments/queue-fairness-20261213/crypto-fairness-unregister.c",
+    "sha256": "80dbb6d7a4503845f581605319dbdeb9965ba803e4395f4e0d40086901b4ad0a",
+    "bytes": 53440
+  },
+  {
+    "path": "experiments/queue-fairness-20261213/crypto-fairness-unregister.patch",
+    "sha256": "423b0f26870d3121137358847c83c20b82509ea6fed0f0ec2cfca58e2a78dc32",
+    "bytes": 399
+  },
+  {
+    "path": "experiments/queue-fairness-20261213/crypto-main-fairness-unregister.c",
+    "sha256": "3cc9523da3b3f0f76613baa0a682c73196fe35b569305eb8e8f6782402429a69",
+    "bytes": 53768
+  },
+  {
+    "path": "experiments/queue-fairness-20261213/crypto-main-fairness-unregister.patch",
+    "sha256": "ddd1db6d54d7dcd9d058055dd8b63c968c3668104a3753d1d20560a1aa8103f6",
+    "bytes": 399
+  },
+  {
+    "path": "experiments/queue-fairness-20261213/unregister-wakeup-review.patch",
+    "sha256": "f7c931417e09d720677213a26112f602e824d20e23486d20082186258d18ed04",
+    "bytes": 407
+  },
+  {
+    "path": "experiments/queue-fairness-20261213/README.md",
+    "sha256": "16b941eb47090703de1f540bba933615878b9c4855ab4ebe5dedb0d732c45766",
+    "bytes": 3701
+  },
+  {
+    "path": "experiments/queue-fairness-20261213/ocf_queue_test.c",
+    "sha256": "2ee0d47b2c6408cba399263698c3146795768783a924524317a3140da336c514",
+    "bytes": 9573
+  },
+  {
+    "path": "experiments/qat-instance-backlog-20261213/coalescing/candidate.c",
+    "sha256": "4492067906965ab45948d39eac7a6eecb16119c2817f055eb47ff09b010167a0",
+    "bytes": 47066
+  },
+  {
+    "path": "experiments/ocf-blocked-fastpath-20261213/REVIEW.md",
+    "sha256": "7237a32864759fd43c7f0a3b2fd84622c87543aa7cf9c8a9fa4d5125cc523d17",
+    "bytes": 1930
+  },
+  {
+    "path": "measurements/a-instance-placement-20261213-145033.json",
+    "sha256": "f6f63fff390f6fa222fbcd427bed9e0f731a90bd2f3f19fba421418b5c0c1267",
+    "bytes": 2417
+  },
+  {
+    "path": "measurements/a-instance-placement-pinned-20261213-145446.json",
+    "sha256": "befa4efa236f989beda9ae033847de47b8249cf99f817b38031cda5850c1d67e",
+    "bytes": 2423
+  },
+  {
+    "path": "measurements/a-forward-native-max-20261213-145943.json",
+    "sha256": "fc6f95cef915b19b8f332559974fdb152516e38cad97f0e1acc8ee938337e5a5",
+    "bytes": 2580
+  },
+  {
+    "path": "measurements/a-forward-notification-max-20261213-150654.json",
+    "sha256": "0e860042d024aa76884f09c41ebc8081956e98a4a3d718a791464354d7a8d820",
+    "bytes": 2570
+  },
+  {
+    "path": "measurements/instance-balance-reference-20261213-144928.json",
+    "sha256": "d304a5364b8f4938e70f6b383dc79cde9e042ef1d42b18d5ec8d4768aa95c4fd",
+    "bytes": 1679
+  },
+  {
+    "path": "measurements/retry-notification-reference-20261213-150607.json",
+    "sha256": "c13af04aed8923e61e56d1428ec504e3666528f4a1e5831eb8150e2027d78e64",
+    "bytes": 1323
+  },
+  {
+    "path": "measurements/ocf-blocked-null-20261213-151558.json",
+    "sha256": "788ae2617c3c7bdfce8baf06b4dafa6c21b493fa25b1571778ad30cc0a675b76",
+    "bytes": 6055
+  },
+  {
+    "path": "artifact-hashes.json",
+    "sha256": "b8deb6ea95c325c747aa9010261a012b133eb5be8a15ff3b12ccb7a66216662a",
+    "bytes": 2651
+  }
+]

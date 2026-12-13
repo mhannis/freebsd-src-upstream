@@ -1,0 +1,114 @@
+[
+  {
+    "balanced": 0,
+    "latency": {
+      "a": {
+        "received": 120,
+        "p50_ms": 4.92,
+        "p95_ms": 22.9,
+        "max_ms": 97.4
+      },
+      "b": {
+        "received": 120,
+        "p50_ms": 7.66,
+        "p95_ms": 11.9,
+        "max_ms": 38.8
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T14:51:31.858491+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 6.901971067125739,
+      "retransmits": 11280,
+      "ipv4_queue_drops": 23,
+      "esp_queue_full_drops": 23
+    }
+  },
+  {
+    "balanced": 1,
+    "latency": {
+      "a": {
+        "received": 120,
+        "p50_ms": 8.81,
+        "p95_ms": 47.8,
+        "max_ms": 112.0
+      },
+      "b": {
+        "received": 120,
+        "p50_ms": 7.79,
+        "p95_ms": 10.8,
+        "max_ms": 22.0
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T14:52:32.468808+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 6.825764470795663,
+      "retransmits": 18124,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  },
+  {
+    "balanced": 0,
+    "latency": {
+      "a": {
+        "received": 120,
+        "p50_ms": 1372.0,
+        "p95_ms": 2306.0,
+        "max_ms": 2659.0
+      },
+      "b": {
+        "received": 118,
+        "p50_ms": 8.11,
+        "p95_ms": 8.78,
+        "max_ms": 16.3
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T14:53:33.105526+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 3.3387176092514808,
+      "retransmits": 2422,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  },
+  {
+    "balanced": 1,
+    "latency": {
+      "a": {
+        "received": 119,
+        "p50_ms": 12.8,
+        "p95_ms": 43.1,
+        "max_ms": 611.0
+      },
+      "b": {
+        "received": 120,
+        "p50_ms": 7.56,
+        "p95_ms": 10.4,
+        "max_ms": 13.5
+      }
+    },
+    "traffic": {
+      "at_utc": "2026-12-13T14:54:34.233191+00:00",
+      "direction": "VM-to-680",
+      "flows": 16,
+      "seconds": 40,
+      "target_bitrate_per_flow": 0,
+      "received_gbps": 6.520411955044355,
+      "retransmits": 42432,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    }
+  }
+]

@@ -1,0 +1,54 @@
+diff --git a/sys/opencrypto/crypto.c b/sys/opencrypto/crypto.c
+index 9fa017902..49049c89b 100644
+--- a/sys/opencrypto/crypto.c
++++ b/sys/opencrypto/crypto.c
+@@ -123,6 +123,7 @@ struct cryptocap {
+ 	int		cc_flags;		/* (d) flags */
+ #define CRYPTOCAP_F_CLEANUP	0x80000000	/* needs resource cleanup */
+ 	int		cc_qblocked;		/* (q) symmetric q blocked */
++	u_int		cc_unblock_gen;		/* (q) unblock generation */
+ 	size_t		cc_session_size;
+ 	volatile int	cc_refs;
+ };
+@@ -1194,8 +1195,10 @@ crypto_unblock(uint32_t driverid, int what)
+ 	CRYPTO_Q_LOCK();
+ 	cap = crypto_checkdriver(driverid);
+ 	if (cap != NULL) {
+-		if (what & CRYPTO_SYMQ)
++		if (what & CRYPTO_SYMQ) {
++			cap->cc_unblock_gen++;
+ 			cap->cc_qblocked = 0;
++		}
+ 		if (crp_sleep)
+ 			wakeup_one(&crp_q);
+ 		err = 0;
+@@ -1770,6 +1773,7 @@ crypto_dispatch_thread(void *arg __unused)
+ 	struct cryptop *crp, *submit;
+ 	struct cryptocap *cap;
+ 	int result, hint;
++	u_int unblock_gen;
+ 
+ #if defined(__i386__) || defined(__amd64__) || defined(__aarch64__)
+ 	fpu_kern_thread(FPU_KERN_NORMAL);
+@@ -1821,6 +1825,7 @@ crypto_dispatch_thread(void *arg __unused)
+ 			cap = submit->crp_session->cap;
+ 			KASSERT(cap != NULL, ("%s:%u Driver disappeared.",
+ 			    __func__, __LINE__));
++			unblock_gen = cap->cc_unblock_gen;
+ 			CRYPTO_Q_UNLOCK();
+ 			result = crypto_invoke(cap, submit, hint);
+ 			CRYPTO_Q_LOCK();
+@@ -1834,7 +1839,12 @@ crypto_dispatch_thread(void *arg __unused)
+ 				 * at the front.  This should be ok; putting
+ 				 * it at the end does not work.
+ 				 */
+-				cap->cc_qblocked = 1;
++				/*
++				 * Do not overwrite a concurrent unblock.
++				 * Retry with the available resources.
++				 */
++				if (cap->cc_unblock_gen == unblock_gen)
++					cap->cc_qblocked = 1;
+ 				TAILQ_INSERT_HEAD(&crp_q, submit, crp_next);
+ 				CRYPTOSTAT_INC(cs_blocks);
+ 			}

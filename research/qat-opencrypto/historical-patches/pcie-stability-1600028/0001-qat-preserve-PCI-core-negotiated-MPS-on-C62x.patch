@@ -1,0 +1,31 @@
+From 427cedea2e8fc07737c82dbe015ba077c9049c17 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 00:52:10 -0500
+Subject: [PATCH] qat: preserve PCI core negotiated MPS on C62x
+
+---
+ sys/dev/qat/qat_hw/qat_c62x/adf_drv.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/sys/dev/qat/qat_hw/qat_c62x/adf_drv.c b/sys/dev/qat/qat_hw/qat_c62x/adf_drv.c
+index 54c507c54..342942d0f 100644
+--- a/sys/dev/qat/qat_hw/qat_c62x/adf_drv.c
++++ b/sys/dev/qat/qat_hw/qat_c62x/adf_drv.c
+@@ -87,12 +87,11 @@ adf_attach(device_t dev)
+ 	int ret = 0, rid;
+ 	struct adf_cfg_device *cfg_dev = NULL;
+ 
+-	/* Set pci MaxPayLoad to 256. Implemented to avoid the issue of
+-	 * Pci-passthrough causing Maxpayload to be reset to 128 bytes
+-	 * when the device is reset. */
+-	if (pci_get_max_payload(dev) != 256)
+-		pci_set_max_payload(dev, 256);
+-
++	/*
++	 * The PCI core reconciles the configured payload size with the upstream
++	 * path before driver attach.  Preserve that result: forcing 256 bytes
++	 * here can exceed the payload size of an upstream port.
++	 */
+ 	accel_dev = device_get_softc(dev);
+ 
+ 	mutex_init(&accel_dev->lock);

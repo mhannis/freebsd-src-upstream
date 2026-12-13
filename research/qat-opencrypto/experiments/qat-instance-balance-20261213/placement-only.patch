@@ -1,0 +1,162 @@
+--- wakeup/qat_ocf.c
++++ balance/qat_ocf.c
+@@ -11,6 +11,7 @@
+ #include <sys/mutex.h>
+ #include <sys/sysctl.h>
+ #include <sys/sx.h>
++#include <sys/sbuf.h>
+ #include <sys/taskqueue.h>
+ 
+ /* Cryptodev headers */
+@@ -65,6 +66,11 @@
+     &qat_retry_timer_arms, 0, "Fallback timer requests");
+ SYSCTL_ULONG(_hw, OID_AUTO, qat_retry_timer_wakes, CTLFLAG_RD,
+     &qat_retry_timer_wakes, 0, "Fallback timer executions");
++
++/* Select new sessions only; existing sessions keep their hardware context. */
++static u_int qat_balance_sessions;
++SYSCTL_UINT(_hw, OID_AUTO, qat_balance_sessions, CTLFLAG_RWTUN,
++    &qat_balance_sessions, 0, "Use least-session QAT instance instead of creator CPU");
+ 
+ MALLOC_DEFINE(M_QAT_OCF, "qat_ocf", "qat_ocf(4) memory allocations");
+ 
+@@ -87,6 +93,8 @@
+ 	struct mtx state_mtx;
+ 	struct sx control_sx;
+ 	u_int active_sessions;
++	u_int instance_sessions[QAT_OCF_MAX_INSTANCES];
++	u_int next_instance;
+ 	bool accepting_sessions;
+ 	struct qat_ocf_retired_list retired;
+ 	struct timeout_task reclaim_task;
+@@ -640,14 +648,24 @@
+ 	struct qat_ocf_dsession *qat_dsession;
+ 	struct qat_ocf_instance *qat_instance;
+ 	u_int cpu_id = PCPU_GET(cpuid);
++	u_int selected, candidate, n;
+ 
+ 	/* Create cryptodev session */
+ 	qat_softc = device_get_softc(dev);
+ 	mtx_lock(&qat_softc->state_mtx);
+ 	if (qat_softc->accepting_sessions && qat_softc->numCyInstances > 0) {
+-		qat_instance =
+-		    &qat_softc
+-			 ->cyInstHandles[cpu_id % qat_softc->numCyInstances];
++		selected = cpu_id % qat_softc->numCyInstances;
++		if (atomic_load_int(&qat_balance_sessions) != 0) {
++			selected = qat_softc->next_instance % qat_softc->numCyInstances;
++			for (n = 1; n < qat_softc->numCyInstances; n++) {
++				candidate = (qat_softc->next_instance + n) %
++				    qat_softc->numCyInstances;
++				if (qat_softc->instance_sessions[candidate] <
++				    qat_softc->instance_sessions[selected])
++					selected = candidate;
++			}
++		}
++		qat_instance = &qat_softc->cyInstHandles[selected];
+ 		qat_dsession = crypto_get_driver_session(cses);
+ 		if (NULL == qat_dsession) {
+ 			device_printf(dev, "Unable to create new session\n");
+@@ -665,6 +683,8 @@
+ 		}
+ 		qat_dsession->qatInstance = qat_instance;
+ 		qat_softc->active_sessions++;
++		qat_softc->instance_sessions[selected]++;
++		qat_softc->next_instance = (selected + 1) % qat_softc->numCyInstances;
+ 	} else {
+ 		mtx_unlock(&qat_softc->state_mtx);
+ 		return ENXIO;
+@@ -719,6 +739,20 @@
+ 	return done;
+ }
+ 
++/* Count a retiring session until both hardware contexts are gone. */
++static void
++qat_ocf_session_release(struct qat_ocf_softc *sc, struct qat_ocf_retired *r)
++{
++	u_int index = r->instance - sc->cyInstHandles;
++
++	mtx_assert(&sc->state_mtx, MA_OWNED);
++	KASSERT(index < sc->numCyInstances, ("QAT instance index"));
++	KASSERT(sc->instance_sessions[index] > 0 && sc->active_sessions > 0,
++	    ("QAT session count underflow"));
++	sc->instance_sessions[index]--;
++	sc->active_sessions--;
++}
++
+ static void
+ qat_ocf_reclaim(void *arg, int pending)
+ {
+@@ -734,12 +768,12 @@
+ 	while ((r = STAILQ_FIRST(&work)) != NULL) {
+ 		STAILQ_REMOVE_HEAD(&work, link);
+ 		if (qat_ocf_reclaim_one(sc, r)) {
+-			free(r, M_QAT_OCF);
+ 			mtx_lock(&sc->state_mtx);
+-			sc->active_sessions--;
++			qat_ocf_session_release(sc, r);
+ 			sc->deferred_sessions--;
+ 			sc->reclaimed_sessions++;
+ 			mtx_unlock(&sc->state_mtx);
++			free(r, M_QAT_OCF);
+ 		} else {
+ 			mtx_lock(&sc->state_mtx);
+ 			STAILQ_INSERT_TAIL(&sc->retired, r, link);
+@@ -766,10 +800,10 @@
+ 	r->enc = ds->encSession;
+ 	r->dec = ds->decSession;
+ 	if (qat_ocf_reclaim_one(sc, r)) {
++		mtx_lock(&sc->state_mtx);
++		qat_ocf_session_release(sc, r);
++		mtx_unlock(&sc->state_mtx);
+ 		free(r, M_QAT_OCF);
+-		mtx_lock(&sc->state_mtx);
+-		sc->active_sessions--;
+-		mtx_unlock(&sc->state_mtx);
+ 	} else {
+ 		mtx_lock(&sc->state_mtx);
+ 		STAILQ_INSERT_TAIL(&sc->retired, r, link);
+@@ -1363,6 +1397,31 @@
+ 	qat_ocf_deinit(qat_softc);
+ 
+ 	return ENXIO;
++}
++
++static int
++qat_ocf_sysctl_instances(SYSCTL_HANDLER_ARGS)
++{
++	struct qat_ocf_softc *sc = device_get_softc((device_t)arg1);
++	u_int counts[QAT_OCF_MAX_INSTANCES];
++	struct sbuf *sb;
++	int count, i, error;
++
++	/* Snapshot under the control/session locks; formatting can sleep. */
++	sx_slock(&sc->control_sx);
++	mtx_lock(&sc->state_mtx);
++	count = sc->numCyInstances;
++	memcpy(counts, sc->instance_sessions, sizeof(counts));
++	mtx_unlock(&sc->state_mtx);
++	sx_sunlock(&sc->control_sx);
++	sb = sbuf_new_for_sysctl(NULL, NULL, 128, req);
++	if (sb == NULL)
++		return ENOMEM;
++	for (i = 0; i < count; i++)
++		sbuf_printf(sb, "%s%d:%u", i == 0 ? "" : " ", i, counts[i]);
++	error = sbuf_finish(sb);
++	sbuf_delete(sb);
++	return error;
+ }
+ 
+ static int qat_ocf_sysctl_handle(SYSCTL_HANDLER_ARGS)
+@@ -1428,6 +1487,11 @@
+ 	    "active_sessions", CTLFLAG_RD, &qat_softc->active_sessions, 0,
+ 	    "Sessions holding QAT instance resources");
+ 
++	SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
++	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
++	    "instance_sessions", CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_MPSAFE,
++	    dev, 0, qat_ocf_sysctl_instances, "A",
++	    "Per-instance active and retiring OCF sessions");
+ 	qat_softc->rc =
+ 	    SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
+ 			    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)),

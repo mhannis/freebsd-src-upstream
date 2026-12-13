@@ -1,0 +1,10 @@
+--- a/sys/dev/qat/include/common/adf_accel_devices.h
++++ b/sys/dev/qat/include/common/adf_accel_devices.h
+@@ -444,6 +444,7 @@ struct adf_hw_device_data {
+ 	u32 admin_ae_mask;
+ 	u32 service_mask;
+ 	u32 service_to_load_mask;
++	u32 *arb_map;
+ 	u32 heartbeat_ctr_num;
+ 	uint16_t tx_rings_mask;
+ 	uint8_t tx_rx_gap;

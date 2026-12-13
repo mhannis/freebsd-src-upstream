@@ -1,0 +1,73 @@
+--- fair-unregister/crypto.c
++++ blocked-fastpath/crypto.c
+@@ -140,6 +140,7 @@
+ 
+ static	int crp_sleep = 0;
+ static	TAILQ_HEAD(cryptop_q ,cryptop) crp_q;		/* request queues */
++static	u_int crp_q_count;	/* crypto_q_mtx: queued, not worker-owned */
+ static	struct mtx crypto_q_mtx;
+ #define	CRYPTO_Q_LOCK()		mtx_lock(&crypto_q_mtx)
+ #define	CRYPTO_Q_UNLOCK()	mtx_unlock(&crypto_q_mtx)
+@@ -152,6 +153,12 @@
+  * crypto_dispatch_async .
+  */
+ /* Diagnostic selector; accounting is maintained in both modes. */
++static int crypto_blocked_driver_fastpath;
++SYSCTL_INT(_kern_crypto, OID_AUTO, blocked_driver_fastpath, CTLFLAG_RWTUN,
++    &crypto_blocked_driver_fastpath, 0, "Skip wholly blocked single-driver queue scan");
++static u_long crypto_blocked_scans_avoided;
++SYSCTL_ULONG(_kern_crypto, OID_AUTO, blocked_scans_avoided, CTLFLAG_RD,
++    &crypto_blocked_scans_avoided, 0, "Wholly blocked request scans skipped");
+ static int crypto_queue_fairness = 1;
+ SYSCTL_INT(_kern_crypto, OID_AUTO, queue_fairness, CTLFLAG_RWTUN,
+     &crypto_queue_fairness, 0, "Defer fresh requests behind driver backlog");
+@@ -1507,6 +1514,7 @@
+ 	CRYPTO_Q_LOCK();
+ 	atomic_add_rel_int(&crp->crp_session->cap->cc_qpending, 1);
+ 	TAILQ_INSERT_TAIL(&crp_q, crp, crp_next);
++	crp_q_count++;
+ 	if (crp_sleep)
+ 		wakeup_one(&crp_q);
+ 	CRYPTO_Q_UNLOCK();
+@@ -1792,7 +1800,23 @@
+ 		 */
+ 		submit = NULL;
+ 		hint = 0;
+-		TAILQ_FOREACH(crp, &crp_q, crp_next) {
++		crp = TAILQ_FIRST(&crp_q);
++		if (crypto_blocked_driver_fastpath && crp != NULL) {
++			cap = crp->crp_session->cap;
++			/* Only this thread owns dequeued requests. At this point
++			 * its previous invoke has finished and pending accounting
++			 * is settled. Equal counts therefore mean every queued
++			 * request belongs to this one driver. Cleanup must still
++			 * enter the normal migration path even while blocked.
++			 */
++			if (cap->cc_qblocked &&
++			    (cap->cc_flags & CRYPTOCAP_F_CLEANUP) == 0 &&
++			    cap->cc_qpending == crp_q_count) {
++				crypto_blocked_scans_avoided++;
++				crp = NULL;
++			}
++		}
++		for (; crp != NULL; crp = TAILQ_NEXT(crp, crp_next)) {
+ 			cap = crp->crp_session->cap;
+ 			/*
+ 			 * Driver cannot disappeared when there is an active
+@@ -1826,6 +1850,8 @@
+ 		}
+ 		if (submit != NULL) {
+ 			TAILQ_REMOVE(&crp_q, submit, crp_next);
++			KASSERT(crp_q_count > 0, ("crypto queue count underflow"));
++			crp_q_count--;
+ 			cap = submit->crp_session->cap;
+ 			KASSERT(cap != NULL, ("%s:%u Driver disappeared.",
+ 			    __func__, __LINE__));
+@@ -1853,6 +1879,7 @@
+ 				if (cap->cc_unblock_gen == unblock_gen)
+ 					cap->cc_qblocked = 1;
+ 				TAILQ_INSERT_HEAD(&crp_q, submit, crp_next);
++				crp_q_count++;
+ 				CRYPTOSTAT_INC(cs_blocks);
+ 			} else {
+ 				KASSERT(cap->cc_qpending != 0,

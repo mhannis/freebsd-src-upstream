@@ -1,0 +1,27 @@
+From cb2f951f6dbcd272234bb7c2c094488376e6e94b Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 08:34:46 -0500
+Subject: [PATCH 1/2] qat: preserve PCI path payload size on C3xxx
+
+---
+ sys/dev/qat/qat_hw/qat_c3xxx/adf_drv.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/sys/dev/qat/qat_hw/qat_c3xxx/adf_drv.c b/sys/dev/qat/qat_hw/qat_c3xxx/adf_drv.c
+index 4c570c02f..ed43ba5ed 100644
+--- a/sys/dev/qat/qat_hw/qat_c3xxx/adf_drv.c
++++ b/sys/dev/qat/qat_hw/qat_c3xxx/adf_drv.c
+@@ -87,11 +87,8 @@ adf_attach(device_t dev)
+ 	int ret = 0, rid;
+ 	struct adf_cfg_device *cfg_dev = NULL;
+ 
+-	/* Set pci MaxPayLoad to 256. Implemented to avoid the issue of
+-	 * Pci-passthrough causing Maxpayload to be reset to 128 bytes
+-	 * when the device is reset. */
+-	if (pci_get_max_payload(dev) != 256)
+-		pci_set_max_payload(dev, 256);
++	/* Preserve the PCI core's payload setting for the upstream path.
++	 * Forcing 256 bytes here can exceed an upstream port's limit. */
+ 
+ 	accel_dev = device_get_softc(dev);
+ 

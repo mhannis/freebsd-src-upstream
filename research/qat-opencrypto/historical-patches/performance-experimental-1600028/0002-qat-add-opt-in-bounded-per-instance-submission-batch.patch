@@ -1,0 +1,252 @@
+From f8a8e741c86fa83543e6ef3cd25d0ea2fb93a214 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:27:54 -0500
+Subject: [PATCH 2/6] qat: add opt-in bounded per-instance submission batching
+
+---
+ sys/dev/qat/include/qat_ocf_mem_pool.h |   7 ++
+ sys/dev/qat/qat/qat_ocf.c              | 128 ++++++++++++++++++++++++-
+ 2 files changed, 130 insertions(+), 5 deletions(-)
+
+diff --git a/sys/dev/qat/include/qat_ocf_mem_pool.h b/sys/dev/qat/include/qat_ocf_mem_pool.h
+index 4e09e18fd..f0f5791e5 100644
+--- a/sys/dev/qat/include/qat_ocf_mem_pool.h
++++ b/sys/dev/qat/include/qat_ocf_mem_pool.h
+@@ -5,6 +5,7 @@
+ 
+ /* System headers */
+ #include <sys/types.h>
++#include <sys/callout.h>
+ 
+ /* QAT specific headers */
+ #include "cpa.h"
+@@ -114,6 +115,12 @@ struct qat_ocf_instance {
+ 	uint64_t doorbells;
+ 	uint64_t enqueue_retries;
+ 	uint64_t cookie_misses;
++	struct callout flush_callout;
++	u_int batch_size;
++	u_int batch_timeout_us;
++	u_int pending_submissions;
++	uint64_t timer_flushes;
++	uint64_t flush_errors;
+ };
+ 
+ /* Init/deinit */
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 7feb9ee56..0f776539c 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -68,6 +68,8 @@ struct qat_ocf_softc {
+ 	struct timeout_task reclaim_task;
+ 	u_int deferred_sessions;
+ 	u_int reclaimed_sessions;
++	u_int batch_size;
++	u_int batch_timeout_us;
+ };
+ 
+ /* Function definitions */
+@@ -80,6 +82,42 @@ static int qat_ocf_newsession(device_t dev,
+ static int qat_ocf_attach(device_t dev);
+ static int qat_ocf_detach(device_t dev);
+ 
++static void qat_ocf_flush_timeout(void *arg);
++
++static CpaStatus
++qat_ocf_flush(struct qat_ocf_instance *instance)
++{
++	CpaStatus status;
++
++	mtx_assert(&instance->cyInstMtx, MA_OWNED);
++	if (instance->pending_submissions == 0)
++		return CPA_STATUS_SUCCESS;
++	status = cpaCySymDpPerformOpNow(instance->cyInstHandle);
++	if (status == CPA_STATUS_SUCCESS) {
++		instance->doorbells++;
++		instance->pending_submissions = 0;
++		callout_stop(&instance->flush_callout);
++	} else {
++		/* Accepted requests still belong to hardware; never complete them
++		 * as rejected requests or lose the outstanding notification. */
++		instance->flush_errors++;
++		callout_reset_sbt(&instance->flush_callout, SBT_1MS, 0,
++		    qat_ocf_flush_timeout, instance, 0);
++	}
++	return status;
++}
++
++static void
++qat_ocf_flush_timeout(void *arg)
++{
++	struct qat_ocf_instance *instance = arg;
++
++	if (instance->pending_submissions != 0) {
++		instance->timer_flushes++;
++		qat_ocf_flush(instance);
++	}
++}
++
+ static void
+ symDpCallback(CpaCySymDpOpData *pOpData,
+ 	      CpaStatus result,
+@@ -940,6 +978,9 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 	status = qat_ocf_cookie_alloc(qat_instance, &qat_cookie);
+ 	if (CPA_STATUS_SUCCESS != status) {
+ 		atomic_add_64(&qat_instance->cookie_misses, 1);
++		mtx_lock(&qat_instance->cyInstMtx);
++		qat_ocf_flush(qat_instance);
++		mtx_unlock(&qat_instance->cyInstMtx);
+ 		rc = EAGAIN;
+ 		goto fail;
+ 	}
+@@ -1003,12 +1044,24 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 		}
+ 	}
+ 	pOpData->sessionCtx = qat_session->sessionCtx;
+-	status = cpaCySymDpEnqueueOp(pOpData, CPA_TRUE);
++	status = cpaCySymDpEnqueueOp(pOpData,
++	    qat_instance->batch_size == 1 ? CPA_TRUE : CPA_FALSE);
+ 	if (status == CPA_STATUS_SUCCESS) {
+ 		qat_instance->submitted++;
+-		qat_instance->doorbells++;
++		if (qat_instance->batch_size == 1) {
++			qat_instance->doorbells++;
++		} else {
++			qat_instance->pending_submissions++;
++			if (qat_instance->pending_submissions >= qat_instance->batch_size)
++				qat_ocf_flush(qat_instance);
++			else if (qat_instance->pending_submissions == 1)
++				callout_reset_sbt(&qat_instance->flush_callout,
++				    SBT_1US * qat_instance->batch_timeout_us, 0,
++				    qat_ocf_flush_timeout, qat_instance, 0);
++		}
+ 	} else if (status == CPA_STATUS_RETRY) {
+ 		qat_instance->enqueue_retries++;
++		qat_ocf_flush(qat_instance);
+ 	}
+ 	mtx_unlock(&qat_instance->cyInstMtx);
+ 	if (CPA_STATUS_SUCCESS != status) {
+@@ -1152,6 +1205,11 @@ qat_ocf_start_instances(struct qat_ocf_softc *qat_softc, device_t dev)
+ 			 "Instance MTX",
+ 			 NULL,
+ 			 MTX_DEF);
++		callout_init_mtx(&qat_ocf_instance->flush_callout,
++		    &qat_ocf_instance->cyInstMtx, 0);
++		qat_ocf_instance->batch_size = qat_softc->batch_size;
++		qat_ocf_instance->batch_timeout_us = qat_softc->batch_timeout_us;
++		qat_ocf_instance->pending_submissions = 0;
+ 
+ 		status =
+ 		    cpaCySetAddressTranslation(cyInstHandle, qatVirtToPhys);
+@@ -1193,6 +1251,7 @@ qat_ocf_start_instances(struct qat_ocf_softc *qat_softc, device_t dev)
+ 	fail:
+ 		if (pool_initialized)
+ 			qat_ocf_cookie_pool_deinit(qat_ocf_instance);
++		callout_drain(&qat_ocf_instance->flush_callout);
+ 		mtx_destroy(&qat_ocf_instance->cyInstMtx);
+ 
+ 		/* Stop instance */
+@@ -1221,6 +1280,7 @@ qat_ocf_stop_instances(struct qat_ocf_softc *qat_softc)
+ 			pr_err("QAT: stopping instance id: %d failed\n", i);
+ 			continue;
+ 		}
++		callout_drain(&qat_instance->flush_callout);
+ 		qat_ocf_cookie_pool_deinit(qat_instance);
+ 		mtx_destroy(&qat_instance->cyInstMtx);
+ 	}
+@@ -1308,7 +1368,8 @@ qat_ocf_stats(SYSCTL_HANDLER_ARGS)
+ 	sx_slock(&sc->control_sx);
+ 	for (i = 0; i < sc->numCyInstances; i++) {
+ 		struct qat_ocf_instance *instance = &sc->cyInstHandles[i];
+-		uint64_t submitted, completed, doorbells, retries, misses;
++		uint64_t submitted, completed, doorbells, retries, misses, timers, errors;
++		u_int pending;
+ 		mtx_lock(&instance->cyInstMtx);
+ 		mtx_lock(&instance->cookie_pool_mtx);
+ 		free_cookies = instance->free_cookie_ptr;
+@@ -1318,12 +1379,16 @@ qat_ocf_stats(SYSCTL_HANDLER_ARGS)
+ 		doorbells = instance->doorbells;
+ 		retries = instance->enqueue_retries;
+ 		misses = atomic_load_64(&instance->cookie_misses);
++		timers = instance->timer_flushes;
++		errors = instance->flush_errors;
++		pending = instance->pending_submissions;
+ 		mtx_unlock(&instance->cyInstMtx);
+ 		sbuf_printf(&sb, "\ninstance=%d submitted=%ju completed=%ju "
+-		    "doorbells=%ju retries=%ju cookie_misses=%ju free_cookies=%d",
++		    "doorbells=%ju retries=%ju cookie_misses=%ju free_cookies=%d "
++		    "pending=%u timer_flushes=%ju flush_errors=%ju",
+ 		    i, (uintmax_t)submitted, (uintmax_t)completed,
+ 		    (uintmax_t)doorbells, (uintmax_t)retries, (uintmax_t)misses,
+-		    free_cookies);
++		    free_cookies, pending, (uintmax_t)timers, (uintmax_t)errors);
+ 	}
+ 	sx_sunlock(&sc->control_sx);
+ 	error = sbuf_finish(&sb);
+@@ -1331,6 +1396,49 @@ qat_ocf_stats(SYSCTL_HANDLER_ARGS)
+ 	return error;
+ }
+ 
++static int
++qat_ocf_batch_config(SYSCTL_HANDLER_ARGS)
++{
++	struct qat_ocf_softc *sc = arg1;
++	u_int value;
++	int error, i;
++
++	sx_xlock(&sc->control_sx);
++	value = arg2 == 0 ? sc->batch_size : sc->batch_timeout_us;
++	error = sysctl_handle_int(oidp, &value, 0, req);
++	if (error != 0 || req->newptr == NULL)
++		goto out;
++	if (value < 1 || value > (arg2 == 0 ? 32 : 1000)) {
++		error = EINVAL;
++		goto out;
++	}
++	for (i = 0; i < sc->numCyInstances; i++) {
++		struct qat_ocf_instance *instance = &sc->cyInstHandles[i];
++		mtx_lock(&instance->cyInstMtx);
++		if (qat_ocf_flush(instance) != CPA_STATUS_SUCCESS)
++			error = EBUSY;
++		mtx_unlock(&instance->cyInstMtx);
++		if (error != 0)
++			goto out;
++	}
++	for (i = 0; i < sc->numCyInstances; i++) {
++		struct qat_ocf_instance *instance = &sc->cyInstHandles[i];
++		mtx_lock(&instance->cyInstMtx);
++		if (arg2 == 0)
++			instance->batch_size = value;
++		else
++			instance->batch_timeout_us = value;
++		mtx_unlock(&instance->cyInstMtx);
++	}
++	if (arg2 == 0)
++		sc->batch_size = value;
++	else
++		sc->batch_timeout_us = value;
++out:
++	sx_xunlock(&sc->control_sx);
++	return error;
++}
++
+ static int qat_ocf_sysctl_handle(SYSCTL_HANDLER_ARGS)
+ {
+ 	struct qat_ocf_softc *qat_softc = NULL;
+@@ -1376,6 +1484,16 @@ qat_ocf_attach(device_t dev)
+ 	qat_softc->enabled = 1;
+ 	mtx_init(&qat_softc->state_mtx, "QAT OCF state", NULL, MTX_DEF);
+ 	sx_init(&qat_softc->control_sx, "QAT OCF control");
++	qat_softc->batch_size = 1;
++	qat_softc->batch_timeout_us = 20;
++	SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
++	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
++	    "batch_size", CTLTYPE_UINT | CTLFLAG_RW | CTLFLAG_MPSAFE,
++	    qat_softc, 0, qat_ocf_batch_config, "IU", "Maximum submission batch (1-32)");
++	SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
++	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
++	    "batch_timeout_us", CTLTYPE_UINT | CTLFLAG_RW | CTLFLAG_MPSAFE,
++	    qat_softc, 1, qat_ocf_batch_config, "IU", "Partial batch deadline in microseconds");
+ 	SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
+ 	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
+ 	    "stats", CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_MPSAFE,

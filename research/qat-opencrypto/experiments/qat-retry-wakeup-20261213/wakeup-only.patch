@@ -1,0 +1,55 @@
+--- complete-ocf/qat_ocf.c
++++ retry-wakeup/qat_ocf.c
+@@ -55,6 +55,16 @@
+ static u_long qat_retry_enqueue;
+ SYSCTL_ULONG(_hw, OID_AUTO, qat_retry_enqueue, CTLFLAG_RD,
+     &qat_retry_enqueue, 0, "QAT enqueue resource retries");
++
++/* Diagnostic selector for a matched native-backpressure comparison. */
++static u_int qat_retry_wakeup_fix = 1;
++SYSCTL_UINT(_hw, OID_AUTO, qat_retry_wakeup_fix, CTLFLAG_RWTUN,
++    &qat_retry_wakeup_fix, 0, "Preserve new retry markers and earliest wake deadline");
++static u_long qat_retry_timer_arms, qat_retry_timer_wakes;
++SYSCTL_ULONG(_hw, OID_AUTO, qat_retry_timer_arms, CTLFLAG_RD,
++    &qat_retry_timer_arms, 0, "Fallback timer requests");
++SYSCTL_ULONG(_hw, OID_AUTO, qat_retry_timer_wakes, CTLFLAG_RD,
++    &qat_retry_timer_wakes, 0, "Fallback timer executions");
+ 
+ MALLOC_DEFINE(M_QAT_OCF, "qat_ocf", "qat_ocf(4) memory allocations");
+ 
+@@ -100,10 +110,19 @@
+ qat_ocf_unblock(void *arg, int pending)
+ {
+ 	struct qat_ocf_softc *sc = arg;
+-
++	u_int fixed = atomic_load_int(&qat_retry_wakeup_fix);
++
++	atomic_add_long(&qat_retry_timer_wakes, 1);
++	/* Consume this notification before publishing the wakeup. A new retry
++	 * can publish retry_pending after crypto_unblock() makes work runnable;
++	 * the old notification must not erase that newer request.
++	 */
++	if (fixed)
++		atomic_store_int(&sc->retry_pending, 0);
+ 	if (sc->cryptodev_id >= 0)
+ 		crypto_unblock(sc->cryptodev_id, CRYPTO_SYMQ);
+-	atomic_store_int(&sc->retry_pending, 0);
++	if (!fixed)
++		atomic_store_int(&sc->retry_pending, 0);
+ }
+ 
+ static void
+@@ -112,7 +131,12 @@
+ 	atomic_store_int(&sc->retry_pending, 1);
+ 	/* A completion can race with opencrypto marking the queue blocked.
+ 	 * This delayed wakeup covers that race and a retry with no completion. */
+-	taskqueue_enqueue_timeout(taskqueue_thread, &sc->unblock_task, 1);
++	atomic_add_long(&qat_retry_timer_arms, 1);
++	/* Negative ticks retain an already armed deadline. New retry attempts
++	 * must not indefinitely push the only fallback wakeup into the future.
++	 */
++	taskqueue_enqueue_timeout(taskqueue_thread, &sc->unblock_task,
++	    atomic_load_int(&qat_retry_wakeup_fix) ? -1 : 1);
+ }
+ 
+ static void

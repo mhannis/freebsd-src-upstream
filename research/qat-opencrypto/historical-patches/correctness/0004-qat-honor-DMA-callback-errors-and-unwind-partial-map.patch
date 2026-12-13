@@ -1,0 +1,197 @@
+From 9077e45594d5dd0f78d1489cfe319f30b7696f3b Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Fri, 11 Dec 2026 23:47:19 -0500
+Subject: [PATCH 4/9] qat: honor DMA callback errors and unwind partial maps
+
+---
+ sys/dev/qat/include/qat_ocf_mem_pool.h |  3 +++
+ sys/dev/qat/qat/qat_ocf.c              | 30 ++++++++++++++++++--------
+ sys/dev/qat/qat/qat_ocf_mem_pool.c     | 20 +++++++++++++----
+ 3 files changed, 40 insertions(+), 13 deletions(-)
+
+diff --git a/sys/dev/qat/include/qat_ocf_mem_pool.h b/sys/dev/qat/include/qat_ocf_mem_pool.h
+index eb27302..33678da 100644
+--- a/sys/dev/qat/include/qat_ocf_mem_pool.h
++++ b/sys/dev/qat/include/qat_ocf_mem_pool.h
+@@ -55,10 +55,12 @@ struct qat_ocf_cookie {
+ 	/* Source SGLs */
+ 	struct qat_ocf_dma_mem src_dma_mem;
+ 	bus_addr_t src_buffer_list_paddr;
++	bool src_map_loaded;
+ 
+ 	/* Destination SGL */
+ 	struct qat_ocf_dma_mem dst_dma_mem;
+ 	bus_addr_t dst_buffer_list_paddr;
++	bool dst_map_loaded;
+ 
+ 	/* AAD - used only if separated AAD is used by OCF and HW requires
+ 	 * to have it at the beginning of source buffer */
+@@ -94,6 +96,7 @@ struct qat_ocf_load_cb_arg {
+ 	struct qat_ocf_cookie *qat_cookie;
+ 	CpaCySymDpOpData *pOpData;
+ 	int error;
++	bool mapped;
+ };
+ 
+ struct qat_ocf_instance {
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 36446f0..923b5a4 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -705,7 +705,8 @@ qat_ocf_load_aad(struct cryptop *crp, struct qat_ocf_cookie *qat_cookie)
+ 	args.crp_op = crp;
+ 	args.qat_cookie = qat_cookie;
+ 	args.pOpData = pOpData;
+-	args.error = 0;
++	args.error = EIO;
++	args.mapped = false;
+ 	status = bus_dmamap_load(qat_cookie->gcm_aad_dma_mem.dma_tag,
+ 				 qat_cookie->gcm_aad_dma_mem.dma_map,
+ 				 crp->crp_aad,
+@@ -713,7 +714,10 @@ qat_ocf_load_aad(struct cryptop *crp, struct qat_ocf_cookie *qat_cookie)
+ 				 qat_ocf_crypto_load_aadbuf_cb,
+ 				 &args,
+ 				 BUS_DMA_NOWAIT);
+-	qat_cookie->is_sep_aad_used = CPA_TRUE;
++	if (status == 0 && args.mapped)
++		qat_cookie->is_sep_aad_used = CPA_TRUE;
++	if (status == 0)
++		status = args.error;
+ 
+ 	/* Right after this step we have AAD placed in the first flat buffer
+ 	 * in source SGL */
+@@ -762,20 +766,27 @@ qat_ocf_load(struct cryptop *crp, struct qat_ocf_cookie *qat_cookie)
+ 	args.crp_op = crp;
+ 	args.qat_cookie = qat_cookie;
+ 	args.pOpData = pOpData;
+-	args.error = 0;
++	args.error = EIO;
++	args.mapped = false;
+ 	status = bus_dmamap_load_crp_buffer(qat_cookie->src_dma_mem.dma_tag,
+ 					    qat_cookie->src_dma_mem.dma_map,
+ 					    &crp->crp_buf,
+ 					    qat_ocf_crypto_load_buf_cb,
+ 					    &args,
+ 					    BUS_DMA_NOWAIT);
+-	if (CPA_STATUS_SUCCESS != status)
++	if (status == 0 && args.mapped)
++		qat_cookie->src_map_loaded = true;
++	if (status == 0)
++		status = args.error;
++	if (status != 0)
+ 		goto fail;
+ 	pOpData->srcBuffer = qat_cookie->src_buffer_list_paddr;
+ 	pOpData->srcBufferLen = CPA_DP_BUFLIST;
+ 
+ 	/* Load destination buffer */
+ 	if (CRYPTO_HAS_OUTPUT_BUFFER(crp)) {
++		args.error = EIO;
++		args.mapped = false;
+ 		status =
+ 		    bus_dmamap_load_crp_buffer(qat_cookie->dst_dma_mem.dma_tag,
+ 					       qat_cookie->dst_dma_mem.dma_map,
+@@ -783,7 +794,11 @@ qat_ocf_load(struct cryptop *crp, struct qat_ocf_cookie *qat_cookie)
+ 					       qat_ocf_crypto_load_obuf_cb,
+ 					       &args,
+ 					       BUS_DMA_NOWAIT);
+-		if (CPA_STATUS_SUCCESS != status)
++		if (status == 0 && args.mapped)
++			qat_cookie->dst_map_loaded = true;
++		if (status == 0)
++			status = args.error;
++		if (status != 0)
+ 			goto fail;
+ 		pOpData->dstBuffer = qat_cookie->dst_buffer_list_paddr;
+ 		pOpData->dstBufferLen = CPA_DP_BUFLIST;
+@@ -831,7 +846,6 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 	struct qat_ocf_instance *qat_instance = NULL;
+ 	CpaCySymDpOpData *pOpData = NULL;
+ 	struct qat_ocf_cookie *qat_cookie = NULL;
+-	CpaBoolean memLoaded = CPA_FALSE;
+ 
+ 	rc = qat_ocf_check_input(dev, crp);
+ 	if (rc)
+@@ -874,7 +888,6 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 		rc = EIO;
+ 		goto fail;
+ 	}
+-	memLoaded = CPA_TRUE;
+ 
+ 	status = qat_ocf_cookie_dma_pre_sync(crp, pOpData);
+ 	if (CPA_STATUS_SUCCESS != status) {
+@@ -928,8 +941,7 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 	return 0;
+ fail:
+ 	if (qat_cookie) {
+-		if (memLoaded)
+-			qat_ocf_cookie_dma_unload(crp, pOpData);
++		qat_ocf_cookie_dma_unload(crp, pOpData);
+ 		qat_ocf_cookie_free(qat_instance, qat_cookie);
+ 	}
+ 	crp->crp_etype = rc;
+diff --git a/sys/dev/qat/qat/qat_ocf_mem_pool.c b/sys/dev/qat/qat/qat_ocf_mem_pool.c
+index cec5b0d..b82ce41 100644
+--- a/sys/dev/qat/qat/qat_ocf_mem_pool.c
++++ b/sys/dev/qat/qat/qat_ocf_mem_pool.c
+@@ -82,6 +82,7 @@ qat_ocf_crypto_load_aadbuf_cb(void *_arg,
+ 		arg->error = error;
+ 		return;
+ 	}
++	arg->mapped = true;
+ 
+ 	qat_cookie = arg->qat_cookie;
+ 	arg->error = qat_ocf_populate_buf_list_cb(
+@@ -103,6 +104,7 @@ qat_ocf_crypto_load_buf_cb(void *_arg,
+ 		arg->error = error;
+ 		return;
+ 	}
++	arg->mapped = true;
+ 
+ 	qat_cookie = arg->qat_cookie;
+ 
+@@ -130,6 +132,7 @@ qat_ocf_crypto_load_obuf_cb(void *_arg,
+ 		arg->error = error;
+ 		return;
+ 	}
++	arg->mapped = true;
+ 
+ 	crp = arg->crp_op;
+ 	qat_cookie = arg->qat_cookie;
+@@ -301,6 +304,8 @@ qat_ocf_clear_cookie(struct qat_ocf_cookie *qat_cookie)
+ {
+ 	qat_cookie->src_buffers.numBuffers = 0;
+ 	qat_cookie->dst_buffers.numBuffers = 0;
++	qat_cookie->src_map_loaded = false;
++	qat_cookie->dst_map_loaded = false;
+ 	qat_cookie->is_sep_aad_used = CPA_FALSE;
+ 	explicit_bzero(qat_cookie->qat_ocf_iv_buf,
+ 		       sizeof(qat_cookie->qat_ocf_iv_buf));
+@@ -384,14 +389,21 @@ qat_ocf_cookie_dma_unload(struct cryptop *crp, CpaCySymDpOpData *pOpData)
+ 	if (NULL == qat_cookie)
+ 		return CPA_STATUS_FAIL;
+ 
+-	bus_dmamap_unload(qat_cookie->src_dma_mem.dma_tag,
+-			  qat_cookie->src_dma_mem.dma_map);
+-	if (CRYPTO_HAS_OUTPUT_BUFFER(crp))
++	if (qat_cookie->src_map_loaded) {
++		bus_dmamap_unload(qat_cookie->src_dma_mem.dma_tag,
++				  qat_cookie->src_dma_mem.dma_map);
++		qat_cookie->src_map_loaded = false;
++	}
++	if (qat_cookie->dst_map_loaded) {
+ 		bus_dmamap_unload(qat_cookie->dst_dma_mem.dma_tag,
+ 				  qat_cookie->dst_dma_mem.dma_map);
+-	if (qat_cookie->is_sep_aad_used)
++		qat_cookie->dst_map_loaded = false;
++	}
++	if (qat_cookie->is_sep_aad_used) {
+ 		bus_dmamap_unload(qat_cookie->gcm_aad_dma_mem.dma_tag,
+ 				  qat_cookie->gcm_aad_dma_mem.dma_map);
++		qat_cookie->is_sep_aad_used = CPA_FALSE;
++	}
+ 
+ 	return CPA_STATUS_SUCCESS;
+ }
+-- 
+2.45.0.windows.1
+

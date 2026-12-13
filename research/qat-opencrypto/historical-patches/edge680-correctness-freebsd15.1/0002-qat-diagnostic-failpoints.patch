@@ -1,0 +1,120 @@
+From 3dd9271df6a9d7a69858a0a189c5651b11a455dc Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:10:23 -0500
+Subject: [PATCH] qat tests: add disabled failpoints for DMA and initialization
+ cleanup
+
+---
+ sys/dev/qat/qat/qat_ocf_mem_pool.c         | 13 +++++++++++++
+ sys/dev/qat/qat_common/adf_freebsd_admin.c |  7 +++++++
+ sys/dev/qat/qat_common/adf_transport.c     |  3 +++
+ 3 files changed, 23 insertions(+)
+
+diff --git a/sys/dev/qat/qat/qat_ocf_mem_pool.c b/sys/dev/qat/qat/qat_ocf_mem_pool.c
+index 6224f0b9a..d3b4a8b3b 100644
+--- a/sys/dev/qat/qat/qat_ocf_mem_pool.c
++++ b/sys/dev/qat/qat/qat_ocf_mem_pool.c
+@@ -5,6 +5,7 @@
+ #include <sys/systm.h>
+ #include <sys/bus.h>
+ #include <sys/kernel.h>
++#include <sys/fail.h>
+ #include <sys/mbuf.h>
+ #include <sys/mutex.h>
+ #include <machine/bus.h>
+@@ -34,6 +35,8 @@ qat_ocf_alloc_single_cb(void *arg, bus_dma_segment_t *segs, int nseg, int error)
+ 	if (error != 0)
+ 		return;
+ 	result->mapped = true;
++	KFAIL_POINT_CODE(DEBUG_FP, qat_cookie_dma,
++	    result->error = RETURN_VALUE; return);
+ 	if (nseg != 1) {
+ 		result->error = EFBIG;
+ 		return;
+@@ -93,6 +96,8 @@ qat_ocf_crypto_load_aadbuf_cb(void *_arg,
+ 		return;
+ 	}
+ 	arg->mapped = true;
++	KFAIL_POINT_CODE(DEBUG_FP, qat_aad_sgl,
++	    arg->error = RETURN_VALUE; return);
+ 
+ 	qat_cookie = arg->qat_cookie;
+ 	arg->error = qat_ocf_populate_buf_list_cb(
+@@ -115,6 +120,8 @@ qat_ocf_crypto_load_buf_cb(void *_arg,
+ 		return;
+ 	}
+ 	arg->mapped = true;
++	KFAIL_POINT_CODE(DEBUG_FP, qat_src_sgl,
++	    arg->error = RETURN_VALUE; return);
+ 
+ 	qat_cookie = arg->qat_cookie;
+ 
+@@ -143,6 +150,8 @@ qat_ocf_crypto_load_obuf_cb(void *_arg,
+ 		return;
+ 	}
+ 	arg->mapped = true;
++	KFAIL_POINT_CODE(DEBUG_FP, qat_dst_sgl,
++	    arg->error = RETURN_VALUE; return);
+ 
+ 	crp = arg->crp_op;
+ 	qat_cookie = arg->qat_cookie;
+@@ -443,6 +452,10 @@ qat_ocf_cookie_pool_init(struct qat_ocf_instance *instance, device_t dev)
+ 		struct qat_ocf_dma_mem *entry_dma_mem;
+ 
+ 		entry_dma_mem = &instance->cookie_dmamem[i];
++		KFAIL_POINT_CODE_COND(DEBUG_FP, qat_cookie_pool, i == 2, 0,
++		    error = RETURN_VALUE);
++		if (error != 0)
++			break;
+ 
+ 		/* Allocate DMA segment for cache entry.
+ 		 * Cache has to be stored in DMAable mem due to
+diff --git a/sys/dev/qat/qat_common/adf_freebsd_admin.c b/sys/dev/qat/qat_common/adf_freebsd_admin.c
+index eed6aea6e..d4a00aa59 100644
+--- a/sys/dev/qat/qat_common/adf_freebsd_admin.c
++++ b/sys/dev/qat/qat_common/adf_freebsd_admin.c
+@@ -16,6 +16,7 @@
+ #include <sys/sx.h>
+ #include <sys/malloc.h>
+ #include <sys/systm.h>
++#include <sys/fail.h>
+ #include <dev/pci/pcivar.h>
+ #include <machine/bus_dma.h>
+ 
+@@ -551,6 +552,12 @@ adf_init_admin_comms(struct adf_accel_dev *accel_dev)
+ 		return ret;
+ 	}
+ 
++	KFAIL_POINT_CODE(DEBUG_FP, qat_admin_after_const,
++	    adf_free_admin_maps(accel_dev, admin);
++	    bus_dma_mem_free(&admin->dma_mem);
++	    kfree(admin);
++	    return RETURN_VALUE);
++
+ 	/* DMA ARAM address map */
+ 	if (accel_dev->aram_info) {
+ 		map_result.addr = &admin->aram_map_phys_addr;
+diff --git a/sys/dev/qat/qat_common/adf_transport.c b/sys/dev/qat/qat_common/adf_transport.c
+index b0bbb9af8..2098a9644 100644
+--- a/sys/dev/qat/qat_common/adf_transport.c
++++ b/sys/dev/qat/qat_common/adf_transport.c
+@@ -11,6 +11,7 @@
+ #include "adf_transport_access_macros.h"
+ #include "adf_transport_internal.h"
+ #include <linux/delay.h>
++#include <sys/fail.h>
+ #include "adf_accel_devices.h"
+ #include "adf_transport_internal.h"
+ #include "adf_transport_access_macros.h"
+@@ -629,6 +630,8 @@ adf_init_bank(struct adf_accel_dev *accel_dev,
+ 		}
+ 	}
+ 
++	KFAIL_POINT_CODE_COND(DEBUG_FP, qat_bank_init, bank_num == 3, 0,
++	    goto err);
+ 	if (adf_bank_debugfs_add(bank)) {
+ 		device_printf(GET_DEV(accel_dev),
+ 			      "Failed to add bank debugfs entry\n");
+-- 
+2.45.0.windows.1
+

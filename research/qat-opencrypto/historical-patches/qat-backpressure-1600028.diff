@@ -1,0 +1,136 @@
+diff --git a/sys/dev/qat/include/qat_ocf_mem_pool.h b/sys/dev/qat/include/qat_ocf_mem_pool.h
+index 75e7b627f..dc221fbb7 100644
+--- a/sys/dev/qat/include/qat_ocf_mem_pool.h
++++ b/sys/dev/qat/include/qat_ocf_mem_pool.h
+@@ -100,8 +100,11 @@ struct qat_ocf_load_cb_arg {
+ 	bool mapped;
+ };
+ 
++struct qat_ocf_softc;
++
+ struct qat_ocf_instance {
+ 	CpaInstanceHandle cyInstHandle;
++	struct qat_ocf_softc *softc;
+ 	struct mtx cyInstMtx;
+ 	struct qat_ocf_dma_mem cookie_dmamem[QAT_OCF_MEM_POOL_SIZE];
+ 	struct qat_ocf_cookie *cookie_pool[QAT_OCF_MEM_POOL_SIZE];
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 55460f1f0..b3e11f383 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -65,6 +65,8 @@ struct qat_ocf_softc {
+ 	bool accepting_sessions;
+ 	struct qat_ocf_retired_list retired;
+ 	struct timeout_task reclaim_task;
++	struct timeout_task unblock_task;
++	volatile u_int retry_pending;
+ 	u_int deferred_sessions;
+ 	u_int reclaimed_sessions;
+ };
+@@ -79,6 +81,25 @@ static int qat_ocf_newsession(device_t dev,
+ static int qat_ocf_attach(device_t dev);
+ static int qat_ocf_detach(device_t dev);
+ 
++static void
++qat_ocf_unblock(void *arg, int pending)
++{
++	struct qat_ocf_softc *sc = arg;
++
++	if (sc->cryptodev_id >= 0)
++		crypto_unblock(sc->cryptodev_id, CRYPTO_SYMQ);
++	atomic_store_int(&sc->retry_pending, 0);
++}
++
++static void
++qat_ocf_retry_later(struct qat_ocf_softc *sc)
++{
++	atomic_store_int(&sc->retry_pending, 1);
++	/* A completion can race with opencrypto marking the queue blocked.
++	 * This delayed wakeup covers that race and a retry with no completion. */
++	taskqueue_enqueue_timeout(taskqueue_thread, &sc->unblock_task, 1);
++}
++
+ static void
+ symDpCallback(CpaCySymDpOpData *pOpData,
+ 	      CpaStatus result,
+@@ -154,6 +175,9 @@ symDpCallback(CpaCySymDpOpData *pOpData,
+ 
+ exit:
+ 	qat_ocf_cookie_free(qat_instance, qat_cookie);
++	if (atomic_load_int(&qat_instance->softc->retry_pending) != 0 &&
++	    qat_instance->softc->cryptodev_id >= 0)
++		crypto_unblock(qat_instance->softc->cryptodev_id, CRYPTO_SYMQ);
+ 	crp->crp_etype = rc;
+ 	crypto_done(crp);
+ 
+@@ -915,6 +939,7 @@ qat_ocf_check_input(device_t dev, struct cryptop *crp)
+ static int
+ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ {
++	struct qat_ocf_softc *sc = device_get_softc(dev);
+ 	CpaStatus status = CPA_STATUS_SUCCESS;
+ 	int rc = 0;
+ 	struct qat_ocf_dsession *qat_dsession = NULL;
+@@ -937,7 +962,7 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 
+ 	status = qat_ocf_cookie_alloc(qat_instance, &qat_cookie);
+ 	if (CPA_STATUS_SUCCESS != status) {
+-		rc = EAGAIN;
++		rc = ERESTART;
+ 		goto fail;
+ 	}
+ 
+@@ -991,7 +1016,7 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 		status = qat_ocf_handle_session_update(qat_dsession, crp);
+ 		if (CPA_STATUS_RESOURCE == status) {
+ 			mtx_unlock(&qat_instance->cyInstMtx);
+-			rc = EAGAIN;
++			rc = ERESTART;
+ 			goto fail;
+ 		} else if (CPA_STATUS_SUCCESS != status) {
+ 			mtx_unlock(&qat_instance->cyInstMtx);
+@@ -1004,7 +1029,7 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 	mtx_unlock(&qat_instance->cyInstMtx);
+ 	if (CPA_STATUS_SUCCESS != status) {
+ 		if (CPA_STATUS_RETRY == status) {
+-			rc = EAGAIN;
++			rc = ERESTART;
+ 			goto fail;
+ 		}
+ 		device_printf(dev,
+@@ -1020,6 +1045,10 @@ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ 		qat_ocf_cookie_dma_unload(crp, pOpData);
+ 		qat_ocf_cookie_free(qat_instance, qat_cookie);
+ 	}
++	if (rc == ERESTART) {
++		qat_ocf_retry_later(sc);
++		return ERESTART;
++	}
+ 	crp->crp_etype = rc;
+ 	crypto_done(crp);
+ 
+@@ -1139,6 +1168,7 @@ qat_ocf_start_instances(struct qat_ocf_softc *qat_softc, device_t dev)
+ 
+ 		qat_ocf_instance = &qat_softc->cyInstHandles[startedInstances];
+ 		qat_ocf_instance->cyInstHandle = cyInstHandle;
++		qat_ocf_instance->softc = qat_softc;
+ 		mtx_init(&qat_ocf_instance->cyInstMtx,
+ 			 "Instance MTX",
+ 			 NULL,
+@@ -1234,6 +1264,7 @@ qat_ocf_deinit(struct qat_ocf_softc *qat_softc)
+ 	qat_softc->accepting_sessions = false;
+ 	mtx_unlock(&qat_softc->state_mtx);
+ 	taskqueue_drain_timeout(taskqueue_thread, &qat_softc->reclaim_task);
++	taskqueue_drain_timeout(taskqueue_thread, &qat_softc->unblock_task);
+ 
+ 	if (qat_softc->cryptodev_id >= 0) {
+ 		crypto_unregister_all(qat_softc->cryptodev_id);
+@@ -1336,6 +1367,8 @@ qat_ocf_attach(device_t dev)
+ 	STAILQ_INIT(&qat_softc->retired);
+ 	TIMEOUT_TASK_INIT(taskqueue_thread, &qat_softc->reclaim_task, 0,
+ 	    qat_ocf_reclaim, qat_softc);
++	TIMEOUT_TASK_INIT(taskqueue_thread, &qat_softc->unblock_task, 0,
++	    qat_ocf_unblock, qat_softc);
+ 	SYSCTL_ADD_UINT(device_get_sysctl_ctx(dev),
+ 	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
+ 	    "deferred_sessions", CTLFLAG_RD, &qat_softc->deferred_sessions, 0,

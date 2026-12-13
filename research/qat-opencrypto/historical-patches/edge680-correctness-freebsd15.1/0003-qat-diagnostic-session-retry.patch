@@ -1,0 +1,33 @@
+From 88b59ad1d2dfc83b052837f3e46e972322dfbd79 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:21:59 -0500
+Subject: [PATCH] qat tests: permit deferred session reclamation injection
+
+---
+ sys/dev/qat/qat/qat_ocf.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 55460f1f0..6c9d3cb8c 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -12,6 +12,7 @@
+ #include <sys/sysctl.h>
+ #include <sys/sx.h>
+ #include <sys/taskqueue.h>
++#include <sys/fail.h>
+ 
+ /* Cryptodev headers */
+ #include <opencrypto/cryptodev.h>
+@@ -621,6 +622,8 @@ qat_ocf_remove_session(device_t dev,
+ 
+ 	if (NULL == qat_session->sessionCtx)
+ 		return CPA_STATUS_SUCCESS;
++	KFAIL_POINT_CODE(DEBUG_FP, qat_session_reclaim,
++	    return CPA_STATUS_RETRY);
+ 
+ 	/* The Intel callback count drops after symDpCallback returns.  Never
+ 	 * wait here: freesession may itself run from that completion callback. */
+-- 
+2.45.0.windows.1
+

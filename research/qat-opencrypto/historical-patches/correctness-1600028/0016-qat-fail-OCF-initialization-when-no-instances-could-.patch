@@ -1,0 +1,25 @@
+From b15a4922656b2d972e282bd260bf8e07f6e48597 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:21:26 -0500
+Subject: [PATCH 16/16] qat: fail OCF initialization when no instances could
+ start
+
+---
+ sys/dev/qat/qat/qat_ocf.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/sys/dev/qat/qat/qat_ocf.c b/sys/dev/qat/qat/qat_ocf.c
+index 12edf2352..55460f1f0 100644
+--- a/sys/dev/qat/qat/qat_ocf.c
++++ b/sys/dev/qat/qat/qat_ocf.c
+@@ -1263,7 +1263,9 @@ qat_ocf_init(struct qat_ocf_softc *qat_softc)
+ 	}
+ 
+ 	/* Register only if instances available */
+-	if (qat_softc->numCyInstances) {
++	if (qat_softc->numCyInstances == 0)
++		goto fail;
++	{
+ 		cryptodev_id =
+ 		    crypto_get_driverid(qat_softc->sc_dev,
+ 					sizeof(struct qat_ocf_dsession),

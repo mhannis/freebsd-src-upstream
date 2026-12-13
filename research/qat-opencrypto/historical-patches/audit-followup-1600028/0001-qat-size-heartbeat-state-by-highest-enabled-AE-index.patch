@@ -1,0 +1,36 @@
+From 7fcdb20ab4c9e2fa32e863c3b24254d7116e24c9 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 02:58:01 -0500
+Subject: [PATCH 1/2] qat: size heartbeat state by highest enabled AE index
+
+---
+ sys/dev/qat/qat_common/adf_heartbeat.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/sys/dev/qat/qat_common/adf_heartbeat.c b/sys/dev/qat/qat_common/adf_heartbeat.c
+index f77115100..1156aee2f 100644
+--- a/sys/dev/qat/qat_common/adf_heartbeat.c
++++ b/sys/dev/qat/qat_common/adf_heartbeat.c
+@@ -107,7 +107,10 @@ adf_get_heartbeat_status(struct adf_accel_dev *accel_dev)
+ {
+ 	struct icp_qat_fw_init_admin_hb_cnt *live_s, *last_s, *curr_s;
+ 	struct adf_hw_device_data *hw_device = accel_dev->hw_device;
+-	const size_t max_aes = hw_device->get_num_aes(hw_device);
++	/* Firmware indexes heartbeat counters by physical AE number, not by
++	 * the number of enabled AEs.  A fused-off AE can leave a hole in the
++	 * mask, so the array must span its highest set bit. */
++	const size_t max_aes = flsll(hw_device->ae_mask);
+ 	const size_t hb_ctrs = hw_device->heartbeat_ctr_num;
+ 	const size_t stats_size =
+ 	    max_aes * hb_ctrs * sizeof(struct icp_qat_fw_init_admin_hb_cnt);
+@@ -116,6 +119,10 @@ adf_get_heartbeat_status(struct adf_accel_dev *accel_dev)
+ 	u16 *count_s;
+ 	u64 ae_mask = 0;
+ 
++	if (max_aes == 0 ||
++	    2 * stats_size + max_aes * hb_ctrs * sizeof(u16) > PAGE_SIZE)
++		return EINVAL;
++
+ 	/*
+ 	 * Memory layout of Heartbeat
+ 	 *

@@ -1,0 +1,75 @@
+From 05698dcc6c7c9a71d1d6b8a2184ca96100a57c47 Mon Sep 17 00:00:00 2001
+From: mhannis <60040465+mhannis@users.noreply.github.com>
+Date: Sat, 12 Dec 2026 01:02:42 -0500
+Subject: [PATCH 11/16] qat: avoid removing transport sysctls already freed by
+ shutdown
+
+---
+ .../qat/qat_common/adf_freebsd_transport_debug.c   | 14 +++++++-------
+ sys/dev/qat/qat_common/adf_transport.c             | 11 ++++++-----
+ 2 files changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/sys/dev/qat/qat_common/adf_freebsd_transport_debug.c b/sys/dev/qat/qat_common/adf_freebsd_transport_debug.c
+index bc7c6f52e..fefedf3fd 100644
+--- a/sys/dev/qat/qat_common/adf_freebsd_transport_debug.c
++++ b/sys/dev/qat/qat_common/adf_freebsd_transport_debug.c
+@@ -114,9 +114,9 @@ void
+ adf_ring_debugfs_rm(struct adf_etr_ring_data *ring)
+ {
+ 	if (ring->ring_debug) {
+-		sysctl_ctx_entry_del(&ring->bank->accel_dev->sysctl_ctx,
+-		    ring->ring_debug->debug);
+-		sysctl_remove_oid(ring->ring_debug->debug, 1, 1);
++		if (sysctl_ctx_entry_del(&ring->bank->accel_dev->sysctl_ctx,
++		    ring->ring_debug->debug) == 0)
++			sysctl_remove_oid(ring->ring_debug->debug, 1, 1);
+ 		free(ring->ring_debug, M_QAT);
+ 		ring->ring_debug = NULL;
+ 	}
+@@ -221,13 +221,13 @@ adf_bank_debugfs_rm(struct adf_etr_bank_data *bank)
+ 	struct sysctl_ctx_list *ctx = &bank->accel_dev->sysctl_ctx;
+ 
+ 	if (bank->bank_debug_cfg != NULL) {
+-		sysctl_ctx_entry_del(ctx, bank->bank_debug_cfg);
+-		sysctl_remove_oid(bank->bank_debug_cfg, 1, 1);
++		if (sysctl_ctx_entry_del(ctx, bank->bank_debug_cfg) == 0)
++			sysctl_remove_oid(bank->bank_debug_cfg, 1, 1);
+ 		bank->bank_debug_cfg = NULL;
+ 	}
+ 	if (bank->bank_debug_dir != NULL) {
+-		sysctl_ctx_entry_del(ctx, bank->bank_debug_dir);
+-		sysctl_remove_oid(bank->bank_debug_dir, 1, 1);
++		if (sysctl_ctx_entry_del(ctx, bank->bank_debug_dir) == 0)
++			sysctl_remove_oid(bank->bank_debug_dir, 1, 1);
+ 		bank->bank_debug_dir = NULL;
+ 	}
+ }
+diff --git a/sys/dev/qat/qat_common/adf_transport.c b/sys/dev/qat/qat_common/adf_transport.c
+index 0352fad35..b0bbb9af8 100644
+--- a/sys/dev/qat/qat_common/adf_transport.c
++++ b/sys/dev/qat/qat_common/adf_transport.c
+@@ -723,8 +723,9 @@ adf_init_etr_data(struct adf_accel_dev *accel_dev)
+ 	while (initialized_banks > 0)
+ 		cleanup_bank(&etr_data->banks[--initialized_banks]);
+ 	if (etr_data->debug != NULL) {
+-		sysctl_ctx_entry_del(&accel_dev->sysctl_ctx, etr_data->debug);
+-		sysctl_remove_oid(etr_data->debug, 1, 1);
++		if (sysctl_ctx_entry_del(&accel_dev->sysctl_ctx,
++		    etr_data->debug) == 0)
++			sysctl_remove_oid(etr_data->debug, 1, 1);
+ 	}
+ 	kfree(etr_data->banks);
+ 	kfree(etr_data);
+@@ -789,9 +790,9 @@ adf_cleanup_etr_data(struct adf_accel_dev *accel_dev)
+ 	if (etr_data) {
+ 		adf_cleanup_etr_handles(accel_dev);
+ 		if (etr_data->debug != NULL) {
+-			sysctl_ctx_entry_del(&accel_dev->sysctl_ctx,
+-			    etr_data->debug);
+-			sysctl_remove_oid(etr_data->debug, 1, 1);
++			if (sysctl_ctx_entry_del(&accel_dev->sysctl_ctx,
++			    etr_data->debug) == 0)
++				sysctl_remove_oid(etr_data->debug, 1, 1);
+ 		}
+ 		kfree(etr_data->banks);
+ 		kfree(etr_data);
