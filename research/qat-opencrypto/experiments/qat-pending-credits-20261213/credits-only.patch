@@ -1,0 +1,86 @@
+--- pending/qat_ocf.c
++++ credits/qat_ocf.c
+@@ -88,6 +88,10 @@
+ static u_int qat_pending_limit = QAT_PENDING_MAX;
+ SYSCTL_UINT(_hw, OID_AUTO, qat_pending_limit, CTLFLAG_RW,
+     &qat_pending_limit, 0, "Pending cap per instance, clamped to 1..1024");
++/* Zero is the first candidate's behavior; nonzero gates wakeups on credits. */
++static u_int qat_pending_minfree;
++SYSCTL_UINT(_hw, OID_AUTO, qat_pending_minfree, CTLFLAG_RW,
++    &qat_pending_minfree, 0, "Minimum available ring slots before worker wake, max 64");
+ static u_int qat_pending_force;
+ SYSCTL_UINT(_hw, OID_AUTO, qat_pending_force, CTLFLAG_RW,
+     &qat_pending_force, 0, "Diagnostic: send idle admissions through worker");
+@@ -1210,6 +1214,20 @@
+ 	if (inst->pending_count == 0 || inst->pending_busy || inst->pending_running ||
+ 	    inst->pending_notified)
+ 		return;
++	Cpa32U capacity, inflight;
++	u_int threshold = MIN(atomic_load_int(&qat_pending_minfree), 64);
++	if (threshold != 0 && icp_sal_SymGetInflightRequests(inst->cyInstHandle,
++	    &capacity, &inflight) == CPA_STATUS_SUCCESS &&
++	    (inflight >= capacity || capacity - inflight < MIN(threshold, capacity))) {
++		inst->pending_credit_waits++;
++		/* Inflight is decremented after this OCF callback. Never rely on
++		 * another callback existing, even for a one-entry test ring. */
++		if (!inst->pending_fallback) {
++			inst->pending_fallback = true;
++			taskqueue_enqueue_timeout(inst->pending_tq, &inst->pending_task, -1);
++		}
++		return;
++	}
+ 	inst->pending_notified = true;
+ 	inst->pending_kicks++;
+ 	taskqueue_enqueue_timeout(inst->pending_tq, &inst->pending_task, 0);
+@@ -1257,6 +1275,7 @@
+ 
+ 	mtx_lock(&inst->pending_mtx);
+ 	inst->pending_notified = false;
++	inst->pending_fallback = false;
+ 	inst->pending_running = true;
+ 	inst->pending_runs++;
+ 	mtx_unlock(&inst->pending_mtx);
+@@ -1361,7 +1380,7 @@
+ {
+ 	struct qat_ocf_softc *sc = device_get_softc((device_t)arg1);
+ 	struct sbuf *sb = sbuf_new_for_sysctl(NULL, NULL, 2048, req);
+-	uint64_t v[10];
++	uint64_t v[11];
+ 	int error;
+ 	if (sb == NULL)
+ 		return ENOMEM;
+@@ -1374,11 +1393,12 @@
+ 		v[4] = inst->pending_retries; v[5] = inst->pending_full;
+ 		v[6] = inst->pending_errors; v[7] = inst->pending_highwater;
+ 		v[8] = inst->pending_runs; v[9] = inst->pending_kicks;
++		v[10] = inst->pending_credit_waits;
+ 		mtx_unlock(&inst->pending_mtx);
+-		sbuf_printf(sb, "%s%d:pending=%ju,busy=%ju,admitted=%ju,submitted=%ju,retries=%ju,full=%ju,errors=%ju,highwater=%ju,runs=%ju,kicks=%ju",
++		sbuf_printf(sb, "%s%d:pending=%ju,busy=%ju,admitted=%ju,submitted=%ju,retries=%ju,full=%ju,errors=%ju,highwater=%ju,runs=%ju,kicks=%ju,credit_waits=%ju",
+ 		    i ? " " : "", i, (uintmax_t)v[0], (uintmax_t)v[1], (uintmax_t)v[2],
+ 		    (uintmax_t)v[3], (uintmax_t)v[4], (uintmax_t)v[5], (uintmax_t)v[6],
+-		    (uintmax_t)v[7], (uintmax_t)v[8], (uintmax_t)v[9]);
++		    (uintmax_t)v[7], (uintmax_t)v[8], (uintmax_t)v[9], (uintmax_t)v[10]);
+ 	}
+ 	sx_sunlock(&sc->control_sx);
+ 	error = sbuf_finish(sb);
+@@ -1535,6 +1555,7 @@
+ 		qat_ocf_instance->pending_head = 0;
+ 		qat_ocf_instance->pending_busy = false;
+ 		qat_ocf_instance->pending_running = false;
++		qat_ocf_instance->pending_fallback = false;
+ 		qat_ocf_instance->pending_notified = false;
+ 		qat_ocf_instance->pending_cookie = NULL;
+ 		qat_ocf_instance->pending_tq = taskqueue_create("qat_pending", M_WAITOK,
+--- pending/qat_ocf_mem_pool.h
++++ credits/qat_ocf_mem_pool.h
+@@ -121,7 +121,8 @@
+ 	struct qat_ocf_cookie *pending_cookie;
+ 	u_int pending_head, pending_count;
+ 	u_int pending_generation, pending_attempt_generation;
+-	bool pending_busy, pending_notified, pending_running;
++	bool pending_busy, pending_notified, pending_running, pending_fallback;
++	uint64_t pending_credit_waits;
+ 	uint64_t pending_admitted, pending_retries, pending_submitted;
+ 	uint64_t pending_full, pending_errors, pending_runs, pending_kicks;
+ 	u_int pending_highwater;

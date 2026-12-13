@@ -1,5 +1,19 @@
 # Research checkpoint history
 
+## 2026-12-13 — driver-local queue and ring-credit experiments
+
+* Built a bounded request-reference queue with one retained prepared head,
+  per-instance workers, explicit admission failure and recovery fallback.
+* A uses the retained stock 15.1 kernel. Both module controls reproduced
+  their existing hashes; the first candidate also compiled for the 3400.
+* Independent reference, forced-shortage, terminal-error and cap tests passed.
+* Version 1 failed traffic acceptance: -2.62% balanced and -6.06% concentrated
+  A delivery, despite lower concentrated retransmissions. Retain its evidence.
+* A separate ring-credit wake gate reduced redundant retries and improved
+  delivery against version 1 in matched controls. Normal-baseline acceptance
+  and broader hardware coverage remain distinct requirements.
+* No production deployment, new core patch, DCO sign-off or PR was added.
+
 ## 2026-12-13 — driver-only direction and second-appliance correctness
 
 * Documented a stock-OpenCrypto deployment target, bounded unprepared-request

@@ -1,0 +1,30 @@
+{
+  "identity.txt": {
+    "sha256": [
+      [
+        "/boot/kernel/kernel",
+        "306f978366ce12fd224fabca7668c151a2b070d3500fe796b5bed9d1ac8857ee"
+      ],
+      [
+        "/boot/modules/qat.ko",
+        "61abe6759bd8579517bbe847769bece0305f03e1b372f14c88e358f849c45aee"
+      ]
+    ],
+    "selectors": []
+  },
+  "optional-credits.txt": {
+    "sha256": [
+      [
+        "/root/qat-pending-credits-20261213/qat.ko",
+        "ae63af87a449e1e9e6eff398b77623eba9a5887970d7a2d79da194f6e632417d"
+      ]
+    ],
+    "selectors": [
+      [
+        "hw.qat_pending_minfree",
+        "32"
+      ]
+    ]
+  },
+  "complete": true
+}

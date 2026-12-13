@@ -15,6 +15,11 @@ its `sys/` tree is not silently replaced by these experimental source snapshots.
 
 * [Status and limitations](STATUS.md)
 * [Driver-only plan using stock OpenCrypto](reports/QAT-DRIVER-ONLY-PLAN.md)
+* [Driver-only pending queue implementation](experiments/qat-pending-20261213/REVIEW.md)
+* [Pending queue traffic controls](experiments/qat-pending-20261213/TRAFFIC.md)
+* [Ring-credit wake experiment](experiments/qat-pending-credits-20261213/REVIEW.md)
+* [Linux/Intel design review](reports/LINUX-INTEL-QAT-REVIEW.md)
+* [Exclusive-owner submission experiment](experiments/qat-pending-owner-20261213/REVIEW.md)
 * [Second physical 680 correctness results](reports/B-CORRECTNESS.md)
 * [Physical correctness tracker](reports/UNPUBLISHED-QAT-TEST-TRACKER.md)
 * [Instance-selection experiment](experiments/qat-instance-balance-20261213/REVIEW.md)

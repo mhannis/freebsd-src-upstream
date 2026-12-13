@@ -2,6 +2,27 @@
 
 ## Latest direction and lab state
 
+Both physical 680s now use the stock 15.1 core with a driver-only QAT prototype;
+the 3400 retains its installed pfSense core. Native OpenCrypto backpressure is
+off. The owner implementation passed independent AES-GCM, invalid-tag,
+CBC/HMAC, finite retry, resource-shortage and recovery checks on all three.
+
+See the exclusive-owner experiment for direct and network results. Direct
+same-candidate locked/owner controls isolate API mutex omission, not the whole
+patch series or a stock-driver comparison. Network rekey checks are functional
+validation, not performance attribution. Experimental state remains in the
+isolated lab; production connections and firmware are unchanged.
+
+Earlier stages remain documented: the first queue failed traffic acceptance;
+ring-credit gating improved deliberately concentrated delivery by 8.82% versus
+its ordinary compatibility baseline but regressed paced balanced delivery by
+4.87%. Those observations are not silently promoted to a general improvement.
+The current owner experiment is distinct and still needs broader acceptance,
+including reset/recovery and stronger network controls before upstream review.
+
+The following planning-state paragraph is historical, preceding A's stock-core
+boot and the new driver-only experiments:
+
 The deployment target is now a QAT-only improvement on stock OpenCrypto.
 See [the ordered plan](reports/QAT-DRIVER-ONLY-PLAN.md); shared-framework
 experiments remain separate. No driver-local queue prototype is deployed.

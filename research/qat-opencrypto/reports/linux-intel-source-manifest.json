@@ -1,0 +1,93 @@
+[
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/qat_algs_send.c",
+    "blob": "b97b678823a9756c2f49e79f8500bfa1acf41d1b",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/qat_algs_send.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/adf_transport.c",
+    "blob": "1efdf46490f147d463fcc5ef9ee14127fb1028ff",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/adf_transport.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/adf_gen4_config.c",
+    "blob": "afcdfdd0a37af4a089c4347810769be20c2edea0",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/adf_gen4_config.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/adf_gen6_shared.c",
+    "blob": "ffe4525a1e6948fb8a620bfc70b84bc6f9d32e47",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/adf_gen6_shared.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_common/qat_crypto.c",
+    "blob": "101c6ea4167389a27814f4ac6cd7924570d9aaf6",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_common/qat_crypto.c"
+  },
+  {
+    "repository": "intel/qatlib",
+    "commit": "8db84f1a93f5e54493ae7c19f86c8669cd7405ff",
+    "path": "quickassist/lookaside/access_layer/src/qat_direct/io/adf_user_ETring_mgr_dp.c",
+    "blob": "35404b3fc82846cb34d5d7f5e6da0f011cac9ae2",
+    "url": "https://github.com/intel/qatlib/blob/8db84f1a93f5e54493ae7c19f86c8669cd7405ff/quickassist/lookaside/access_layer/src/qat_direct/io/adf_user_ETring_mgr_dp.c"
+  },
+  {
+    "repository": "intel/qatlib",
+    "commit": "8db84f1a93f5e54493ae7c19f86c8669cd7405ff",
+    "path": "quickassist/lookaside/access_layer/src/common/crypto/sym/lac_sym_dp.c",
+    "blob": "cb90978fc10adafc478382e8372edecbb2ff6c8a",
+    "url": "https://github.com/intel/qatlib/blob/8db84f1a93f5e54493ae7c19f86c8669cd7405ff/quickassist/lookaside/access_layer/src/common/crypto/sym/lac_sym_dp.c"
+  },
+  {
+    "repository": "intel/qatlib",
+    "commit": "8db84f1a93f5e54493ae7c19f86c8669cd7405ff",
+    "path": "README.md",
+    "blob": "e18c2d53183c90bf51fcbf90ec02c0a834f70eba",
+    "url": "https://github.com/intel/qatlib/blob/8db84f1a93f5e54493ae7c19f86c8669cd7405ff/README.md"
+  },
+  {
+    "repository": "intel/qatlib",
+    "commit": "8db84f1a93f5e54493ae7c19f86c8669cd7405ff",
+    "path": "quickassist/lookaside/access_layer/src/qat_direct/io/adf_user_ring.c",
+    "blob": "c4234576218aff571a977a00265c5ebeb3f5b61b",
+    "url": "https://github.com/intel/qatlib/blob/8db84f1a93f5e54493ae7c19f86c8669cd7405ff/quickassist/lookaside/access_layer/src/qat_direct/io/adf_user_ring.c"
+  },
+  {
+    "repository": "intel/qatlib",
+    "commit": "8db84f1a93f5e54493ae7c19f86c8669cd7405ff",
+    "path": "quickassist/lookaside/access_layer/src/qat_direct/io/adf_user_transport_ctrl.c",
+    "blob": "82894e1b918cb04a84c426b398f61d220b7235ed",
+    "url": "https://github.com/intel/qatlib/blob/8db84f1a93f5e54493ae7c19f86c8669cd7405ff/quickassist/lookaside/access_layer/src/qat_direct/io/adf_user_transport_ctrl.c"
+  },
+  {
+    "repository": "intel/qatlib",
+    "commit": "8db84f1a93f5e54493ae7c19f86c8669cd7405ff",
+    "path": "quickassist/lookaside/access_layer/src/sample_code/performance/crypto/cpa_sample_code_sym_perf_dp.c",
+    "blob": "d5e1fd60908b5cccb3444d38d4cbc06664383aa1",
+    "url": "https://github.com/intel/qatlib/blob/8db84f1a93f5e54493ae7c19f86c8669cd7405ff/quickassist/lookaside/access_layer/src/sample_code/performance/crypto/cpa_sample_code_sym_perf_dp.c"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "Documentation/ABI/testing/debugfs-driver-qat_telemetry",
+    "blob": "06097ee0f1540e3915854acafeb21d817ab64fb8",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/Documentation/ABI/testing/debugfs-driver-qat_telemetry"
+  },
+  {
+    "repository": "torvalds/linux",
+    "commit": "e1a93c1918306748a44cba93fdb3acc0cbfc2c68",
+    "path": "drivers/crypto/intel/qat/qat_4xxx/adf_4xxx_hw_data.c",
+    "blob": "7d9dd44ca4777ad0b312d8a7034ec9ef2c15d3da",
+    "url": "https://github.com/torvalds/linux/blob/e1a93c1918306748a44cba93fdb3acc0cbfc2c68/drivers/crypto/intel/qat/qat_4xxx/adf_4xxx_hw_data.c"
+  }
+]

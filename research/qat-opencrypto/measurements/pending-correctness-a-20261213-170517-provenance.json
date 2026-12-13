@@ -1,0 +1,16 @@
+{
+  "identity.txt": {
+    "sha256": [
+      [
+        "/boot/kernel/kernel",
+        "306f978366ce12fd224fabca7668c151a2b070d3500fe796b5bed9d1ac8857ee"
+      ],
+      [
+        "/boot/modules/qat.ko",
+        "61abe6759bd8579517bbe847769bece0305f03e1b372f14c88e358f849c45aee"
+      ]
+    ],
+    "selectors": []
+  },
+  "complete": true
+}

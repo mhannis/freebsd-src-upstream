@@ -1,0 +1,444 @@
+--- a/qat_ocf.c
++++ b/qat_ocf.c
+@@ -13,6 +13,7 @@
+ #include <sys/sx.h>
+ #include <sys/sbuf.h>
+ #include <sys/taskqueue.h>
++#include <sys/proc.h>
+ 
+ /* Cryptodev headers */
+ #include <opencrypto/cryptodev.h>
+@@ -79,6 +80,26 @@
+ static u_long qat_retry_callback_wakes;
+ SYSCTL_ULONG(_hw, OID_AUTO, qat_retry_callback_wakes, CTLFLAG_RD,
+     &qat_retry_callback_wakes, 0, "Native retry completion wake notifications");
++
++/* Experimental driver-only admission; compare with native backpressure off. */
++static u_int qat_pending_enable;
++SYSCTL_UINT(_hw, OID_AUTO, qat_pending_enable, CTLFLAG_RWTUN,
++    &qat_pending_enable, 0, "Retain resource-limited requests inside QAT");
++static u_int qat_pending_limit = QAT_PENDING_MAX;
++SYSCTL_UINT(_hw, OID_AUTO, qat_pending_limit, CTLFLAG_RW,
++    &qat_pending_limit, 0, "Pending cap per instance, clamped to 1..1024");
++static u_int qat_pending_force;
++SYSCTL_UINT(_hw, OID_AUTO, qat_pending_force, CTLFLAG_RW,
++    &qat_pending_force, 0, "Diagnostic: send idle admissions through worker");
++static u_int qat_pending_inject_retries;
++SYSCTL_UINT(_hw, OID_AUTO, qat_pending_inject_retries, CTLFLAG_RW,
++    &qat_pending_inject_retries, 0, "Diagnostic: finite pre-allocation resource failures");
++static u_int qat_pending_inject_enqueue;
++SYSCTL_UINT(_hw, OID_AUTO, qat_pending_inject_enqueue, CTLFLAG_RW,
++    &qat_pending_inject_enqueue, 0, "Diagnostic: finite prepared-head resource failures");
++static u_int qat_pending_inject_error;
++SYSCTL_UINT(_hw, OID_AUTO, qat_pending_inject_error, CTLFLAG_RW,
++    &qat_pending_inject_error, 0, "Diagnostic: finite prepared-head terminal errors");
+ 
+ MALLOC_DEFINE(M_QAT_OCF, "qat_ocf", "qat_ocf(4) memory allocations");
+ 
+@@ -121,6 +142,20 @@
+ 			      const struct crypto_session_params *csp);
+ static int qat_ocf_attach(device_t dev);
+ static int qat_ocf_detach(device_t dev);
++static void qat_pending_worker(void *, int);
++static void qat_pending_kick_locked(struct qat_ocf_instance *);
++
++static bool
++qat_pending_fault(u_int *value)
++{
++
++	u_int n;
++	while ((n = atomic_load_int(value)) != 0)
++		if (atomic_cmpset_int(value, n, n - 1))
++			return true;
++	return false;
++}
++
+ 
+ static void
+ qat_ocf_unblock(void *arg, int pending)
+@@ -230,6 +265,11 @@
+ 
+ exit:
+ 	qat_ocf_cookie_free(qat_instance, qat_cookie);
++	/* Publish recovery before crypto_done can release the last session. */
++	mtx_lock(&qat_instance->pending_mtx);
++	qat_instance->pending_generation++;
++	qat_pending_kick_locked(qat_instance);
++	mtx_unlock(&qat_instance->pending_mtx);
+ 	if (qat_instance->softc->cryptodev_id >= 0 &&
+ 	    atomic_load_int(&qat_instance->softc->retry_pending) != 0 &&
+ 	    (atomic_load_int(&qat_retry_coalesce) == 0 ||
+@@ -1024,9 +1064,9 @@
+ }
+ 
+ static int
+-qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+-{
+-	struct qat_ocf_softc *sc = device_get_softc(dev);
++qat_ocf_attempt(device_t dev, struct cryptop *crp,
++    struct qat_ocf_cookie **retained, bool local)
++{
+ 	CpaStatus status = CPA_STATUS_SUCCESS;
+ 	int rc = 0;
+ 	struct qat_ocf_dsession *qat_dsession = NULL;
+@@ -1047,6 +1087,14 @@
+ 		qat_session = &qat_dsession->decSession;
+ 	qat_instance = qat_dsession->qatInstance;
+ 
++	if (local && qat_pending_fault(&qat_pending_inject_retries))
++		return ERESTART;
++	/* Only the single head can retain a prepared cookie. */
++	qat_cookie = *retained;
++	if (qat_cookie != NULL) {
++		pOpData = &qat_cookie->pOpdata;
++		goto submit;
++	}
+ 	status = qat_ocf_cookie_alloc(qat_instance, &qat_cookie);
+ 	if (CPA_STATUS_SUCCESS != status) {
+ 		atomic_add_long(&qat_retry_cookie, 1);
+@@ -1085,6 +1133,15 @@
+ 		goto fail;
+ 	}
+ 
++submit:
++	if (local && qat_pending_fault(&qat_pending_inject_enqueue)) {
++		rc = ERESTART;
++		goto fail;
++	}
++	if (local && qat_pending_fault(&qat_pending_inject_error)) {
++		rc = EIO;
++		goto fail;
++	}
+ 	mtx_lock(&qat_instance->cyInstMtx);
+ 	/* Session initialization at the first request. It's done
+ 	 * in such way to overcome missing QAT specific session data
+@@ -1129,24 +1186,204 @@
+ 		goto fail;
+ 	}
+ 
++	/* The callback may already have freed crp and cookie. Do not touch them. */
++	*retained = NULL;
+ 	return 0;
+ fail:
++	if (rc == ERESTART && local) {
++		*retained = qat_cookie;
++		return rc;
++	}
+ 	if (qat_cookie) {
+ 		qat_ocf_cookie_dma_unload(crp, pOpData);
+ 		qat_ocf_cookie_free(qat_instance, qat_cookie);
+ 	}
+-	if (rc == ERESTART) {
++	*retained = NULL;
++	return rc;
++}
++
++/* pending_mtx protects admission and one-owner state, never DMA preparation. */
++static void
++qat_pending_kick_locked(struct qat_ocf_instance *inst)
++{
++	mtx_assert(&inst->pending_mtx, MA_OWNED);
++	if (inst->pending_count == 0 || inst->pending_busy || inst->pending_running ||
++	    inst->pending_notified)
++		return;
++	inst->pending_notified = true;
++	inst->pending_kicks++;
++	taskqueue_enqueue_timeout(inst->pending_tq, &inst->pending_task, 0);
++}
++
++/* Called by the sole owner after attempt; it never dereferences a submitted crp. */
++static void
++qat_pending_finish(struct qat_ocf_instance *inst, struct cryptop *crp,
++    struct qat_ocf_cookie *cookie, int error)
++{
++	mtx_lock(&inst->pending_mtx);
++	KASSERT(inst->pending_busy, ("QAT queue owner missing"));
++	if (error == ERESTART) {
++		KASSERT(inst->pending_count < QAT_PENDING_MAX, ("QAT retry slot lost"));
++		inst->pending_head = (inst->pending_head + QAT_PENDING_MAX - 1) % QAT_PENDING_MAX;
++		inst->pending[inst->pending_head] = crp;
++		inst->pending_count++;
++		inst->pending_cookie = cookie;
++		inst->pending_retries++;
++		inst->pending_highwater = MAX(inst->pending_highwater, inst->pending_count);
++		/* Always retain an independent earliest recovery deadline. */
++		taskqueue_enqueue_timeout(inst->pending_tq, &inst->pending_task, -1);
++	} else if (error == 0) {
++		inst->pending_submitted++;
++	} else {
++		inst->pending_errors++;
++	}
++	inst->pending_busy = false;
++	if (error != ERESTART || inst->pending_generation != inst->pending_attempt_generation)
++		qat_pending_kick_locked(inst);
++	mtx_unlock(&inst->pending_mtx);
++	if (error != 0 && error != ERESTART) {
++		crp->crp_etype = error;
++		crypto_done(crp);
++	}
++}
++
++static void
++qat_pending_worker(void *arg, int pending)
++{
++	struct qat_ocf_instance *inst = arg;
++	struct cryptop *crp;
++	struct qat_ocf_cookie *cookie;
++	int error;
++
++	mtx_lock(&inst->pending_mtx);
++	inst->pending_notified = false;
++	inst->pending_running = true;
++	inst->pending_runs++;
++	mtx_unlock(&inst->pending_mtx);
++	/* Bound each invocation. One worker per instance avoids a shared bottleneck. */
++	for (u_int budget = 0; budget < 64; budget++) {
++		mtx_lock(&inst->pending_mtx);
++		if (inst->pending_busy || inst->pending_count == 0) {
++			inst->pending_running = false;
++			mtx_unlock(&inst->pending_mtx);
++			return;
++		}
++		inst->pending_busy = true;
++		inst->pending_attempt_generation = inst->pending_generation;
++		crp = inst->pending[inst->pending_head];
++		inst->pending[inst->pending_head] = NULL;
++		inst->pending_head = (inst->pending_head + 1) % QAT_PENDING_MAX;
++		inst->pending_count--;
++		cookie = inst->pending_cookie;
++		inst->pending_cookie = NULL;
++		mtx_unlock(&inst->pending_mtx);
++		error = qat_ocf_attempt(inst->softc->sc_dev, crp, &cookie, true);
++		qat_pending_finish(inst, crp, cookie, error);
++		if (error == ERESTART) {
++			mtx_lock(&inst->pending_mtx);
++			inst->pending_running = false;
++			if (inst->pending_generation != inst->pending_attempt_generation)
++				qat_pending_kick_locked(inst);
++			/* The independent timer also covers failures without completions. */
++			mtx_unlock(&inst->pending_mtx);
++			return;
++		}
++	}
++	mtx_lock(&inst->pending_mtx);
++	inst->pending_running = false;
++	qat_pending_kick_locked(inst);
++	mtx_unlock(&inst->pending_mtx);
++}
++
++static int
++qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
++{
++	struct qat_ocf_softc *sc = device_get_softc(dev);
++	struct qat_ocf_dsession *ds = crypto_get_driver_session(crp->crp_session);
++	struct qat_ocf_instance *inst = ds->qatInstance;
++	struct qat_ocf_cookie *cookie = NULL;
++	bool local, queued;
++	u_int cap;
++	int error;
++
++	error = qat_ocf_check_input(dev, crp);
++	if (error != 0)
++		goto done;
++	mtx_lock(&inst->pending_mtx);
++	local = atomic_load_int(&qat_pending_enable) != 0 ||
++	    inst->pending_busy || inst->pending_count != 0;
++	if (local) {
++		cap = MAX(1, MIN(atomic_load_int(&qat_pending_limit), QAT_PENDING_MAX));
++		if (inst->pending_count + inst->pending_busy >= cap) {
++			inst->pending_full++;
++			mtx_unlock(&inst->pending_mtx);
++			/* Terminal admission failure, never hidden EAGAIN redispatch. */
++			error = ENOBUFS;
++			goto done;
++		}
++		inst->pending_admitted++;
++		queued = inst->pending_busy || inst->pending_count != 0 ||
++		    atomic_load_int(&qat_pending_force) != 0;
++		if (queued) {
++			inst->pending[(inst->pending_head + inst->pending_count) % QAT_PENDING_MAX] = crp;
++			inst->pending_count++;
++			inst->pending_highwater = MAX(inst->pending_highwater, inst->pending_count);
++			qat_pending_kick_locked(inst);
++			mtx_unlock(&inst->pending_mtx);
++			return 0;
++		}
++		inst->pending_busy = true;
++		inst->pending_attempt_generation = inst->pending_generation;
++	}
++	mtx_unlock(&inst->pending_mtx);
++	error = qat_ocf_attempt(dev, crp, &cookie, local);
++	if (local) {
++		qat_pending_finish(inst, crp, cookie, error);
++		return 0;
++	}
++	if (error == 0)
++		return 0;
++	if (error == ERESTART) {
+ 		if (qat_native_backpressure) {
+ 			qat_ocf_retry_later(sc);
+ 			return ERESTART;
+ 		}
+-		/* Compatibility control: IPsec resubmits the same request. */
+-		rc = EAGAIN;
+-	}
+-	crp->crp_etype = rc;
++		error = EAGAIN;
++	}
++done:
++	crp->crp_etype = error;
+ 	crypto_done(crp);
+-
+ 	return 0;
++}
++
++static int
++qat_pending_stats(SYSCTL_HANDLER_ARGS)
++{
++	struct qat_ocf_softc *sc = device_get_softc((device_t)arg1);
++	struct sbuf *sb = sbuf_new_for_sysctl(NULL, NULL, 2048, req);
++	uint64_t v[10];
++	int error;
++	if (sb == NULL)
++		return ENOMEM;
++	sx_slock(&sc->control_sx);
++	for (int i = 0; i < sc->numCyInstances; i++) {
++		struct qat_ocf_instance *inst = &sc->cyInstHandles[i];
++		mtx_lock(&inst->pending_mtx);
++		v[0] = inst->pending_count; v[1] = inst->pending_busy;
++		v[2] = inst->pending_admitted; v[3] = inst->pending_submitted;
++		v[4] = inst->pending_retries; v[5] = inst->pending_full;
++		v[6] = inst->pending_errors; v[7] = inst->pending_highwater;
++		v[8] = inst->pending_runs; v[9] = inst->pending_kicks;
++		mtx_unlock(&inst->pending_mtx);
++		sbuf_printf(sb, "%s%d:pending=%ju,busy=%ju,admitted=%ju,submitted=%ju,retries=%ju,full=%ju,errors=%ju,highwater=%ju,runs=%ju,kicks=%ju",
++		    i ? " " : "", i, (uintmax_t)v[0], (uintmax_t)v[1], (uintmax_t)v[2],
++		    (uintmax_t)v[3], (uintmax_t)v[4], (uintmax_t)v[5], (uintmax_t)v[6],
++		    (uintmax_t)v[7], (uintmax_t)v[8], (uintmax_t)v[9]);
++	}
++	sx_sunlock(&sc->control_sx);
++	error = sbuf_finish(sb);
++	sbuf_delete(sb);
++	return error;
+ }
+ 
+ static void
+@@ -1247,6 +1484,7 @@
+ 	for (i = 0; i < numInstances; i++) {
+ 		struct qat_ocf_instance *qat_ocf_instance;
+ 		bool pool_initialized = false;
++		bool pending_initialized = false;
+ 
+ 		cyInstHandle = cyInstHandles[i];
+ 		if (!cyInstHandle)
+@@ -1292,6 +1530,24 @@
+ 		}
+ 		pool_initialized = true;
+ 
++		mtx_init(&qat_ocf_instance->pending_mtx, "QAT pending", NULL, MTX_DEF);
++		qat_ocf_instance->pending_count = 0;
++		qat_ocf_instance->pending_head = 0;
++		qat_ocf_instance->pending_busy = false;
++		qat_ocf_instance->pending_running = false;
++		qat_ocf_instance->pending_notified = false;
++		qat_ocf_instance->pending_cookie = NULL;
++		qat_ocf_instance->pending_tq = taskqueue_create("qat_pending", M_WAITOK,
++		    taskqueue_thread_enqueue, &qat_ocf_instance->pending_tq);
++		TIMEOUT_TASK_INIT(qat_ocf_instance->pending_tq,
++		    &qat_ocf_instance->pending_task, 0, qat_pending_worker, qat_ocf_instance);
++		pending_initialized = true;
++		if (taskqueue_start_threads(&qat_ocf_instance->pending_tq, 1, PI_NET,
++		    "qat_pending_%u", startedInstances) != 0) {
++			status = CPA_STATUS_RESOURCE;
++			goto fail;
++		}
++
+ 		/* Disable forcing HW MAC validation for AEAD */
+ 		status = icp_sal_setForceAEADMACVerify(cyInstHandle, CPA_FALSE);
+ 		if (CPA_STATUS_SUCCESS != status) {
+@@ -1306,6 +1562,12 @@
+ 		startedInstances++;
+ 		continue;
+ 	fail:
++		if (pending_initialized) {
++			taskqueue_drain_timeout(qat_ocf_instance->pending_tq,
++			    &qat_ocf_instance->pending_task);
++			taskqueue_free(qat_ocf_instance->pending_tq);
++			mtx_destroy(&qat_ocf_instance->pending_mtx);
++		}
+ 		if (pool_initialized)
+ 			qat_ocf_cookie_pool_deinit(qat_ocf_instance);
+ 		mtx_destroy(&qat_ocf_instance->cyInstMtx);
+@@ -1331,6 +1593,14 @@
+ 		struct qat_ocf_instance *qat_instance;
+ 
+ 		qat_instance = &qat_softc->cyInstHandles[i];
++		/* No sessions remain; drain workers before reclaiming their instance. */
++		taskqueue_drain_timeout(qat_instance->pending_tq,
++		    &qat_instance->pending_task);
++		KASSERT(qat_instance->pending_count == 0 &&
++		    !qat_instance->pending_busy && qat_instance->pending_cookie == NULL,
++		    ("QAT pending work at stop"));
++		taskqueue_free(qat_instance->pending_tq);
++		mtx_destroy(&qat_instance->pending_mtx);
+ 		status = cpaCyStopInstance(qat_instance->cyInstHandle);
+ 		if (CPA_STATUS_SUCCESS != status) {
+ 			pr_err("QAT: stopping instance id: %d failed\n", i);
+@@ -1354,6 +1624,16 @@
+ 	if (qat_softc->active_sessions != 0) {
+ 		mtx_unlock(&qat_softc->state_mtx);
+ 		return EBUSY;
++	}
++	for (int i = 0; i < qat_softc->numCyInstances; i++) {
++		struct qat_ocf_instance *inst = &qat_softc->cyInstHandles[i];
++		mtx_lock(&inst->pending_mtx);
++		bool busy = inst->pending_busy || inst->pending_running || inst->pending_count != 0;
++		mtx_unlock(&inst->pending_mtx);
++		if (busy) {
++			mtx_unlock(&qat_softc->state_mtx);
++			return EBUSY;
++		}
+ 	}
+ 	qat_softc->accepting_sessions = false;
+ 	mtx_unlock(&qat_softc->state_mtx);
+@@ -1506,6 +1786,10 @@
+ 	    "instance_sessions", CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_MPSAFE,
+ 	    dev, 0, qat_ocf_sysctl_instances, "A",
+ 	    "Per-instance active and retiring OCF sessions");
++	SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
++	    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)), OID_AUTO,
++	    "pending_stats", CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_MPSAFE,
++	    dev, 0, qat_pending_stats, "A", "Per-instance bounded pending queue counters");
+ 	qat_softc->rc =
+ 	    SYSCTL_ADD_PROC(device_get_sysctl_ctx(dev),
+ 			    SYSCTL_CHILDREN(device_get_sysctl_tree(dev)),
+--- a/qat_ocf_mem_pool.h
++++ b/qat_ocf_mem_pool.h
+@@ -5,6 +5,8 @@
+ 
+ /* System headers */
+ #include <sys/types.h>
++#include <sys/taskqueue.h>
++#define QAT_PENDING_MAX 1024
+ 
+ /* QAT specific headers */
+ #include "cpa.h"
+@@ -112,6 +114,18 @@
+ 	int free_cookie_ptr;
+ 	struct mtx cookie_pool_mtx;
+ 	int32_t driver_id;
++	struct mtx pending_mtx;
++	struct taskqueue *pending_tq;
++	struct timeout_task pending_task;
++	struct cryptop *pending[QAT_PENDING_MAX];
++	struct qat_ocf_cookie *pending_cookie;
++	u_int pending_head, pending_count;
++	u_int pending_generation, pending_attempt_generation;
++	bool pending_busy, pending_notified, pending_running;
++	uint64_t pending_admitted, pending_retries, pending_submitted;
++	uint64_t pending_full, pending_errors, pending_runs, pending_kicks;
++	u_int pending_highwater;
++
+ };
+ 
+ /* Init/deinit */

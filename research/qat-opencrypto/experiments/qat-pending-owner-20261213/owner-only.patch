@@ -1,0 +1,277 @@
+--- credits/qat_ocf.c
++++ owner/qat_ocf.c
+@@ -92,6 +92,14 @@
+ static u_int qat_pending_minfree;
+ SYSCTL_UINT(_hw, OID_AUTO, qat_pending_minfree, CTLFLAG_RW,
+     &qat_pending_minfree, 0, "Minimum available ring slots before worker wake, max 64");
++/* Immutable while loaded: every submission and retirement uses one owner.
++ * This removes only the redundant API mutex, not producer/DMA synchronization. */
++static u_int qat_owner_nolock;
++SYSCTL_UINT(_hw, OID_AUTO, qat_owner_nolock, CTLFLAG_RDTUN,
++    &qat_owner_nolock, 0, "Exclusive owner mode; immutable until module reload");
++static u_int qat_pending_inline;
++SYSCTL_UINT(_hw, OID_AUTO, qat_pending_inline, CTLFLAG_RW,
++    &qat_pending_inline, 0, "Extra requests drained by direct owner, max 64");
+ static u_int qat_pending_force;
+ SYSCTL_UINT(_hw, OID_AUTO, qat_pending_force, CTLFLAG_RW,
+     &qat_pending_force, 0, "Diagnostic: send idle admissions through worker");
+@@ -783,17 +791,42 @@
+ 	return CPA_STATUS_SUCCESS;
+ }
+ 
++static void qat_pending_kick_locked(struct qat_ocf_instance *);
++
+ static bool
+ qat_ocf_reclaim_one(struct qat_ocf_softc *sc, struct qat_ocf_retired *r)
+ {
+ 	struct qat_ocf_instance *instance = r->instance;
+ 	bool done;
+ 
+-	mtx_lock(&instance->cyInstMtx);
++	if (qat_owner_nolock) {
++		/* A completion may retire a session while its submitter is still
++		 * returning. Never wait or recurse into the same API owner. */
++		mtx_lock(&instance->pending_mtx);
++		if (instance->pending_busy || instance->pending_running) {
++			instance->pending_reclaim_waiting = true;
++			taskqueue_enqueue_timeout(taskqueue_thread,
++			    &sc->reclaim_task, -1);
++			mtx_unlock(&instance->pending_mtx);
++			return false;
++		}
++		instance->pending_busy = true;
++		mtx_unlock(&instance->pending_mtx);
++	} else {
++		mtx_lock(&instance->cyInstMtx);
++	}
+ 	qat_ocf_remove_session(sc->sc_dev, instance->cyInstHandle, &r->enc);
+ 	qat_ocf_remove_session(sc->sc_dev, instance->cyInstHandle, &r->dec);
+ 	done = r->enc.sessionCtx == NULL && r->dec.sessionCtx == NULL;
+-	mtx_unlock(&instance->cyInstMtx);
++	if (qat_owner_nolock) {
++		mtx_lock(&instance->pending_mtx);
++		instance->pending_busy = false;
++		instance->pending_reclaim_waiting = false;
++		qat_pending_kick_locked(instance);
++		mtx_unlock(&instance->pending_mtx);
++	} else {
++		mtx_unlock(&instance->cyInstMtx);
++	}
+ 	return done;
+ }
+ 
+@@ -1146,7 +1179,9 @@
+ 		rc = EIO;
+ 		goto fail;
+ 	}
+-	mtx_lock(&qat_instance->cyInstMtx);
++	KASSERT(!qat_owner_nolock || local, ("QAT exclusive owner bypass"));
++	if (!qat_owner_nolock)
++		mtx_lock(&qat_instance->cyInstMtx);
+ 	/* Session initialization at the first request. It's done
+ 	 * in such way to overcome missing QAT specific session data
+ 	 * such like AAD length and limited possibility to update
+@@ -1156,7 +1191,8 @@
+ 		status =
+ 		    qat_ocf_session_init(dev, crp, qat_instance, qat_session);
+ 		if (CPA_STATUS_SUCCESS != status) {
+-			mtx_unlock(&qat_instance->cyInstMtx);
++			if (!qat_owner_nolock)
++				mtx_unlock(&qat_instance->cyInstMtx);
+ 			device_printf(dev, "unable to init session\n");
+ 			rc = EIO;
+ 			goto fail;
+@@ -1165,18 +1201,21 @@
+ 		status = qat_ocf_handle_session_update(qat_dsession, crp);
+ 		if (CPA_STATUS_RESOURCE == status) {
+ 			atomic_add_long(&qat_retry_session, 1);
+-			mtx_unlock(&qat_instance->cyInstMtx);
++			if (!qat_owner_nolock)
++				mtx_unlock(&qat_instance->cyInstMtx);
+ 			rc = ERESTART;
+ 			goto fail;
+ 		} else if (CPA_STATUS_SUCCESS != status) {
+-			mtx_unlock(&qat_instance->cyInstMtx);
++			if (!qat_owner_nolock)
++				mtx_unlock(&qat_instance->cyInstMtx);
+ 			rc = EIO;
+ 			goto fail;
+ 		}
+ 	}
+ 	pOpData->sessionCtx = qat_session->sessionCtx;
+ 	status = cpaCySymDpEnqueueOp(pOpData, CPA_TRUE);
+-	mtx_unlock(&qat_instance->cyInstMtx);
++	if (!qat_owner_nolock)
++		mtx_unlock(&qat_instance->cyInstMtx);
+ 	if (CPA_STATUS_SUCCESS != status) {
+ 		if (CPA_STATUS_RETRY == status) {
+ 			atomic_add_long(&qat_retry_enqueue, 1);
+@@ -1212,7 +1251,7 @@
+ {
+ 	mtx_assert(&inst->pending_mtx, MA_OWNED);
+ 	if (inst->pending_count == 0 || inst->pending_busy || inst->pending_running ||
+-	    inst->pending_notified)
++	    inst->pending_reclaim_waiting || inst->pending_notified)
+ 		return;
+ 	Cpa32U capacity, inflight;
+ 	u_int threshold = MIN(atomic_load_int(&qat_pending_minfree), 64);
+@@ -1266,23 +1305,17 @@
+ }
+ 
+ static void
+-qat_pending_worker(void *arg, int pending)
+-{
+-	struct qat_ocf_instance *inst = arg;
++qat_pending_drain(struct qat_ocf_instance *inst, u_int limit, bool inline_owner)
++{
+ 	struct cryptop *crp;
+ 	struct qat_ocf_cookie *cookie;
+ 	int error;
+ 
+-	mtx_lock(&inst->pending_mtx);
+-	inst->pending_notified = false;
+-	inst->pending_fallback = false;
+-	inst->pending_running = true;
+-	inst->pending_runs++;
+-	mtx_unlock(&inst->pending_mtx);
+-	/* Bound each invocation. One worker per instance avoids a shared bottleneck. */
+-	for (u_int budget = 0; budget < 64; budget++) {
++	/* A single owner is claimed before entry; never prepare under the lock. */
++	for (u_int budget = 0; budget < limit; budget++) {
+ 		mtx_lock(&inst->pending_mtx);
+-		if (inst->pending_busy || inst->pending_count == 0) {
++		if (inst->pending_busy || inst->pending_count == 0 ||
++		    inst->pending_reclaim_waiting) {
+ 			inst->pending_running = false;
+ 			mtx_unlock(&inst->pending_mtx);
+ 			return;
+@@ -1293,6 +1326,8 @@
+ 		inst->pending[inst->pending_head] = NULL;
+ 		inst->pending_head = (inst->pending_head + 1) % QAT_PENDING_MAX;
+ 		inst->pending_count--;
++		if (inline_owner)
++			inst->pending_inline_requests++;
+ 		cookie = inst->pending_cookie;
+ 		inst->pending_cookie = NULL;
+ 		mtx_unlock(&inst->pending_mtx);
+@@ -1314,6 +1349,25 @@
+ 	mtx_unlock(&inst->pending_mtx);
+ }
+ 
++static void
++qat_pending_worker(void *arg, int pending)
++{
++	struct qat_ocf_instance *inst = arg;
++
++	mtx_lock(&inst->pending_mtx);
++	inst->pending_notified = false;
++	inst->pending_fallback = false;
++	/* A scheduled fallback may arrive while an inline owner is active. */
++	if (inst->pending_running || inst->pending_reclaim_waiting) {
++		mtx_unlock(&inst->pending_mtx);
++		return;
++	}
++	inst->pending_running = true;
++	inst->pending_runs++;
++	mtx_unlock(&inst->pending_mtx);
++	qat_pending_drain(inst, 64, false);
++}
++
+ static int
+ qat_ocf_process(device_t dev, struct cryptop *crp, int hint)
+ {
+@@ -1321,7 +1375,8 @@
+ 	struct qat_ocf_dsession *ds = crypto_get_driver_session(crp->crp_session);
+ 	struct qat_ocf_instance *inst = ds->qatInstance;
+ 	struct qat_ocf_cookie *cookie = NULL;
+-	bool local, queued;
++	bool local, queued, inline_owner = false;
++	u_int inline_limit;
+ 	u_int cap;
+ 	int error;
+ 
+@@ -1329,7 +1384,7 @@
+ 	if (error != 0)
+ 		goto done;
+ 	mtx_lock(&inst->pending_mtx);
+-	local = atomic_load_int(&qat_pending_enable) != 0 ||
++	local = qat_owner_nolock || atomic_load_int(&qat_pending_enable) != 0 ||
+ 	    inst->pending_busy || inst->pending_count != 0;
+ 	if (local) {
+ 		cap = MAX(1, MIN(atomic_load_int(&qat_pending_limit), QAT_PENDING_MAX));
+@@ -1341,7 +1396,8 @@
+ 			goto done;
+ 		}
+ 		inst->pending_admitted++;
+-		queued = inst->pending_busy || inst->pending_count != 0 ||
++		queued = inst->pending_busy || inst->pending_running ||
++		    inst->pending_reclaim_waiting || inst->pending_count != 0 ||
+ 		    atomic_load_int(&qat_pending_force) != 0;
+ 		if (queued) {
+ 			inst->pending[(inst->pending_head + inst->pending_count) % QAT_PENDING_MAX] = crp;
+@@ -1353,11 +1409,28 @@
+ 		}
+ 		inst->pending_busy = true;
+ 		inst->pending_attempt_generation = inst->pending_generation;
++		inline_limit = MIN(atomic_load_int(&qat_pending_inline), 64);
++		if (inline_limit != 0) {
++			inline_owner = true;
++			inst->pending_running = true;
++			inst->pending_inline_drains++;
++		}
+ 	}
+ 	mtx_unlock(&inst->pending_mtx);
+ 	error = qat_ocf_attempt(dev, crp, &cookie, local);
+ 	if (local) {
+ 		qat_pending_finish(inst, crp, cookie, error);
++		if (inline_owner) {
++			if (error == ERESTART) {
++				mtx_lock(&inst->pending_mtx);
++				inst->pending_running = false;
++				if (inst->pending_generation != inst->pending_attempt_generation)
++					qat_pending_kick_locked(inst);
++				mtx_unlock(&inst->pending_mtx);
++			} else {
++				qat_pending_drain(inst, inline_limit, true);
++			}
++		}
+ 		return 0;
+ 	}
+ 	if (error == 0)
+@@ -1380,7 +1453,7 @@
+ {
+ 	struct qat_ocf_softc *sc = device_get_softc((device_t)arg1);
+ 	struct sbuf *sb = sbuf_new_for_sysctl(NULL, NULL, 2048, req);
+-	uint64_t v[11];
++	uint64_t v[13];
+ 	int error;
+ 	if (sb == NULL)
+ 		return ENOMEM;
+@@ -1394,11 +1467,12 @@
+ 		v[6] = inst->pending_errors; v[7] = inst->pending_highwater;
+ 		v[8] = inst->pending_runs; v[9] = inst->pending_kicks;
+ 		v[10] = inst->pending_credit_waits;
++		v[11] = inst->pending_inline_drains; v[12] = inst->pending_inline_requests;
+ 		mtx_unlock(&inst->pending_mtx);
+-		sbuf_printf(sb, "%s%d:pending=%ju,busy=%ju,admitted=%ju,submitted=%ju,retries=%ju,full=%ju,errors=%ju,highwater=%ju,runs=%ju,kicks=%ju,credit_waits=%ju",
++		sbuf_printf(sb, "%s%d:pending=%ju,busy=%ju,admitted=%ju,submitted=%ju,retries=%ju,full=%ju,errors=%ju,highwater=%ju,runs=%ju,kicks=%ju,credit_waits=%ju,inline_drains=%ju,inline_requests=%ju",
+ 		    i ? " " : "", i, (uintmax_t)v[0], (uintmax_t)v[1], (uintmax_t)v[2],
+ 		    (uintmax_t)v[3], (uintmax_t)v[4], (uintmax_t)v[5], (uintmax_t)v[6],
+-		    (uintmax_t)v[7], (uintmax_t)v[8], (uintmax_t)v[9], (uintmax_t)v[10]);
++		    (uintmax_t)v[7], (uintmax_t)v[8], (uintmax_t)v[9], (uintmax_t)v[10], (uintmax_t)v[11], (uintmax_t)v[12]);
+ 	}
+ 	sx_sunlock(&sc->control_sx);
+ 	error = sbuf_finish(sb);
+--- credits/qat_ocf_mem_pool.h
++++ owner/qat_ocf_mem_pool.h
+@@ -121,8 +121,10 @@
+ 	struct qat_ocf_cookie *pending_cookie;
+ 	u_int pending_head, pending_count;
+ 	u_int pending_generation, pending_attempt_generation;
++	bool pending_reclaim_waiting;
+ 	bool pending_busy, pending_notified, pending_running, pending_fallback;
+ 	uint64_t pending_credit_waits;
++	uint64_t pending_inline_drains, pending_inline_requests;
+ 	uint64_t pending_admitted, pending_retries, pending_submitted;
+ 	uint64_t pending_full, pending_errors, pending_runs, pending_kicks;
+ 	u_int pending_highwater;

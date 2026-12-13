@@ -1,0 +1,12 @@
+[
+  {
+    "enabled": 0,
+    "verified_operations": 1000,
+    "errors": 0
+  },
+  {
+    "enabled": 1,
+    "verified_operations": 1000,
+    "errors": 0
+  }
+]

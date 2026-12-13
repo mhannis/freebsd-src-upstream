@@ -1,0 +1,1101 @@
+{
+  "source": "owner-direct-a-20261213-175804",
+  "controls": {
+    "binary_sha256": "47dd410d8a2b5467a8fe7ea599ac5028c935e9e41c70d168cb3815c3bdc2fc0a",
+    "kernel": "stock FreeBSD 15.1",
+    "native_backpressure": 0,
+    "pending_enable": 1,
+    "inline_budget": 8,
+    "credit_threshold": 32,
+    "modes": [
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  "summary": [
+    {
+      "bits": 128,
+      "threads": 1,
+      "direction": "encrypt",
+      "mutex_gbps": 0.6201455,
+      "owner_gbps": 0.6245265,
+      "change_percent": 0.7064471160396879,
+      "samples": {
+        "0": [
+          0.619928,
+          0.620363
+        ],
+        "1": [
+          0.626039,
+          0.623014
+        ]
+      },
+      "mean_p99_us": {
+        "0": 19.466,
+        "1": 19.0405
+      }
+    },
+    {
+      "bits": 128,
+      "threads": 1,
+      "direction": "decrypt",
+      "mutex_gbps": 0.6289445,
+      "owner_gbps": 0.6216035,
+      "change_percent": -1.1671936077030765,
+      "samples": {
+        "0": [
+          0.633596,
+          0.624293
+        ],
+        "1": [
+          0.619806,
+          0.623401
+        ]
+      },
+      "mean_p99_us": {
+        "0": 19.0345,
+        "1": 19.377499999999998
+      }
+    },
+    {
+      "bits": 128,
+      "threads": 8,
+      "direction": "encrypt",
+      "mutex_gbps": 4.4921755,
+      "owner_gbps": 4.519857999999999,
+      "change_percent": 0.6162381678988194,
+      "samples": {
+        "0": [
+          4.480128,
+          4.504223
+        ],
+        "1": [
+          4.527486,
+          4.51223
+        ]
+      },
+      "mean_p99_us": {
+        "0": 21.7535,
+        "1": 21.573999999999998
+      }
+    },
+    {
+      "bits": 128,
+      "threads": 8,
+      "direction": "decrypt",
+      "mutex_gbps": 4.5218045,
+      "owner_gbps": 4.539229000000001,
+      "change_percent": 0.38534394841707176,
+      "samples": {
+        "0": [
+          4.52225,
+          4.521359
+        ],
+        "1": [
+          4.545855,
+          4.532603
+        ]
+      },
+      "mean_p99_us": {
+        "0": 21.7305,
+        "1": 21.7705
+      }
+    },
+    {
+      "bits": 128,
+      "threads": 32,
+      "direction": "encrypt",
+      "mutex_gbps": 7.9713165,
+      "owner_gbps": 8.3048485,
+      "change_percent": 4.184152015542231,
+      "samples": {
+        "0": [
+          7.937756,
+          8.004877
+        ],
+        "1": [
+          8.275508,
+          8.334189
+        ]
+      },
+      "mean_p99_us": {
+        "0": 58.558499999999995,
+        "1": 57.2095
+      }
+    },
+    {
+      "bits": 128,
+      "threads": 32,
+      "direction": "decrypt",
+      "mutex_gbps": 7.9599605,
+      "owner_gbps": 8.126154,
+      "change_percent": 2.0878684008544868,
+      "samples": {
+        "0": [
+          7.974592,
+          7.945329
+        ],
+        "1": [
+          8.125039,
+          8.127269
+        ]
+      },
+      "mean_p99_us": {
+        "0": 59.4035,
+        "1": 58.7465
+      }
+    },
+    {
+      "bits": 256,
+      "threads": 1,
+      "direction": "encrypt",
+      "mutex_gbps": 0.612123,
+      "owner_gbps": 0.6086705,
+      "change_percent": -0.5640206298407335,
+      "samples": {
+        "0": [
+          0.61412,
+          0.610126
+        ],
+        "1": [
+          0.60521,
+          0.612131
+        ]
+      },
+      "mean_p99_us": {
+        "0": 19.252499999999998,
+        "1": 19.6505
+      }
+    },
+    {
+      "bits": 256,
+      "threads": 1,
+      "direction": "decrypt",
+      "mutex_gbps": 0.608097,
+      "owner_gbps": 0.612241,
+      "change_percent": 0.6814702259672512,
+      "samples": {
+        "0": [
+          0.604613,
+          0.611581
+        ],
+        "1": [
+          0.610013,
+          0.614469
+        ]
+      },
+      "mean_p99_us": {
+        "0": 19.655,
+        "1": 19.7285
+      }
+    },
+    {
+      "bits": 256,
+      "threads": 8,
+      "direction": "encrypt",
+      "mutex_gbps": 4.388171,
+      "owner_gbps": 4.4040585,
+      "change_percent": 0.3620528917400945,
+      "samples": {
+        "0": [
+          4.379863,
+          4.396479
+        ],
+        "1": [
+          4.383811,
+          4.424306
+        ]
+      },
+      "mean_p99_us": {
+        "0": 22.2865,
+        "1": 22.3285
+      }
+    },
+    {
+      "bits": 256,
+      "threads": 8,
+      "direction": "decrypt",
+      "mutex_gbps": 4.3858995,
+      "owner_gbps": 4.407517,
+      "change_percent": 0.49288635090705135,
+      "samples": {
+        "0": [
+          4.392195,
+          4.379604
+        ],
+        "1": [
+          4.411618,
+          4.403416
+        ]
+      },
+      "mean_p99_us": {
+        "0": 22.532,
+        "1": 22.502499999999998
+      }
+    },
+    {
+      "bits": 256,
+      "threads": 32,
+      "direction": "encrypt",
+      "mutex_gbps": 8.0506875,
+      "owner_gbps": 8.316470500000001,
+      "change_percent": 3.3013702245926257,
+      "samples": {
+        "0": [
+          8.052618,
+          8.048757
+        ],
+        "1": [
+          8.333014,
+          8.299927
+        ]
+      },
+      "mean_p99_us": {
+        "0": 58.759,
+        "1": 57.9285
+      }
+    },
+    {
+      "bits": 256,
+      "threads": 32,
+      "direction": "decrypt",
+      "mutex_gbps": 7.9140945,
+      "owner_gbps": 8.1447365,
+      "change_percent": 2.9143195093260577,
+      "samples": {
+        "0": [
+          7.963213,
+          7.864976
+        ],
+        "1": [
+          8.146042,
+          8.143431
+        ]
+      },
+      "mean_p99_us": {
+        "0": 60.9705,
+        "1": 59.6875
+      }
+    }
+  ],
+  "cases": [
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:20.859679+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "encrypt",
+      "operations": 167705,
+      "seconds": 3.000284,
+      "gbps": 0.626039,
+      "cpu_seconds": 1.019861,
+      "p50_us": 17.863,
+      "p95_us": 18.376,
+      "p99_us": 18.853,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:24.655229+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "decrypt",
+      "operations": 166033,
+      "seconds": 3.000247,
+      "gbps": 0.619806,
+      "cpu_seconds": 1.034615,
+      "p50_us": 17.882,
+      "p95_us": 18.466,
+      "p99_us": 19.391,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:28.352741+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "encrypt",
+      "operations": 1212880,
+      "seconds": 3.000397,
+      "gbps": 4.527486,
+      "cpu_seconds": 8.685765,
+      "p50_us": 19.541,
+      "p95_us": 20.725,
+      "p99_us": 21.5,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:32.060454+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "decrypt",
+      "operations": 1217785,
+      "seconds": 3.000358,
+      "gbps": 4.545855,
+      "cpu_seconds": 8.684397,
+      "p50_us": 19.466,
+      "p95_us": 20.586,
+      "p99_us": 21.734,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:35.765524+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "encrypt",
+      "operations": 2217294,
+      "seconds": 3.000866,
+      "gbps": 8.275508,
+      "cpu_seconds": 18.900537,
+      "p50_us": 42.361,
+      "p95_us": 48.993,
+      "p99_us": 57.168,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:40.021832+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "decrypt",
+      "operations": 2176942,
+      "seconds": 3.000816,
+      "gbps": 8.125039,
+      "cpu_seconds": 17.785805,
+      "p50_us": 43.305,
+      "p95_us": 48.722,
+      "p99_us": 58.866,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:43.826493+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "encrypt",
+      "operations": 162126,
+      "seconds": 3.000301,
+      "gbps": 0.60521,
+      "cpu_seconds": 0.989805,
+      "p50_us": 18.413,
+      "p95_us": 18.878,
+      "p99_us": 19.835,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:47.549014+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "decrypt",
+      "operations": 163408,
+      "seconds": 3.000214,
+      "gbps": 0.610013,
+      "cpu_seconds": 0.978052,
+      "p50_us": 18.291,
+      "p95_us": 18.795,
+      "p99_us": 19.613,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:51.295220+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "encrypt",
+      "operations": 1174393,
+      "seconds": 3.000403,
+      "gbps": 4.383811,
+      "cpu_seconds": 8.402687,
+      "p50_us": 20.193,
+      "p95_us": 21.56,
+      "p99_us": 22.56,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:55.003149+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "decrypt",
+      "operations": 1181834,
+      "seconds": 3.000382,
+      "gbps": 4.411618,
+      "cpu_seconds": 8.310737,
+      "p50_us": 20.07,
+      "p95_us": 21.349,
+      "p99_us": 22.467,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:58:58.810407+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "encrypt",
+      "operations": 2232646,
+      "seconds": 3.000791,
+      "gbps": 8.333014,
+      "cpu_seconds": 18.731873,
+      "p50_us": 42.035,
+      "p95_us": 48.31,
+      "p99_us": 57.745,
+      "errors": 0
+    },
+    {
+      "trial": 1,
+      "nolock": 1,
+      "at_utc": "2026-12-13T17:59:02.632435+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "decrypt",
+      "operations": 2182535,
+      "seconds": 3.000769,
+      "gbps": 8.146042,
+      "cpu_seconds": 17.717264,
+      "p50_us": 43.194,
+      "p95_us": 48.401,
+      "p99_us": 59.5,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:20.365086+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "encrypt",
+      "operations": 166068,
+      "seconds": 3.000284,
+      "gbps": 0.619928,
+      "cpu_seconds": 1.039503,
+      "p50_us": 17.931,
+      "p95_us": 18.506,
+      "p99_us": 19.568,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:24.180645+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "decrypt",
+      "operations": 169727,
+      "seconds": 3.000242,
+      "gbps": 0.633596,
+      "cpu_seconds": 0.985576,
+      "p50_us": 17.556,
+      "p95_us": 18.1,
+      "p99_us": 18.62,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:27.860635+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "encrypt",
+      "operations": 1200209,
+      "seconds": 3.000437,
+      "gbps": 4.480128,
+      "cpu_seconds": 8.598782,
+      "p50_us": 19.784,
+      "p95_us": 20.977,
+      "p99_us": 21.781,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:31.641304+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "decrypt",
+      "operations": 1211488,
+      "seconds": 3.000423,
+      "gbps": 4.52225,
+      "cpu_seconds": 8.717082,
+      "p50_us": 19.558,
+      "p95_us": 20.717,
+      "p99_us": 21.802,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:35.355100+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "encrypt",
+      "operations": 2126983,
+      "seconds": 3.001127,
+      "gbps": 7.937756,
+      "cpu_seconds": 18.987581,
+      "p50_us": 44.265,
+      "p95_us": 50.508,
+      "p99_us": 58.702,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:39.139701+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "decrypt",
+      "operations": 2136600,
+      "seconds": 3.00077,
+      "gbps": 7.974592,
+      "cpu_seconds": 17.823284,
+      "p50_us": 44.081,
+      "p95_us": 49.89,
+      "p99_us": 59.072,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:43.379535+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "encrypt",
+      "operations": 164512,
+      "seconds": 3.000286,
+      "gbps": 0.61412,
+      "cpu_seconds": 0.960034,
+      "p50_us": 18.1,
+      "p95_us": 18.531,
+      "p99_us": 18.927,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:47.180514+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "decrypt",
+      "operations": 161964,
+      "seconds": 3.000259,
+      "gbps": 0.604613,
+      "cpu_seconds": 0.989469,
+      "p50_us": 18.414,
+      "p95_us": 19.017,
+      "p99_us": 19.91,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:51.054750+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "encrypt",
+      "operations": 1173343,
+      "seconds": 3.000423,
+      "gbps": 4.379863,
+      "cpu_seconds": 8.287725,
+      "p50_us": 20.218,
+      "p95_us": 21.553,
+      "p99_us": 22.425,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:54.882720+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "decrypt",
+      "operations": 1176629,
+      "seconds": 3.000378,
+      "gbps": 4.392195,
+      "cpu_seconds": 8.27798,
+      "p50_us": 20.144,
+      "p95_us": 21.414,
+      "p99_us": 22.501,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T17:59:58.644210+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "encrypt",
+      "operations": 2157714,
+      "seconds": 3.001061,
+      "gbps": 8.052618,
+      "cpu_seconds": 18.847425,
+      "p50_us": 43.654,
+      "p95_us": 49.85,
+      "p99_us": 58.769,
+      "errors": 0
+    },
+    {
+      "trial": 2,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:00:02.358598+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "decrypt",
+      "operations": 2133569,
+      "seconds": 3.000795,
+      "gbps": 7.963213,
+      "cpu_seconds": 18.021599,
+      "p50_us": 44.089,
+      "p95_us": 50.267,
+      "p99_us": 60.894,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:20.042843+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "encrypt",
+      "operations": 166892,
+      "seconds": 3.000237,
+      "gbps": 0.623014,
+      "cpu_seconds": 1.032551,
+      "p50_us": 17.716,
+      "p95_us": 18.254,
+      "p99_us": 19.228,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:23.782743+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "decrypt",
+      "operations": 166996,
+      "seconds": 3.000243,
+      "gbps": 0.623401,
+      "cpu_seconds": 1.004699,
+      "p50_us": 17.835,
+      "p95_us": 18.454,
+      "p99_us": 19.364,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:27.505776+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "encrypt",
+      "operations": 1208801,
+      "seconds": 3.000417,
+      "gbps": 4.51223,
+      "cpu_seconds": 8.737492,
+      "p50_us": 19.643,
+      "p95_us": 20.801,
+      "p99_us": 21.648,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:31.335369+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "decrypt",
+      "operations": 1214245,
+      "seconds": 3.000383,
+      "gbps": 4.532603,
+      "cpu_seconds": 8.611346,
+      "p50_us": 19.55,
+      "p95_us": 20.703,
+      "p99_us": 21.807,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:35.198064+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "encrypt",
+      "operations": 2233203,
+      "seconds": 3.001117,
+      "gbps": 8.334189,
+      "cpu_seconds": 18.747836,
+      "p50_us": 42.023,
+      "p95_us": 48.272,
+      "p99_us": 57.251,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:39.048764+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "decrypt",
+      "operations": 2177520,
+      "seconds": 3.00079,
+      "gbps": 8.127269,
+      "cpu_seconds": 17.768724,
+      "p50_us": 43.347,
+      "p95_us": 48.708,
+      "p99_us": 58.627,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:42.736674+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "encrypt",
+      "operations": 163980,
+      "seconds": 3.000297,
+      "gbps": 0.612131,
+      "cpu_seconds": 0.967731,
+      "p50_us": 18.196,
+      "p95_us": 18.739,
+      "p99_us": 19.466,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:47.099494+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "decrypt",
+      "operations": 164605,
+      "seconds": 3.000275,
+      "gbps": 0.614469,
+      "cpu_seconds": 0.972566,
+      "p50_us": 18.174,
+      "p95_us": 18.521,
+      "p99_us": 19.844,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:50.930335+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "encrypt",
+      "operations": 1185242,
+      "seconds": 3.000405,
+      "gbps": 4.424306,
+      "cpu_seconds": 8.170392,
+      "p50_us": 20.009,
+      "p95_us": 21.26,
+      "p99_us": 22.097,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:54.600541+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "decrypt",
+      "operations": 1179631,
+      "seconds": 3.000368,
+      "gbps": 4.403416,
+      "cpu_seconds": 8.296026,
+      "p50_us": 20.091,
+      "p95_us": 21.394,
+      "p99_us": 22.538,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:00:58.437962+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "encrypt",
+      "operations": 2223761,
+      "seconds": 3.000764,
+      "gbps": 8.299927,
+      "cpu_seconds": 18.735212,
+      "p50_us": 42.175,
+      "p95_us": 48.488,
+      "p99_us": 58.112,
+      "errors": 0
+    },
+    {
+      "trial": 3,
+      "nolock": 1,
+      "at_utc": "2026-12-13T18:01:02.224318+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "decrypt",
+      "operations": 2181829,
+      "seconds": 3.00076,
+      "gbps": 8.143431,
+      "cpu_seconds": 17.734343,
+      "p50_us": 43.189,
+      "p95_us": 48.665,
+      "p99_us": 59.875,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:19.960675+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "encrypt",
+      "operations": 166186,
+      "seconds": 3.000311,
+      "gbps": 0.620363,
+      "cpu_seconds": 1.045471,
+      "p50_us": 17.945,
+      "p95_us": 18.465,
+      "p99_us": 19.364,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:23.791434+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "decrypt",
+      "operations": 167236,
+      "seconds": 3.000261,
+      "gbps": 0.624293,
+      "cpu_seconds": 1.029765,
+      "p50_us": 17.847,
+      "p95_us": 18.472,
+      "p99_us": 19.449,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:27.571855+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "encrypt",
+      "operations": 1206673,
+      "seconds": 3.000459,
+      "gbps": 4.504223,
+      "cpu_seconds": 8.665159,
+      "p50_us": 19.651,
+      "p95_us": 20.872,
+      "p99_us": 21.726,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:31.272707+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "decrypt",
+      "operations": 1211233,
+      "seconds": 3.000383,
+      "gbps": 4.521359,
+      "cpu_seconds": 8.622086,
+      "p50_us": 19.595,
+      "p95_us": 20.701,
+      "p99_us": 21.659,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:35.137885+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "encrypt",
+      "operations": 2145464,
+      "seconds": 3.00182,
+      "gbps": 8.004877,
+      "cpu_seconds": 18.872649,
+      "p50_us": 43.932,
+      "p95_us": 50.05,
+      "p99_us": 58.415,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:38.887323+00:00",
+      "bits": 128,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "decrypt",
+      "operations": 2129350,
+      "seconds": 3.001603,
+      "gbps": 7.945329,
+      "cpu_seconds": 17.913425,
+      "p50_us": 44.192,
+      "p95_us": 50.215,
+      "p99_us": 59.735,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:42.661941+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "encrypt",
+      "operations": 163442,
+      "seconds": 3.00028,
+      "gbps": 0.610126,
+      "cpu_seconds": 0.996855,
+      "p50_us": 18.235,
+      "p95_us": 18.728,
+      "p99_us": 19.578,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:46.406906+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 1,
+      "mode": "decrypt",
+      "operations": 163829,
+      "seconds": 3.000232,
+      "gbps": 0.611581,
+      "cpu_seconds": 0.986594,
+      "p50_us": 18.218,
+      "p95_us": 18.703,
+      "p99_us": 19.4,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:50.238187+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "encrypt",
+      "operations": 1177791,
+      "seconds": 3.000414,
+      "gbps": 4.396479,
+      "cpu_seconds": 8.255238,
+      "p50_us": 20.153,
+      "p95_us": 21.398,
+      "p99_us": 22.148,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:53.921819+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 8,
+      "mode": "decrypt",
+      "operations": 1173273,
+      "seconds": 3.000422,
+      "gbps": 4.379604,
+      "cpu_seconds": 8.385456,
+      "p50_us": 20.192,
+      "p95_us": 21.486,
+      "p99_us": 22.563,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:01:57.746926+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "encrypt",
+      "operations": 2157057,
+      "seconds": 3.001586,
+      "gbps": 8.048757,
+      "cpu_seconds": 18.855835,
+      "p50_us": 43.597,
+      "p95_us": 49.829,
+      "p99_us": 58.749,
+      "errors": 0
+    },
+    {
+      "trial": 4,
+      "nolock": 0,
+      "at_utc": "2026-12-13T18:02:01.493037+00:00",
+      "bits": 256,
+      "bytes": 1400,
+      "threads": 32,
+      "mode": "decrypt",
+      "operations": 2107817,
+      "seconds": 3.001605,
+      "gbps": 7.864976,
+      "cpu_seconds": 17.860803,
+      "p50_us": 44.614,
+      "p95_us": 50.417,
+      "p99_us": 61.047,
+      "errors": 0
+    }
+  ]
+}

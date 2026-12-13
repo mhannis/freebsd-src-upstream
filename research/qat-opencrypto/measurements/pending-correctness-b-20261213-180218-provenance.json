@@ -1,0 +1,43 @@
+{
+  "identity.txt": {
+    "sha256": [
+      [
+        "/boot/kernel/kernel",
+        "306f978366ce12fd224fabca7668c151a2b070d3500fe796b5bed9d1ac8857ee"
+      ],
+      [
+        "/boot/modules/qat.ko",
+        "02b2357ca018eb4df5a497a37a7294c85b75679e698dcbb0b1caab7a59936304"
+      ]
+    ],
+    "selectors": []
+  },
+  "optional-credits.txt": {
+    "sha256": [],
+    "selectors": [
+      [
+        "hw.qat_pending_minfree",
+        "32"
+      ]
+    ]
+  },
+  "optional-owner.txt": {
+    "sha256": [
+      [
+        "/root/qat-pending-owner-20261213/qat.ko",
+        "02b2357ca018eb4df5a497a37a7294c85b75679e698dcbb0b1caab7a59936304"
+      ]
+    ],
+    "selectors": [
+      [
+        "hw.qat_owner_nolock",
+        "1"
+      ],
+      [
+        "hw.qat_pending_inline",
+        "8"
+      ]
+    ]
+  },
+  "complete": true
+}

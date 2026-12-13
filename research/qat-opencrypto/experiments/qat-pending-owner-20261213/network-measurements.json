@@ -1,0 +1,602 @@
+[
+  {
+    "source": "owner-rekey-forward-20261213-181735",
+    "validation": {
+      "all_16_children_rekeyed": true,
+      "all_spis_changed": true,
+      "pending_and_deferred_drained": true,
+      "new_terminal_errors": 0,
+      "owner_mode": 1,
+      "native_backpressure": 0,
+      "direction": "forward"
+    },
+    "latency": {
+      "a": {
+        "received": 160,
+        "p50_ms": 18.7,
+        "p95_ms": 25.9,
+        "max_ms": 42.3
+      },
+      "b": {
+        "received": 160,
+        "p50_ms": 0.891,
+        "p95_ms": 2.64,
+        "max_ms": 6.28
+      }
+    },
+    "traffic": {
+      "direction": "VM-to-680",
+      "seconds": 60,
+      "flows": 16,
+      "target_bitrate_per_flow": 312500000,
+      "received_gbps": 4.775668734917993,
+      "retransmits": 7101,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    },
+    "peer_counters": {
+      "a": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      },
+      "b": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      }
+    },
+    "devices": {
+      "a": {
+        "counters_after": [
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 5716438,
+            "submitted": 5716438,
+            "retries": 22,
+            "full": 0,
+            "errors": 0,
+            "highwater": 334,
+            "runs": 25276,
+            "kicks": 25264,
+            "credit_waits": 2602,
+            "inline_drains": 4167655,
+            "inline_requests": 800363
+          },
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 12811178,
+            "submitted": 12811178,
+            "retries": 341,
+            "full": 97,
+            "errors": 0,
+            "highwater": 1024,
+            "runs": 123794,
+            "kicks": 123578,
+            "credit_waits": 52429,
+            "inline_drains": 6526015,
+            "inline_requests": 2934362
+          }
+        ],
+        "deltas": [
+          {
+            "admitted": 5716438,
+            "submitted": 5716438,
+            "retries": 22,
+            "full": 0,
+            "errors": 0,
+            "runs": 25276,
+            "kicks": 25264,
+            "credit_waits": 2602,
+            "inline_drains": 4167655,
+            "inline_requests": 800363
+          },
+          {
+            "admitted": 12811178,
+            "submitted": 12811178,
+            "retries": 341,
+            "full": 97,
+            "errors": 0,
+            "runs": 123794,
+            "kicks": 123578,
+            "credit_waits": 52429,
+            "inline_drains": 6526015,
+            "inline_requests": 2934362
+          }
+        ],
+        "sha256": [
+          [
+            "/boot/kernel/kernel",
+            "306f978366ce12fd224fabca7668c151a2b070d3500fe796b5bed9d1ac8857ee"
+          ],
+          [
+            "/root/qat-pending-owner-20261213/qat.ko",
+            "02b2357ca018eb4df5a497a37a7294c85b75679e698dcbb0b1caab7a59936304"
+          ]
+        ],
+        "selectors": {
+          "hw.qat_owner_nolock": "1",
+          "hw.qat_pending_enable": "0",
+          "hw.qat_pending_inline": "8",
+          "hw.qat_pending_minfree": "32",
+          "hw.qat_native_backpressure": "0"
+        },
+        "sessions": {
+          "active_sessions": "16",
+          "deferred_sessions": "0",
+          "reclaimed_sessions": "3"
+        }
+      },
+      "b": {
+        "counters_after": [
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 7025197,
+            "submitted": 7025197,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "highwater": 190,
+            "runs": 26350,
+            "kicks": 26350,
+            "credit_waits": 0,
+            "inline_drains": 4941504,
+            "inline_requests": 1223273
+          },
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 13362833,
+            "submitted": 13362833,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "highwater": 267,
+            "runs": 166002,
+            "kicks": 165998,
+            "credit_waits": 320,
+            "inline_drains": 4696598,
+            "inline_requests": 2835418
+          }
+        ],
+        "deltas": [
+          {
+            "admitted": 7025197,
+            "submitted": 7025197,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "runs": 26350,
+            "kicks": 26350,
+            "credit_waits": 0,
+            "inline_drains": 4941504,
+            "inline_requests": 1223273
+          },
+          {
+            "admitted": 13362833,
+            "submitted": 13362833,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "runs": 166002,
+            "kicks": 165998,
+            "credit_waits": 320,
+            "inline_drains": 4696598,
+            "inline_requests": 2835418
+          }
+        ],
+        "sha256": [
+          [
+            "/boot/kernel/kernel",
+            "306f978366ce12fd224fabca7668c151a2b070d3500fe796b5bed9d1ac8857ee"
+          ],
+          [
+            "/root/qat-pending-owner-20261213/qat.ko",
+            "02b2357ca018eb4df5a497a37a7294c85b75679e698dcbb0b1caab7a59936304"
+          ]
+        ],
+        "selectors": {
+          "hw.qat_owner_nolock": "1",
+          "hw.qat_pending_enable": "0",
+          "hw.qat_pending_inline": "8",
+          "hw.qat_pending_minfree": "32",
+          "hw.qat_native_backpressure": "0"
+        },
+        "sessions": {
+          "active_sessions": "16",
+          "deferred_sessions": "0",
+          "reclaimed_sessions": "1"
+        }
+      },
+      "3400": {
+        "counters_after": [
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 12772794,
+            "submitted": 12772794,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "highwater": 163,
+            "runs": 49767,
+            "kicks": 49767,
+            "credit_waits": 0,
+            "inline_drains": 9360752,
+            "inline_requests": 2274703
+          },
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 26147165,
+            "submitted": 26147165,
+            "retries": 1080,
+            "full": 1833,
+            "errors": 0,
+            "highwater": 1024,
+            "runs": 240581,
+            "kicks": 239803,
+            "credit_waits": 168845,
+            "inline_drains": 9948579,
+            "inline_requests": 3404960
+          }
+        ],
+        "deltas": [
+          {
+            "admitted": 12772794,
+            "submitted": 12772794,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "runs": 49767,
+            "kicks": 49767,
+            "credit_waits": 0,
+            "inline_drains": 9360752,
+            "inline_requests": 2274703
+          },
+          {
+            "admitted": 26147165,
+            "submitted": 26147165,
+            "retries": 1080,
+            "full": 1833,
+            "errors": 0,
+            "runs": 240581,
+            "kicks": 239803,
+            "credit_waits": 168845,
+            "inline_drains": 9948579,
+            "inline_requests": 3404960
+          }
+        ],
+        "sha256": [
+          [
+            "/boot/kernel/kernel",
+            "2dc42a33b289226e47ca13ef9e2d8df5c1b78e9a70efd7af6af144d363d85c39"
+          ],
+          [
+            "/root/qat-pending-owner-20261213/qat.ko",
+            "d73ca9df8d4eaacfac940eae25c2f8a6e63ecf364faff854e1c6de9626563347"
+          ]
+        ],
+        "selectors": {
+          "hw.qat_owner_nolock": "1",
+          "hw.qat_pending_enable": "0",
+          "hw.qat_pending_inline": "8",
+          "hw.qat_pending_minfree": "32",
+          "hw.qat_native_backpressure": "0"
+        },
+        "sessions": {
+          "active_sessions": "32",
+          "deferred_sessions": "0",
+          "reclaimed_sessions": "13"
+        }
+      }
+    }
+  },
+  {
+    "source": "owner-rekey-reverse-20261213-181902",
+    "validation": {
+      "all_16_children_rekeyed": true,
+      "all_spis_changed": true,
+      "pending_and_deferred_drained": true,
+      "new_terminal_errors": 0,
+      "owner_mode": 1,
+      "native_backpressure": 0,
+      "direction": "reverse"
+    },
+    "latency": {
+      "a": {
+        "received": 160,
+        "p50_ms": 0.499,
+        "p95_ms": 1.41,
+        "max_ms": 25.9
+      },
+      "b": {
+        "received": 160,
+        "p50_ms": 0.448,
+        "p95_ms": 0.988,
+        "max_ms": 3.4
+      }
+    },
+    "traffic": {
+      "direction": "680-to-VM",
+      "seconds": 60,
+      "flows": 16,
+      "target_bitrate_per_flow": 312500000,
+      "received_gbps": 5.000287305575081,
+      "retransmits": 11242,
+      "ipv4_queue_drops": 0,
+      "esp_queue_full_drops": 0
+    },
+    "peer_counters": {
+      "a": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      },
+      "b": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      }
+    },
+    "devices": {
+      "a": {
+        "counters_after": [
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 19912628,
+            "submitted": 19912628,
+            "retries": 45,
+            "full": 230,
+            "errors": 0,
+            "highwater": 1024,
+            "runs": 67279,
+            "kicks": 67239,
+            "credit_waits": 8604,
+            "inline_drains": 14606433,
+            "inline_requests": 2633790
+          },
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 14382861,
+            "submitted": 14382861,
+            "retries": 341,
+            "full": 97,
+            "errors": 0,
+            "highwater": 1024,
+            "runs": 124699,
+            "kicks": 124483,
+            "credit_waits": 52429,
+            "inline_drains": 7961177,
+            "inline_requests": 3049375
+          }
+        ],
+        "deltas": [
+          {
+            "admitted": 14196190,
+            "submitted": 14196190,
+            "retries": 23,
+            "full": 230,
+            "errors": 0,
+            "runs": 42003,
+            "kicks": 41975,
+            "credit_waits": 6002,
+            "inline_drains": 10438778,
+            "inline_requests": 1833427
+          },
+          {
+            "admitted": 1571683,
+            "submitted": 1571683,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "runs": 905,
+            "kicks": 905,
+            "credit_waits": 0,
+            "inline_drains": 1435162,
+            "inline_requests": 115013
+          }
+        ],
+        "sha256": [
+          [
+            "/boot/kernel/kernel",
+            "306f978366ce12fd224fabca7668c151a2b070d3500fe796b5bed9d1ac8857ee"
+          ],
+          [
+            "/root/qat-pending-owner-20261213/qat.ko",
+            "02b2357ca018eb4df5a497a37a7294c85b75679e698dcbb0b1caab7a59936304"
+          ]
+        ],
+        "selectors": {
+          "hw.qat_owner_nolock": "1",
+          "hw.qat_pending_enable": "0",
+          "hw.qat_pending_inline": "8",
+          "hw.qat_pending_minfree": "32",
+          "hw.qat_native_backpressure": "0"
+        },
+        "sessions": {
+          "active_sessions": "16",
+          "deferred_sessions": "0",
+          "reclaimed_sessions": "7"
+        }
+      },
+      "b": {
+        "counters_after": [
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 20571343,
+            "submitted": 20571343,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "highwater": 199,
+            "runs": 102142,
+            "kicks": 102142,
+            "credit_waits": 0,
+            "inline_drains": 13022601,
+            "inline_requests": 2501788
+          },
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 15631450,
+            "submitted": 15631450,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "highwater": 267,
+            "runs": 167476,
+            "kicks": 167472,
+            "credit_waits": 320,
+            "inline_drains": 6718070,
+            "inline_requests": 3043130
+          }
+        ],
+        "deltas": [
+          {
+            "admitted": 13546146,
+            "submitted": 13546146,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "runs": 75792,
+            "kicks": 75792,
+            "credit_waits": 0,
+            "inline_drains": 8081097,
+            "inline_requests": 1278515
+          },
+          {
+            "admitted": 2268617,
+            "submitted": 2268617,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "runs": 1474,
+            "kicks": 1474,
+            "credit_waits": 0,
+            "inline_drains": 2021472,
+            "inline_requests": 207712
+          }
+        ],
+        "sha256": [
+          [
+            "/boot/kernel/kernel",
+            "306f978366ce12fd224fabca7668c151a2b070d3500fe796b5bed9d1ac8857ee"
+          ],
+          [
+            "/root/qat-pending-owner-20261213/qat.ko",
+            "02b2357ca018eb4df5a497a37a7294c85b75679e698dcbb0b1caab7a59936304"
+          ]
+        ],
+        "selectors": {
+          "hw.qat_owner_nolock": "1",
+          "hw.qat_pending_enable": "0",
+          "hw.qat_pending_inline": "8",
+          "hw.qat_pending_minfree": "32",
+          "hw.qat_native_backpressure": "0"
+        },
+        "sessions": {
+          "active_sessions": "16",
+          "deferred_sessions": "0",
+          "reclaimed_sessions": "2"
+        }
+      },
+      "3400": {
+        "counters_after": [
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 24902940,
+            "submitted": 24902940,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "highwater": 394,
+            "runs": 115017,
+            "kicks": 115017,
+            "credit_waits": 0,
+            "inline_drains": 18105795,
+            "inline_requests": 3588321
+          },
+          {
+            "pending": 0,
+            "busy": 0,
+            "admitted": 45599635,
+            "submitted": 45599635,
+            "retries": 1081,
+            "full": 1833,
+            "errors": 0,
+            "highwater": 1024,
+            "runs": 396520,
+            "kicks": 395741,
+            "credit_waits": 168934,
+            "inline_drains": 20980475,
+            "inline_requests": 6025082
+          }
+        ],
+        "deltas": [
+          {
+            "admitted": 12130146,
+            "submitted": 12130146,
+            "retries": 0,
+            "full": 0,
+            "errors": 0,
+            "runs": 65250,
+            "kicks": 65250,
+            "credit_waits": 0,
+            "inline_drains": 8745043,
+            "inline_requests": 1313618
+          },
+          {
+            "admitted": 19452470,
+            "submitted": 19452470,
+            "retries": 1,
+            "full": 0,
+            "errors": 0,
+            "runs": 155939,
+            "kicks": 155938,
+            "credit_waits": 89,
+            "inline_drains": 11031896,
+            "inline_requests": 2620122
+          }
+        ],
+        "sha256": [
+          [
+            "/boot/kernel/kernel",
+            "2dc42a33b289226e47ca13ef9e2d8df5c1b78e9a70efd7af6af144d363d85c39"
+          ],
+          [
+            "/root/qat-pending-owner-20261213/qat.ko",
+            "d73ca9df8d4eaacfac940eae25c2f8a6e63ecf364faff854e1c6de9626563347"
+          ]
+        ],
+        "selectors": {
+          "hw.qat_owner_nolock": "1",
+          "hw.qat_pending_enable": "0",
+          "hw.qat_pending_inline": "8",
+          "hw.qat_pending_minfree": "32",
+          "hw.qat_native_backpressure": "0"
+        },
+        "sessions": {
+          "active_sessions": "32",
+          "deferred_sessions": "0",
+          "reclaimed_sessions": "19"
+        }
+      }
+    }
+  }
+]
