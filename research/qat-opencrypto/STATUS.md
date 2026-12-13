@@ -11,7 +11,7 @@
 | Native retry marker/deadline correction | Experimental | Reference/retry tests pass; no demonstrated throughput gain |
 | Least-session QAT placement | Promising, A tested | Prevents creator-CPU concentration; B/C62x validation pending |
 | Completion-notification coalescing | Not accepted as bottleneck fix | Same-session return control still collapses; selector off |
-| Wholly blocked queue scan fast path | Booted on A; testing in progress | 20 null tests passed; traffic acceptance pending at this checkpoint |
+| Wholly blocked queue scan fast path | Promising, A tested | 20 null tests passed; same-session on/off/on/off traffic improvement reproduced; broader acceptance pending |
 
 The concentrated-instance collapse is partly in our experimental native
 backpressure path. It is not an established general hardware throughput limit.
@@ -32,3 +32,24 @@ selector allows an unchanged-kernel return control. All 20 null-cipher tests
 completed 6,144 requests without errors; mixed-driver tests verified 64 requests
 for a second driver progress while the first stays blocked. A harness filename
 error on diagnostic unload was corrected; the module was then unloaded cleanly.
+
+The same-session queue-scan control completed at 5.420/3.490/5.455/3.430 Gb/s
+aggregate for enabled/disabled/enabled/disabled. A's loaded ping p95 was
+30.3/871/59.0/1698 ms; every 120-ping sample returned on both peers. This was
+the deliberately concentrated 16/0 placement, with native backpressure and
+admission fairness enabled throughout. No observed router IPv4/ESP queue
+drops, peer receive misses, ESP authentication failures or replay rejections
+occurred in these four trials. TCP retransmissions remained; this is a
+reproduced improvement, not a complete packet-delivery fix or a hardware ceiling.
+
+A separate diagnostic run measured 5.25 seconds of CPU-0 request-queue mutex
+acquisition duration over 20 seconds with the fast path, compared with the
+earlier 17.79 seconds without it. This includes spinning/scheduling and is
+not a pure CPU-utilization measurement or a controlled throughput comparison.
+
+Combined balanced-placement/blocked-scan acceptance sustained the offered
+5 Gb/s in both directions. Reverse traffic still had router queue drops and
+both directions had retransmissions; see the combined-acceptance report.
+All sixteen child SAs rekeyed successfully under a 5 Gb/s offered load and
+A's pending queues drained. Session placement changed from 8/8 to 11/5 after
+old SAs retired, so the allocation policy does not guarantee lasting balance.

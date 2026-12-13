@@ -18,8 +18,10 @@ its `sys/` tree is not silently replaced by these experimental source snapshots.
 * [Instance-selection experiment](experiments/qat-instance-balance-20261213/REVIEW.md)
 * [Native retry lock contention](experiments/qat-retry-notification-20261213/REVIEW.md)
 * [Blocked-queue scan candidate](experiments/ocf-blocked-fastpath-20261213/REVIEW.md)
+* [Combined-candidate acceptance](reports/COMBINED-ACCEPTANCE.md)
 * [Sanitized measurements](measurements/) and [artifact hashes](artifact-hashes.json)
 * [Historical patch series](historical-patches/README.md)
+* [Reproduction and review requirements](REPRODUCING.md)
 
 Source snapshots, incremental diffs, build scripts and standalone diagnostic
 test programs are retained beside their reports. `manifest.json` hashes the

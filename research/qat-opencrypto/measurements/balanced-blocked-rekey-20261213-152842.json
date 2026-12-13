@@ -1,0 +1,36 @@
+{
+  "rekey_directory": "all-peer-rekey-20261213-152842",
+  "rekeys_verified": 16,
+  "both_spis_changed": true,
+  "pending_drained": true,
+  "active_sessions_after": 16,
+  "placement_after": [
+    11,
+    5
+  ],
+  "latency": {
+    "a": {
+      "received": 160,
+      "p50_ms": 0.635,
+      "p95_ms": 1.29,
+      "max_ms": 3.5
+    },
+    "b": {
+      "received": 159,
+      "p50_ms": 0.766,
+      "p95_ms": 18.7,
+      "max_ms": 25.6
+    }
+  },
+  "traffic": {
+    "at_utc": "2026-12-13T15:29:56.446188+00:00",
+    "direction": "VM-to-680",
+    "flows": 16,
+    "seconds": 60,
+    "target_bitrate_per_flow": 312500000,
+    "received_gbps": 4.999857134443248,
+    "retransmits": 2397,
+    "ipv4_queue_drops": 0,
+    "esp_queue_full_drops": 0
+  }
+}

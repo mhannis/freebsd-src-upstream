@@ -1,0 +1,24 @@
+[
+  {
+    "at_utc": "2026-12-13T15:27:38.019984+00:00",
+    "direction": "VM-to-680",
+    "flows": 16,
+    "seconds": 40,
+    "target_bitrate_per_flow": 312500000,
+    "received_gbps": 4.999720672181497,
+    "retransmits": 6075,
+    "ipv4_queue_drops": 0,
+    "esp_queue_full_drops": 0
+  },
+  {
+    "at_utc": "2026-12-13T15:28:30.433135+00:00",
+    "direction": "680-to-VM",
+    "flows": 16,
+    "seconds": 40,
+    "target_bitrate_per_flow": 312500000,
+    "received_gbps": 5.000527626262282,
+    "retransmits": 16037,
+    "ipv4_queue_drops": 177,
+    "esp_queue_full_drops": 176
+  }
+]

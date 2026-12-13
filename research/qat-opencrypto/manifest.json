@@ -1,13 +1,23 @@
 [
   {
     "path": "README.md",
-    "sha256": "ba38ee688baafeba8ec1b7c7a5d9db7c9d8be29815f04c59453590d4241df705",
-    "bytes": 3308
+    "sha256": "9b10fbb861a7c29b61cdcd9301cdba77751828952197ec49151a786080d6a4da",
+    "bytes": 3431
+  },
+  {
+    "path": "CHANGELOG.md",
+    "sha256": "946853c683306461e052ba92883fd6c3b9a4733b3689a35cabeba37f6588056f",
+    "bytes": 994
+  },
+  {
+    "path": "REPRODUCING.md",
+    "sha256": "16bd86be062dea5cab1a00596e3f7137770b0d1c6a02f770f1916ab1e8347cd2",
+    "bytes": 3216
   },
   {
     "path": "STATUS.md",
-    "sha256": "f670a4567249dcc320b02ab20f4da391943241a173835bd073a6f7e0d1a7bfca",
-    "bytes": 2650
+    "sha256": "d02966ff7c8ede14bb7418bbd60a31661c7a75ce0f4ae408880b71232456e7e7",
+    "bytes": 4045
   },
   {
     "path": "historical-patches/audit-followup-1600028/0001-qat-size-heartbeat-state-by-highest-enabled-AE-index.patch",
@@ -250,6 +260,16 @@
     "bytes": 6226
   },
   {
+    "path": "reports/COMBINED-ACCEPTANCE.md",
+    "sha256": "af176f69f6f9eec153e36a316cb9d260e9869302c1b63f33445b1c370cead0db",
+    "bytes": 2979
+  },
+  {
+    "path": "measurements/balanced-blocked-rekey-20261213-152842.json",
+    "sha256": "7cfade67b429824ac5a83967ae3813888669cc67c9ca7159ac3e12c82eb0fe6d",
+    "bytes": 743
+  },
+  {
     "path": "experiments/qat-instance-backlog-20261213/baseline.c",
     "sha256": "b20d98c9d01c52ac4019c9511c7535b5132d91cbe77009cc4c9ae94b6f720d58",
     "bytes": 41115
@@ -446,8 +466,8 @@
   },
   {
     "path": "experiments/ocf-blocked-fastpath-20261213/REVIEW.md",
-    "sha256": "7237a32864759fd43c7f0a3b2fd84622c87543aa7cf9c8a9fa4d5125cc523d17",
-    "bytes": 1930
+    "sha256": "5c3bffb88349ee1bbbd2bf84610cc23f5e97ed2e54843122d7d32eeb7ba679bd",
+    "bytes": 3655
   },
   {
     "path": "measurements/a-instance-placement-20261213-145033.json",
@@ -470,6 +490,11 @@
     "bytes": 2570
   },
   {
+    "path": "measurements/a-forward-blocked-max-20261213-151807.json",
+    "sha256": "6be01593d01c2766732d547d1da79bac0ca59f0b298a307c5b7f3b810b23f053",
+    "bytes": 2608
+  },
+  {
     "path": "measurements/instance-balance-reference-20261213-144928.json",
     "sha256": "d304a5364b8f4938e70f6b383dc79cde9e042ef1d42b18d5ec8d4768aa95c4fd",
     "bytes": 1679
@@ -483,6 +508,11 @@
     "path": "measurements/ocf-blocked-null-20261213-151558.json",
     "sha256": "788ae2617c3c7bdfce8baf06b4dafa6c21b493fa25b1571778ad30cc0a675b76",
     "bytes": 6055
+  },
+  {
+    "path": "measurements/balanced-blocked-acceptance-20261213-152644.json",
+    "sha256": "975466953b7aae482b01ef187c95b000e5cc20009adc8fbb5c37db687391ab5c",
+    "bytes": 586
   },
   {
     "path": "artifact-hashes.json",
