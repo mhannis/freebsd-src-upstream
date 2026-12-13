@@ -1,0 +1,41 @@
+{
+  "pci_bus": 181,
+  "pci_id": "37c88086",
+  "bar_config_offset": 32,
+  "access_width": 4,
+  "read_only_mapping": true,
+  "banks": [
+    {
+      "bank": 1,
+      "registers": {
+        "tx_config": 10,
+        "rx_config": 8200,
+        "tx_head": 63360,
+        "rx_head": 15840,
+        "tx_tail": 63360,
+        "rx_tail": 15840,
+        "int_srcsel0": 1145324612,
+        "int_srcsel1": 1145324612,
+        "int_col_en": 256,
+        "int_col_ctl": 2147487068,
+        "ring_srv_arb_en": 1
+      }
+    },
+    {
+      "bank": 2,
+      "registers": {
+        "tx_config": 10,
+        "rx_config": 8200,
+        "tx_head": 35712,
+        "rx_head": 8928,
+        "tx_tail": 35712,
+        "rx_tail": 8928,
+        "int_srcsel0": 1145324612,
+        "int_srcsel1": 1145324612,
+        "int_col_en": 256,
+        "int_col_ctl": 2147487068,
+        "ring_srv_arb_en": 1
+      }
+    }
+  ]
+}

@@ -951,13 +951,48 @@
   },
   {
     "path": "reports/QAT-HARDWARE-INTERFACE-AUDIT.md",
-    "sha256": "82c5d5a122169bb33dc5273a2bb7a7d96d164ffb19f2b3c1a91c943be960119d",
-    "bytes": 10002
+    "sha256": "e1f8bcd4e1cba2def9275a95f9b5ad3301f4f1161d227896e5ff3cd34db77569",
+    "bytes": 10294
   },
   {
     "path": "measurements/qat-hardware-interface-source-inventory-20261213.json",
     "sha256": "f2e5cfa15f9d1d6fe2724f0858e946930c52ea2efd67f0ab5fb383fd061396cb",
     "bytes": 20982
+  },
+  {
+    "path": "reports/QAT-GEN2-REGISTER-READBACK.md",
+    "sha256": "40ce3d28f4358ffd169cb85f26360d125e10fa888a4889d42716586b2ba34967",
+    "bytes": 5987
+  },
+  {
+    "path": "diagnostics/qat_csr_readonly.c",
+    "sha256": "1fc9c02b0dfc4ab04c7c7ff279393e7a483d63ec2d858c3492dc0b58ce57d424",
+    "bytes": 3151
+  },
+  {
+    "path": "measurements/qat-register-readback-20261213/decode_readback.py",
+    "sha256": "b9d24793e97c1ec4685c92911be220f21face33671f284022684f546b54c147e",
+    "bytes": 2029
+  },
+  {
+    "path": "measurements/qat-register-readback-20261213/a-registers.json",
+    "sha256": "18d57736e7bf0084adbdb101f622601c2268b846e7ba7f2eb35014720bbc8501",
+    "bytes": 881
+  },
+  {
+    "path": "measurements/qat-register-readback-20261213/b-registers.json",
+    "sha256": "5ca10b8d866538e173f0939fb3765da43d8b5c65ea3d0fca0dddd087b825ef75",
+    "bytes": 885
+  },
+  {
+    "path": "measurements/qat-register-readback-20261213/3400-registers.json",
+    "sha256": "191fccde3ad2041941ec573bbe1fe5b58c648f71d424c4f45070084341e52195",
+    "bytes": 889
+  },
+  {
+    "path": "measurements/qat-register-readback-20261213/decoded-readback.json",
+    "sha256": "51d469e6a5c8ef509ab47e66438e19007eb32f84e83d88bfc9cbfd66258ddb7a",
+    "bytes": 4096
   },
   {
     "path": "artifact-hashes.json",

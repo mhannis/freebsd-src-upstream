@@ -1,0 +1,126 @@
+{
+  "read_only": true,
+  "performance_test": false,
+  "banks": [
+    {
+      "host": "a",
+      "bank": 1,
+      "checks": {
+        "timer_matches_conversion": true,
+        "timer_enabled": true,
+        "response_ring8_interrupt_enabled": true,
+        "ring_pair0_8_arbitration_enabled": true,
+        "tx_config_matches": true,
+        "rx_config_matches": true,
+        "srcsel1_matches_source": true
+      },
+      "timer_ticks": 3420,
+      "nominal_timer_ns_from_reported_clock": 9985.401459854014,
+      "tx_ring_bytes": 65536,
+      "rx_ring_bytes": 16384,
+      "srcsel0_source_xor_readback": 8,
+      "srcsel0_disposition": "unresolved; not classified as a driver defect",
+      "head_equals_tail_at_capture": true
+    },
+    {
+      "host": "a",
+      "bank": 2,
+      "checks": {
+        "timer_matches_conversion": true,
+        "timer_enabled": true,
+        "response_ring8_interrupt_enabled": true,
+        "ring_pair0_8_arbitration_enabled": true,
+        "tx_config_matches": true,
+        "rx_config_matches": true,
+        "srcsel1_matches_source": true
+      },
+      "timer_ticks": 3420,
+      "nominal_timer_ns_from_reported_clock": 9985.401459854014,
+      "tx_ring_bytes": 65536,
+      "rx_ring_bytes": 16384,
+      "srcsel0_source_xor_readback": 8,
+      "srcsel0_disposition": "unresolved; not classified as a driver defect",
+      "head_equals_tail_at_capture": true
+    },
+    {
+      "host": "b",
+      "bank": 1,
+      "checks": {
+        "timer_matches_conversion": true,
+        "timer_enabled": true,
+        "response_ring8_interrupt_enabled": true,
+        "ring_pair0_8_arbitration_enabled": true,
+        "tx_config_matches": true,
+        "rx_config_matches": true,
+        "srcsel1_matches_source": true
+      },
+      "timer_ticks": 3420,
+      "nominal_timer_ns_from_reported_clock": 9985.401459854014,
+      "tx_ring_bytes": 65536,
+      "rx_ring_bytes": 16384,
+      "srcsel0_source_xor_readback": 8,
+      "srcsel0_disposition": "unresolved; not classified as a driver defect",
+      "head_equals_tail_at_capture": true
+    },
+    {
+      "host": "b",
+      "bank": 2,
+      "checks": {
+        "timer_matches_conversion": true,
+        "timer_enabled": true,
+        "response_ring8_interrupt_enabled": true,
+        "ring_pair0_8_arbitration_enabled": true,
+        "tx_config_matches": true,
+        "rx_config_matches": true,
+        "srcsel1_matches_source": true
+      },
+      "timer_ticks": 3420,
+      "nominal_timer_ns_from_reported_clock": 9985.401459854014,
+      "tx_ring_bytes": 65536,
+      "rx_ring_bytes": 16384,
+      "srcsel0_source_xor_readback": 8,
+      "srcsel0_disposition": "unresolved; not classified as a driver defect",
+      "head_equals_tail_at_capture": true
+    },
+    {
+      "host": "3400",
+      "bank": 1,
+      "checks": {
+        "timer_matches_conversion": true,
+        "timer_enabled": true,
+        "response_ring8_interrupt_enabled": true,
+        "ring_pair0_8_arbitration_enabled": true,
+        "tx_config_matches": true,
+        "rx_config_matches": true,
+        "srcsel1_matches_source": true
+      },
+      "timer_ticks": 3420,
+      "nominal_timer_ns_from_reported_clock": 9985.401459854014,
+      "tx_ring_bytes": 65536,
+      "rx_ring_bytes": 16384,
+      "srcsel0_source_xor_readback": 8,
+      "srcsel0_disposition": "unresolved; not classified as a driver defect",
+      "head_equals_tail_at_capture": true
+    },
+    {
+      "host": "3400",
+      "bank": 2,
+      "checks": {
+        "timer_matches_conversion": true,
+        "timer_enabled": true,
+        "response_ring8_interrupt_enabled": true,
+        "ring_pair0_8_arbitration_enabled": true,
+        "tx_config_matches": true,
+        "rx_config_matches": true,
+        "srcsel1_matches_source": true
+      },
+      "timer_ticks": 3420,
+      "nominal_timer_ns_from_reported_clock": 9985.401459854014,
+      "tx_ring_bytes": 65536,
+      "rx_ring_bytes": 16384,
+      "srcsel0_source_xor_readback": 8,
+      "srcsel0_disposition": "unresolved; not classified as a driver defect",
+      "head_equals_tail_at_capture": true
+    }
+  ]
+}

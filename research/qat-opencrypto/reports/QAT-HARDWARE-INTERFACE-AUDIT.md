@@ -62,6 +62,11 @@ Paths below are relative to `sys/dev/qat/`.
 
 ## Priority and completion criteria
 
+Follow-up: [physical Gen2 register readback](QAT-GEN2-REGISTER-READBACK.md)
+verified timer conversion, ring sizes and enable masks on both 680s and the
+3400. Interrupt source-select bit 3 remains an explicit unresolved
+source/readback difference. No configuration or driver change resulted.
+
 1. **Coalescing and ring controls:** map each applicable register/field,
    units, bounds, ownership and safe read semantics. Compare generated
    configuration, software-cached value and actual CSR value. Review the
