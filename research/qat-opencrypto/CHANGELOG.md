@@ -10,6 +10,9 @@
   close/refill reference checks, including invalid authentication tags.
 * Located remaining reverse loss at router NIC/post-decrypt queues; neither
   a larger queue nor completion coalescing earned a retained setting change.
+* Added reverse inner-flow assignments and a second fixed-tuple queue-size
+  comparison: the 1000-packet return control was loss-free, so 2048 is not
+  established as a fix. Preserve a failed iperf trial and error-reporting repair.
 * No new kernel/module was deployed in this follow-up, and no DCO or PR added.
 
 ## 2026-12-13 — queue contention and combined acceptance

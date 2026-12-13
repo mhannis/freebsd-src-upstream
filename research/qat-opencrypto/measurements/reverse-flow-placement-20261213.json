@@ -1,0 +1,316 @@
+{
+  "both_peers_spis_unchanged": {
+    "a": true,
+    "b": true
+  },
+  "trials": [
+    {
+      "port_base": 44000,
+      "counter_deltas": {
+        "hw.qat_retry_enqueue": 0,
+        "hw.qat_retry_cookie": 0,
+        "hw.qat_retry_session": 0,
+        "dev.mce.0.vstats.rx_out_of_buffer": 463,
+        "dev.mce.1.vstats.rx_out_of_buffer": 0
+      },
+      "workers": {
+        "0": {
+          "drops": 0,
+          "queued": 929879,
+          "handled": 929893
+        },
+        "1": {
+          "drops": 0,
+          "queued": 1859688,
+          "handled": 2195069
+        },
+        "2": {
+          "drops": 0,
+          "queued": 112,
+          "handled": 424153
+        },
+        "3": {
+          "drops": 0,
+          "queued": 929917,
+          "handled": 929939
+        },
+        "4": {
+          "drops": 395,
+          "queued": 2789179,
+          "handled": 2789197
+        },
+        "5": {
+          "drops": 2330,
+          "queued": 1859577,
+          "handled": 2051204
+        },
+        "6": {
+          "drops": 0,
+          "queued": 929873,
+          "handled": 970733
+        },
+        "7": {
+          "drops": 0,
+          "queued": 95,
+          "handled": 11158962
+        },
+        "8": {
+          "drops": 0,
+          "queued": 929914,
+          "handled": 1099004
+        },
+        "9": {
+          "drops": 0,
+          "queued": 929837,
+          "handled": 929837
+        },
+        "10": {
+          "drops": 0,
+          "queued": 1859491,
+          "handled": 1859505
+        },
+        "11": {
+          "drops": 0,
+          "queued": 930172,
+          "handled": 1056545
+        },
+        "12": {
+          "drops": 0,
+          "queued": 88,
+          "handled": 126
+        },
+        "13": {
+          "drops": 0,
+          "queued": 929750,
+          "handled": 929791
+        },
+        "14": {
+          "drops": 0,
+          "queued": 44,
+          "handled": 3720656
+        },
+        "15": {
+          "drops": 0,
+          "queued": 61,
+          "handled": 92379
+        }
+      },
+      "traffic": {
+        "seconds": 30,
+        "flows": 16,
+        "received_gbps": 5.000504571389845,
+        "retransmits": 3357,
+        "ipv4_queue_drops": 2725,
+        "esp_queue_full_drops": 2725
+      }
+    },
+    {
+      "port_base": 45000,
+      "counter_deltas": {
+        "hw.qat_retry_enqueue": 0,
+        "hw.qat_retry_cookie": 0,
+        "hw.qat_retry_session": 0,
+        "dev.mce.0.vstats.rx_out_of_buffer": 1049,
+        "dev.mce.1.vstats.rx_out_of_buffer": 0
+      },
+      "workers": {
+        "0": {
+          "drops": 761,
+          "queued": 1859987,
+          "handled": 1927817
+        },
+        "1": {
+          "drops": 273,
+          "queued": 1859722,
+          "handled": 1859722
+        },
+        "2": {
+          "drops": 0,
+          "queued": 929904,
+          "handled": 929904
+        },
+        "3": {
+          "drops": 0,
+          "queued": 929871,
+          "handled": 1346155
+        },
+        "4": {
+          "drops": 0,
+          "queued": 929886,
+          "handled": 1218767
+        },
+        "5": {
+          "drops": 0,
+          "queued": 930106,
+          "handled": 930106
+        },
+        "6": {
+          "drops": 0,
+          "queued": 52,
+          "handled": 67
+        },
+        "7": {
+          "drops": 0,
+          "queued": 56,
+          "handled": 11235904
+        },
+        "8": {
+          "drops": 0,
+          "queued": 929973,
+          "handled": 930017
+        },
+        "9": {
+          "drops": 0,
+          "queued": 929796,
+          "handled": 929824
+        },
+        "10": {
+          "drops": 0,
+          "queued": 930099,
+          "handled": 1021948
+        },
+        "11": {
+          "drops": 0,
+          "queued": 68,
+          "handled": 118
+        },
+        "12": {
+          "drops": 0,
+          "queued": 930125,
+          "handled": 930147
+        },
+        "13": {
+          "drops": 0,
+          "queued": 1859804,
+          "handled": 2016687
+        },
+        "14": {
+          "drops": 0,
+          "queued": 929894,
+          "handled": 4643176
+        },
+        "15": {
+          "drops": 0,
+          "queued": 929918,
+          "handled": 929940
+        }
+      },
+      "traffic": {
+        "seconds": 30,
+        "flows": 16,
+        "received_gbps": 5.000608857714767,
+        "retransmits": 2233,
+        "ipv4_queue_drops": 1034,
+        "esp_queue_full_drops": 1034
+      }
+    },
+    {
+      "port_base": 46000,
+      "counter_deltas": {
+        "hw.qat_retry_enqueue": 0,
+        "hw.qat_retry_cookie": 0,
+        "hw.qat_retry_session": 0,
+        "dev.mce.0.vstats.rx_out_of_buffer": 271,
+        "dev.mce.1.vstats.rx_out_of_buffer": 0
+      },
+      "workers": {
+        "0": {
+          "drops": 0,
+          "queued": 929976,
+          "handled": 929976
+        },
+        "1": {
+          "drops": 0,
+          "queued": 32,
+          "handled": 115016
+        },
+        "2": {
+          "drops": 2259,
+          "queued": 2789594,
+          "handled": 2885402
+        },
+        "3": {
+          "drops": 0,
+          "queued": 1859811,
+          "handled": 1859825
+        },
+        "4": {
+          "drops": 0,
+          "queued": 40,
+          "handled": 54
+        },
+        "5": {
+          "drops": 0,
+          "queued": 929972,
+          "handled": 1140661
+        },
+        "6": {
+          "drops": 0,
+          "queued": 929989,
+          "handled": 1271338
+        },
+        "7": {
+          "drops": 0,
+          "queued": 1860013,
+          "handled": 12952954
+        },
+        "8": {
+          "drops": 0,
+          "queued": 76,
+          "handled": 96
+        },
+        "9": {
+          "drops": 0,
+          "queued": 108,
+          "handled": 150
+        },
+        "10": {
+          "drops": 0,
+          "queued": 47,
+          "handled": 70
+        },
+        "11": {
+          "drops": 0,
+          "queued": 929939,
+          "handled": 992221
+        },
+        "12": {
+          "drops": 0,
+          "queued": 1859876,
+          "handled": 2021982
+        },
+        "13": {
+          "drops": 0,
+          "queued": 929918,
+          "handled": 929953
+        },
+        "14": {
+          "drops": 0,
+          "queued": 929965,
+          "handled": 4638454
+        },
+        "15": {
+          "drops": 0,
+          "queued": 929914,
+          "handled": 998737
+        }
+      },
+      "traffic": {
+        "seconds": 30,
+        "flows": 16,
+        "received_gbps": 5.000417708616104,
+        "retransmits": 2708,
+        "ipv4_queue_drops": 2259,
+        "esp_queue_full_drops": 2258
+      }
+    }
+  ],
+  "excluded_run": "fourth assignment failed; original JSON error discarded",
+  "separate_retry": {
+    "client_port_base": 47000,
+    "received_gbps": 5.0005089586758595,
+    "retransmits": 0,
+    "ipv4_queue_drops": 0,
+    "esp_queue_full_drops": 0
+  }
+}

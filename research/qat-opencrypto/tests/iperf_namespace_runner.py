@@ -24,13 +24,21 @@ def run_one(address, streams, seconds, mss, reverse, bitrate=0, zerocopy=False,
         command += ['--cport', str(client_port)]
     result = subprocess.run(command, capture_output=True, text=True,
                             timeout=seconds + 20)
-    if result.returncode:
-        return address, {'error': result.stderr[-500:]}
     try:
-        return address, json.loads(result.stdout)
+        data = json.loads(result.stdout)
     except json.JSONDecodeError:
         return address, {'error': 'invalid iperf JSON',
+                         'returncode': result.returncode,
+                         'stderr_tail': result.stderr[-500:],
                          'stdout_tail': result.stdout[-500:]}
+    if result.returncode:
+        # With -J, iperf commonly reports failures on stdout, not stderr.
+        # Preserve its JSON error instead of replacing it with an empty string.
+        data.setdefault('error', result.stderr[-500:] or
+                        'iperf exited with status '+str(result.returncode))
+        data['returncode'] = result.returncode
+        data['stderr_tail'] = result.stderr[-500:]
+    return address, data
 
 
 def main():

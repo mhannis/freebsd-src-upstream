@@ -76,3 +76,21 @@ loss at either 1000 or 2048, providing no reason to retain a larger queue.
 This does not establish that every flow assignment is loss-free. A was
 restored to balanced 8/8 sessions, fast path enabled, and coalescing disabled;
 the router queue limit and Linux namespace settings were restored.
+
+Further reverse-flow assignments changed which post-decrypt workers lost
+packets (1,034-2,725 queue drops in three valid 5 Gb/s trials). A separate
+assignment retry was loss-free. The new loss-producing-flow queue control
+had 1332/0/0/0 software drops at limits 1000/2048/1000/2048; the loss-free
+1000 return prevents attributing the initial difference solely to buffering.
+The larger-queue trials had separate NIC receive no-buffer increments.
+No permanent queue increase was retained. One failed iperf stream was
+excluded; its original error was lost by the old runner, whose JSON error
+preservation is now corrected. See the flow-placement and queue reports.
+
+A short instrumented C62x diagnostic observed groups of up to 511 QAT
+callbacks and a 1.457-ms maximum handler-entry-to-last-callback span. This
+is neither full ISR time nor an uninstrumented latency measurement. Samples
+show deferred OpenCrypto completion threads before netisr enqueue. Separate
+one-second counter sampling recorded software loss about 15 seconds into
+a run, ruling out a startup-only explanation for that run. No interrupt
+budget patch is justified yet; see the diagnostic and timeline limitations.

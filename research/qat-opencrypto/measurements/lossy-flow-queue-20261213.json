@@ -1,0 +1,111 @@
+{
+  "same_tcp_tuples": true,
+  "both_peers_spis_unchanged": true,
+  "queue_and_namespace_restored": true,
+  "trials": [
+    {
+      "limit": 1000,
+      "ping": {
+        "a": {
+          "received": 100,
+          "p50_ms": 0.436,
+          "p95_ms": 0.962,
+          "max_ms": 2.43
+        },
+        "b": {
+          "received": 100,
+          "p50_ms": 0.541,
+          "p95_ms": 1.31,
+          "max_ms": 4.83
+        }
+      },
+      "wan_no_buffer": 0,
+      "traffic": {
+        "seconds": 30,
+        "flows": 16,
+        "received_gbps": 5.000175967113968,
+        "retransmits": 804,
+        "ipv4_queue_drops": 1332,
+        "esp_queue_full_drops": 1332
+      }
+    },
+    {
+      "limit": 2048,
+      "ping": {
+        "a": {
+          "received": 100,
+          "p50_ms": 0.366,
+          "p95_ms": 0.977,
+          "max_ms": 4.07
+        },
+        "b": {
+          "received": 100,
+          "p50_ms": 0.449,
+          "p95_ms": 0.81,
+          "max_ms": 1.38
+        }
+      },
+      "wan_no_buffer": 178,
+      "traffic": {
+        "seconds": 30,
+        "flows": 16,
+        "received_gbps": 5.000644190792066,
+        "retransmits": 2944,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0
+      }
+    },
+    {
+      "limit": 1000,
+      "ping": {
+        "a": {
+          "received": 100,
+          "p50_ms": 0.403,
+          "p95_ms": 1.01,
+          "max_ms": 5.86
+        },
+        "b": {
+          "received": 100,
+          "p50_ms": 0.544,
+          "p95_ms": 1.46,
+          "max_ms": 3.48
+        }
+      },
+      "wan_no_buffer": 0,
+      "traffic": {
+        "seconds": 30,
+        "flows": 16,
+        "received_gbps": 5.000380821573667,
+        "retransmits": 0,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0
+      }
+    },
+    {
+      "limit": 2048,
+      "ping": {
+        "a": {
+          "received": 100,
+          "p50_ms": 0.357,
+          "p95_ms": 1.17,
+          "max_ms": 6.94
+        },
+        "b": {
+          "received": 100,
+          "p50_ms": 0.512,
+          "p95_ms": 1.18,
+          "max_ms": 4.78
+        }
+      },
+      "wan_no_buffer": 1221,
+      "traffic": {
+        "seconds": 30,
+        "flows": 16,
+        "received_gbps": 5.000471435386719,
+        "retransmits": 1354,
+        "ipv4_queue_drops": 0,
+        "esp_queue_full_drops": 0
+      }
+    }
+  ]
+}

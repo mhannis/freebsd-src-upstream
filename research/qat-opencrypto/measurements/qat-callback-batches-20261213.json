@@ -1,0 +1,21 @@
+{
+  "trace_seconds_target": 5,
+  "observed_callbacks": 2654804,
+  "handler_entries": 231584,
+  "maximum_completed_callback_group": 511,
+  "maximum_handler_to_last_callback_ns": 1457190,
+  "queue_error_probe_records": "",
+  "whole_run_deltas": {
+    "hw.qat_retry_enqueue": 0,
+    "dev.mce.0.vstats.rx_out_of_buffer": 0,
+    "dev.qat.0.heartbeat_failed": 0
+  },
+  "whole_run": {
+    "seconds": 30,
+    "received_gbps": 5.000468963632191,
+    "retransmits": 2858,
+    "ipv4_queue_drops": 2771,
+    "esp_queue_full_drops": 2771
+  },
+  "raw_trace_sha256": "1afd2cd86e37c6c30e4f309e6c0d30f5abc768de320680b12319c088539051e6"
+}

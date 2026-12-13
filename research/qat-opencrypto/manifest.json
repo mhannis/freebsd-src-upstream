@@ -1,13 +1,13 @@
 [
   {
     "path": "README.md",
-    "sha256": "6fe02008acbb4b984c7a9ab68a81075ca85808568bfbbcb997e8fdbb7dee67fe",
-    "bytes": 3635
+    "sha256": "d426f3188dbac0f9b1110c609d36023d247d49d7df5d3d375fac7a01d44c6b81",
+    "bytes": 3920
   },
   {
     "path": "CHANGELOG.md",
-    "sha256": "e6c2cc2219dfe5288c47a798809d9a7fe7203d26725bc67f02e5444e31d38e54",
-    "bytes": 1727
+    "sha256": "a0e3bf071a1069433252ab1dbdc6739493444d4b1b0511d5eac00cb775e20a7c",
+    "bytes": 1959
   },
   {
     "path": "REPRODUCING.md",
@@ -16,8 +16,8 @@
   },
   {
     "path": "STATUS.md",
-    "sha256": "7f900d625d5a0e250c0eaccbf5aaa853745d6932c1eac1b02ba556f84087bcbf",
-    "bytes": 5538
+    "sha256": "c94477d99f7732acd0d98baab4d510d1020d52fb1d2899c189a76ccd9c6f10bd",
+    "bytes": 6720
   },
   {
     "path": "historical-patches/audit-followup-1600028/0001-qat-size-heartbeat-state-by-highest-enabled-AE-index.patch",
@@ -300,9 +300,54 @@
     "bytes": 2308
   },
   {
+    "path": "reports/REVERSE-FLOW-PLACEMENT.md",
+    "sha256": "920ef50537d8d38dd85f18ab58d0050fff0406646501b4bd24bd544c14bee558",
+    "bytes": 2423
+  },
+  {
+    "path": "measurements/reverse-flow-placement-20261213.json",
+    "sha256": "ee8b0a313483e95b4e4d21edaeee30ef107de4bed9e508b30e927224dcad475d",
+    "bytes": 6877
+  },
+  {
+    "path": "reports/LOSSY-FLOW-QUEUE.md",
+    "sha256": "ea5996a882af27c83c2fe88c08887f7d05388b7a1ecb9d1d6c3e12b46e534119",
+    "bytes": 1764
+  },
+  {
+    "path": "measurements/lossy-flow-queue-20261213.json",
+    "sha256": "476823efad65c496b83e827ab623bcf9fc26e3449406620be7de6a685d653db4",
+    "bytes": 2353
+  },
+  {
+    "path": "reports/QAT-CALLBACK-BATCHES.md",
+    "sha256": "3642897eb7df498f975a3b0647ad3552f8d1b6ddc31d20b30a4b59f99496eb80",
+    "bytes": 2860
+  },
+  {
+    "path": "measurements/qat-callback-batches-20261213.json",
+    "sha256": "deac1eef3dc9d52aa1875331a90a5ab8b95a1bfd1e00a3078b26f108d9a40ddb",
+    "bytes": 620
+  },
+  {
+    "path": "tests/qat-callback-batches.d",
+    "sha256": "50f7920d0ac00572f7684af2390a56ea64505d50ae8ee1fa469f6eccfb8e623a",
+    "bytes": 1540
+  },
+  {
+    "path": "reports/LOSS-TIMELINE.md",
+    "sha256": "04299de161764ca12df6c9fed22f3e49e67a635e45d9a3b992b9de53bbf192a4",
+    "bytes": 1711
+  },
+  {
+    "path": "measurements/loss-timelines-20261213.json",
+    "sha256": "3acc1845f2458b9d30f03d851dba8230be591ceab8a645dc356d5410253f2548",
+    "bytes": 9508
+  },
+  {
     "path": "tests/iperf_namespace_runner.py",
-    "sha256": "cb3930fdab014cc45142a937b056bcb4852bd47949ab3de87612dd0711d8e951",
-    "bytes": 3597
+    "sha256": "56ea23b76341fbe87010b18a55ae5ba6b702f45cfdc8395afee348f7fffb9545",
+    "bytes": 4062
   },
   {
     "path": "measurements/balanced-blocked-rekey-20261213-152842.json",
