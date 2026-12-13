@@ -1,0 +1,58 @@
+[
+  {
+    "at_utc": "2026-12-13T20:26:35.798957+00:00",
+    "generator_route_mtu": 1440,
+    "direction": "VM-to-680",
+    "flows": 16,
+    "seconds": 15,
+    "target_bitrate_per_flow": 0,
+    "received_gbps": 7.554454416869859,
+    "retransmits": 4476,
+    "ipv4_queue_drops": 0,
+    "esp_queue_full_drops": 0,
+    "680": {
+      "11": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      },
+      "12": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      }
+    }
+  },
+  {
+    "at_utc": "2026-12-13T20:27:12.240752+00:00",
+    "generator_route_mtu": 1440,
+    "direction": "680-to-VM",
+    "flows": 16,
+    "seconds": 15,
+    "target_bitrate_per_flow": 0,
+    "received_gbps": 7.64877243315324,
+    "retransmits": 8599,
+    "ipv4_queue_drops": 314,
+    "esp_queue_full_drops": 314,
+    "680": {
+      "11": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      },
+      "12": {
+        "net.inet.ip.intr_queue_drops": 0,
+        "dev.ix.1.mac_stats.rx_missed_packets": 0,
+        "fragmented_datagrams": 0,
+        "esp_replay_rejections": 0,
+        "esp_bad_authentication": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "bits": 256,
+    "bytes": 1400,
+    "threads": 1,
+    "mode": "encrypt",
+    "operations": 168457,
+    "seconds": 3.000258,
+    "gbps": 0.628852,
+    "cpu_seconds": 0.933966,
+    "p50_us": 17.685,
+    "p95_us": 18.139,
+    "p99_us": 19.068,
+    "errors": 0
+  },
+  {
+    "bits": 256,
+    "bytes": 1400,
+    "threads": 8,
+    "mode": "encrypt",
+    "operations": 1201701,
+    "seconds": 3.000468,
+    "gbps": 4.48565,
+    "cpu_seconds": 8.22277,
+    "p50_us": 19.774,
+    "p95_us": 20.968,
+    "p99_us": 21.74,
+    "errors": 0
+  },
+  {
+    "bits": 256,
+    "bytes": 1400,
+    "threads": 32,
+    "mode": "encrypt",
+    "operations": 1722932,
+    "seconds": 3.001165,
+    "gbps": 6.429783,
+    "cpu_seconds": 32.022344,
+    "p50_us": 50.345,
+    "p95_us": 95.233,
+    "p99_us": 127.509,
+    "errors": 0
+  }
+]

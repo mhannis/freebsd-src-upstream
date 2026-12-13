@@ -995,8 +995,193 @@
     "bytes": 4096
   },
   {
+    "path": "reports/QAT-CPU-BANK-ALLOCATION.md",
+    "sha256": "11bd2b80e8ee65afa5156a2688a2c63776b97e6e13e853bfa4d53dd7dab6c139",
+    "bytes": 10040
+  },
+  {
+    "path": "tests/qat-cpu-layout-allocator.c",
+    "sha256": "bfe54ec515952f5d92048a041b6260c387a1f7975314de69f4b274d199718880",
+    "bytes": 10782
+  },
+  {
+    "path": "tests/qat-cpu-layout-placement-reference.c",
+    "sha256": "fe49c94be645a912b2fcf497ffce17f5139b3959e18b9e7a35f2381bac70eca4",
+    "bytes": 6033
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/allocator-test-result.txt",
+    "sha256": "b6cd321c7e20301b70e056f25c5a7876407352c088f37ab90eb5ce53932e398e",
+    "bytes": 145
+  },
+  {
+    "path": "patches/qat-cpu-layout-15.patch",
+    "sha256": "01aad2626b9415674e30423bfc5035d8d068fd23f87aa9dd7b7f6b51b7a59e64",
+    "bytes": 9362
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/baseline-source-hashes-15.json",
+    "sha256": "7b799114cedac6e6e1c2960f277ae25d67d83b8a8aec9873a010cc9945f1dbfd",
+    "bytes": 600
+  },
+  {
+    "path": "patches/qat-cpu-layout-16.patch",
+    "sha256": "01aad2626b9415674e30423bfc5035d8d068fd23f87aa9dd7b7f6b51b7a59e64",
+    "bytes": 9362
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/baseline-source-hashes-16.json",
+    "sha256": "2fee61cafae9913bf66ee61b26f9ecbdca6d3f20a3582984fbe82dcfde2e0989",
+    "bytes": 600
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/a-gcm128-reference.txt",
+    "sha256": "cefdf93254f55058a284cf3ff907c3f81b083acc53d5e5e341b65f9076be62f5",
+    "bytes": 188
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/a-gcm256-reference.txt",
+    "sha256": "bc58f2f20b7788efcba77ef3d1b8bd4e90f7b4d9c9a60cbb072755be26d5368e",
+    "bytes": 188
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/a-cbc-reference.txt",
+    "sha256": "b877d12c5ff765aa907a6911b9f9f8f413089271616b455a1664faa8ba6baf8b",
+    "bytes": 103
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/a-irq-affinity.txt",
+    "sha256": "2576b7cc9f1760c450c8fc1d43b583b40b3d1d26c92922cfa74887acd8d9dcc8",
+    "bytes": 1147
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/a-reference-results.json",
+    "sha256": "1f4960104bcd1ce11006611f28973899e62cb471ea1ea6cbb9d1813ae853e119",
+    "bytes": 640
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/a-qat-generated-config.txt",
+    "sha256": "6c1c5d4ec0196c37e953eacc7e37abfcf632c1b59600de7e1d96ed10c5dcbed7",
+    "bytes": 6168
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/a-current-settings.txt",
+    "sha256": "18d6588ac9f0be3050a01e6c00241f163f6513451c4f61e290f5f1a86b918f7b",
+    "bytes": 452
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/b-gcm128-reference.txt",
+    "sha256": "cefdf93254f55058a284cf3ff907c3f81b083acc53d5e5e341b65f9076be62f5",
+    "bytes": 188
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/b-gcm256-reference.txt",
+    "sha256": "bc58f2f20b7788efcba77ef3d1b8bd4e90f7b4d9c9a60cbb072755be26d5368e",
+    "bytes": 188
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/b-cbc-reference.txt",
+    "sha256": "b877d12c5ff765aa907a6911b9f9f8f413089271616b455a1664faa8ba6baf8b",
+    "bytes": 103
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/b-irq-affinity.txt",
+    "sha256": "a06f366322068291206265e5085ac2418ab8bdc7c0a53cd142e57de619063663",
+    "bytes": 262
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/b-reference-results.json",
+    "sha256": "c32db624f85bed94c9a291063d1f0228617df808cff976bdf7d7a40ee1b32807",
+    "bytes": 316
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/b-qat-generated-config.txt",
+    "sha256": "6c1c5d4ec0196c37e953eacc7e37abfcf632c1b59600de7e1d96ed10c5dcbed7",
+    "bytes": 6168
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/b-current-settings.txt",
+    "sha256": "18d6588ac9f0be3050a01e6c00241f163f6513451c4f61e290f5f1a86b918f7b",
+    "bytes": 452
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-gcm128-reference.txt",
+    "sha256": "cefdf93254f55058a284cf3ff907c3f81b083acc53d5e5e341b65f9076be62f5",
+    "bytes": 188
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-gcm256-reference.txt",
+    "sha256": "bc58f2f20b7788efcba77ef3d1b8bd4e90f7b4d9c9a60cbb072755be26d5368e",
+    "bytes": 188
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-cbc-reference.txt",
+    "sha256": "b877d12c5ff765aa907a6911b9f9f8f413089271616b455a1664faa8ba6baf8b",
+    "bytes": 103
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-irq-affinity.txt",
+    "sha256": "f63734d1ea066f79f9a904944ed775362a413bf5dfb40a1ce21921844d9c897b",
+    "bytes": 262
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-reference-results.json",
+    "sha256": "c32db624f85bed94c9a291063d1f0228617df808cff976bdf7d7a40ee1b32807",
+    "bytes": 316
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-qat-generated-config.txt",
+    "sha256": "9571cee777364eed3a7d379db4a565307af48321f24b86fc4b004be0ed0c33e7",
+    "bytes": 6166
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-current-settings.txt",
+    "sha256": "a9a0ec76d96bda63851273cffd315c4a386a4c155ba64ffe26a5dc8f0c620ab8",
+    "bytes": 453
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/a-direct-smoke.json",
+    "sha256": "d2cd3cc21ce0310b56ac80f8f2992fc96ec33b15a2c2d4c7edaf14d735be0fce",
+    "bytes": 814
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-direct-comparison.json",
+    "sha256": "2ff2b75959ce02385518b4a0c81bacfd0408cfe227849e57d18131df3f8af7a8",
+    "bytes": 3692
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-comparison-restored.txt",
+    "sha256": "7bc094af20333787b7ceb6f21181b72831049bc5a463a2d1426403b490aefe6f",
+    "bytes": 191
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-phase0-reference.txt",
+    "sha256": "b29b554e5278404afcea4a9dcf34c2352cb5aa3ebf1e49decd292bcb9b104613",
+    "bytes": 127
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-phase1-reference.txt",
+    "sha256": "f0927de0ce6d57b021dab89a708e7777877ff980f6a339eead0fa1a813085ebc",
+    "bytes": 187
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-phase2-reference.txt",
+    "sha256": "b29b554e5278404afcea4a9dcf34c2352cb5aa3ebf1e49decd292bcb9b104613",
+    "bytes": 127
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/3400-phase3-reference.txt",
+    "sha256": "f0927de0ce6d57b021dab89a708e7777877ff980f6a339eead0fa1a813085ebc",
+    "bytes": 187
+  },
+  {
+    "path": "measurements/qat-cpu-layout-20261213/ipsec-acceptance.json",
+    "sha256": "9545dd652430a298aaa8a5d91b2a46d6859e81368cb9603312d3e928821f2948",
+    "bytes": 1568
+  },
+  {
     "path": "artifact-hashes.json",
-    "sha256": "fc115cfc132e2729920b1bf498094b72bea4512439159fb9746a0e8f7710e215",
-    "bytes": 4116
+    "sha256": "b2b20f7b62c597ddb782ec5bcaa146d63ef7f43884751de9ba8eb732938fa346",
+    "bytes": 4566
   }
 ]

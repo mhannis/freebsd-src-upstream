@@ -1,0 +1,14 @@
+hw.qat_cpu_layout: 1
+hw.qat_irq_instances: 16
+hw.qat_owner_nolock: 1
+hw.qat_balance_sessions: 1
+hw.qat_native_backpressure: 0
+hw.qat_pending_enable: 0
+hw.qat_pending_inline: 0
+hw.qat_pending_minfree: 32
+dev.qat_ocf.0.instance_sessions: 0:2 1:2 2:2 3:2 4:2 5:2 6:2 7:2 8:2 9:2 10:2 11:2 12:2 13:2 14:2 15:2
+dev.qat_ocf.0.active_sessions: 32
+dev.qat.0.heartbeat_failed: 0
+dev.qat.0.dev_cfg: [GENERAL]
+dev.qat.0.cfg_mode: ks
+dev.qat.0.cfg_services: sym;dc

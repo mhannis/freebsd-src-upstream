@@ -1,0 +1,2 @@
+placement=0:16 1:16
+{"bits":256,"threads":32,"iterations":30,"verified_operations":1920,"invalid_tags_rejected":64,"errors":0}

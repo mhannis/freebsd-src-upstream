@@ -1,0 +1,273 @@
+--- a/sys/dev/qat/qat_common/adf_cfg_device.c
++++ b/sys/dev/qat/qat_common/adf_cfg_device.c
+@@ -5,6 +5,87 @@
+ #include "adf_cfg_device.h"
+ #include "icp_qat_hw.h"
+ #include "adf_common_drv.h"
++#include <sys/sysctl.h>
++#include <sys/smp.h>
++
++
++/* Read at module load: allocation cannot change with live rings/sessions. */
++static int adf_cpu_layout = 1;
++SYSCTL_INT(_hw, OID_AUTO, qat_cpu_layout, CTLFLAG_RDTUN,
++    &adf_cpu_layout, 0, "CPU-aware C3xxx/C62x kernel bank allocation");
++static int adf_irq_instances;
++SYSCTL_INT(_hw, OID_AUTO, qat_irq_instances, CTLFLAG_RDTUN,
++    &adf_irq_instances, 0, "IRQ crypto instances: 0 auto, positive bounded override");
++
++bool
++adf_cfg_cpu_layout_enabled(struct adf_accel_dev *accel_dev)
++{
++    enum adf_device_type type = accel_dev->hw_device->dev_class->type;
++
++    return adf_cpu_layout != 0 && !accel_dev->is_vf &&
++        (type == DEV_C3XXX || type == DEV_C62X);
++}
++
++/* Select from actual CPU IDs, including sparse CPU sets. */
++static int
++adf_cfg_cpu_id(unsigned int ordinal)
++{
++    int cpu;
++
++    ordinal %= num_online_cpus();
++    CPU_FOREACH(cpu) {
++        if (ordinal-- == 0)
++            return cpu;
++    }
++    return CPU_FIRST();
++}
++
++/*
++ * One interrupt crypto instance per bank. Polled kernel services may use
++ * distinct, service-compatible ring pairs in the same bank. Only response
++ * rings registered for interrupts enter bank->irq_mask; polling consumers
++ * retain exclusive ownership of their own completion rings.
++ */
++static int
++adf_cfg_cpu_ring_pairs(struct adf_cfg_device *device,
++    struct adf_cfg_instance *inst, const char *process_name)
++{
++    struct adf_cfg_bundle *bundle;
++    struct adf_cfg_instance *slot;
++    int b, i;
++    bool reserved;
++    bool irq = inst->polling_mode == ADF_CFG_STATIC_CONF_IRQ;
++
++    if (inst->polling_mode != ADF_CFG_STATIC_CONF_IRQ &&
++        inst->polling_mode != ADF_CFG_STATIC_CONF_POLL)
++        return EINVAL;
++    for (b = 0; b < device->bundle_num; b++) {
++        bundle = device->bundles[b];
++        if (bundle->type != FREE && (bundle->type != KERNEL ||
++            strcmp(bundle->sections[0], process_name) != 0))
++            continue;
++        if (irq && bundle->type == KERNEL &&
++            bundle->polling_mode == ADF_CFG_STATIC_CONF_IRQ)
++            continue;
++        reserved = false;
++        for (i = 0; i < device->instance_index; i++) {
++            slot = device->instances[i];
++            if (slot->bundle != b || slot->stype != inst->stype)
++                continue;
++            /* Keep the first symmetric-capable pair for this bank's IRQ
++             * instance, regardless of service enumeration order. */
++            if (!irq && !reserved && (inst->stype == SYM ||
++                inst->stype == CRYPTO) && (bundle->type == FREE ||
++                bundle->polling_mode != ADF_CFG_STATIC_CONF_IRQ)) {
++                reserved = true;
++                continue;
++            }
++            return adf_cfg_get_kernel_ring_pairs_from_bundle(bundle,
++                inst, process_name, slot);
++        }
++    }
++    return ENOSPC;
++}
+ 
+ #define ADF_CFG_SVCS_MAX (12)
+ #define ADF_CFG_DEPRE_PARAMS_NUM (4)
+@@ -204,6 +285,10 @@
+ 	enum adf_cfg_bundle_type free_bundle_type;
+ 	int first_user_bundle = 0;
+ 
++	if (adf_cfg_cpu_layout_enabled(accel_dev) &&
++	    !strcmp(process_name, ADF_KERNEL_SAL_SEC))
++		return adf_cfg_cpu_ring_pairs(device, inst, process_name);
++
+ 	/* Section of user process with poll mode */
+ 	if (strcmp(ADF_KERNEL_SEC, process_name) &&
+ 	    strcmp(ADF_KERNEL_SAL_SEC, process_name) &&
+@@ -836,6 +921,16 @@
+ 	/* Get the mode enabled by user */
+ 	ret |= adf_cfg_section_add(accel_dev, ADF_KERNEL_SAL_SEC);
+ 
++	if (adf_cfg_cpu_layout_enabled(accel_dev)) {
++		/* Retain polled API consumers; their ring pairs share kernel banks. */
++		dc_instances = dc_enabled ? def_dc_inst : 0;
++		cy_poll_instances = (asym_enabled || sym_enabled) ? def_cy_poll_inst : 0;
++		if (adf_irq_instances < 0 || adf_irq_instances > MIN(cpus, instances))
++			return EINVAL;
++		if (sym_enabled)
++			cy_irq_instances = adf_irq_instances != 0 ? adf_irq_instances :
++			    MIN(cpus, instances);
++	} else {
+ 	if (dc_enabled) {
+ 		if (instances >= def_dc_inst) {
+ 			dc_instances = def_dc_inst;
+@@ -863,6 +958,8 @@
+ 		}
+ 	}
+ 
++	}
++
+ 	val = (cy_poll_instances + cy_irq_instances);
+ 	snprintf(key, ADF_CFG_MAX_KEY_LEN_IN_BYTES, ADF_NUM_CY);
+ 	ret |= adf_cfg_add_key_value_param(
+@@ -874,7 +971,9 @@
+ 	    accel_dev, ADF_KERNEL_SAL_SEC, key, (void *)&val, ADF_DEC);
+ 
+ 	for (i = 0; i < (cy_irq_instances); i++) {
+-		val = (accel_dev->accel_id * cy_irq_instances + i) % cpus;
++		val = adf_cfg_cpu_layout_enabled(accel_dev) ?
++		    adf_cfg_cpu_id(accel_dev->accel_id * cy_irq_instances + i) :
++		    (accel_dev->accel_id * cy_irq_instances + i) % cpus;
+ 		snprintf(key,
+ 			 ADF_CFG_MAX_KEY_LEN_IN_BYTES,
+ 			 ADF_CY "%d" ADF_ETRMGR_CORE_AFFINITY,
+--- a/sys/dev/qat/qat_common/adf_cfg_bundle.c
++++ b/sys/dev/qat/qat_common/adf_cfg_bundle.c
+@@ -1,6 +1,7 @@
+ /* SPDX-License-Identifier: BSD-3-Clause */
+ /* Copyright(c) 2007-2022 Intel Corporation */
+ #include "adf_cfg_bundle.h"
++#include "adf_cfg_device.h"
+ #include "adf_cfg_strings.h"
+ #include "adf_cfg_instance.h"
+ #include <sys/cpuset.h>
+@@ -70,14 +71,17 @@
+ 	return ret_instance;
+ }
+ 
+-int
+-adf_cfg_get_ring_pairs_from_bundle(struct adf_cfg_bundle *bundle,
++static int
++adf_cfg_assign_ring_pairs(struct adf_cfg_bundle *bundle,
+ 				   struct adf_cfg_instance *inst,
+ 				   const char *process_name,
+-				   struct adf_cfg_instance *bundle_inst)
+-{
++				   struct adf_cfg_instance *bundle_inst,
++				   bool mixed_kernel)
++{
++	if (bundle->section_index >= bundle->max_section)
++		return ENOSPC;
+ 	if (inst->polling_mode == ADF_CFG_RESP_POLL &&
+-	    adf_cfg_is_interrupt_mode(bundle)) {
++	    adf_cfg_is_interrupt_mode(bundle) && !mixed_kernel) {
+ 		pr_err("Trying to get ring pairs for a non-interrupt");
+ 		pr_err(" bundle from an interrupt bundle\n");
+ 		return EFAULT;
+@@ -114,6 +118,12 @@
+ 			CPU_ZERO(&bundle->affinity_mask);
+ 			CPU_COPY(&inst->affinity_mask, &bundle->affinity_mask);
+ 		}
++	}
++
++	/* The first IRQ instance owns bank affinity, even if polling came first. */
++	if (mixed_kernel && inst->polling_mode == ADF_CFG_STATIC_CONF_IRQ) {
++		bundle->polling_mode = inst->polling_mode;
++		CPU_COPY(&inst->affinity_mask, &bundle->affinity_mask);
+ 	}
+ 
+ 	switch (inst->stype) {
+@@ -148,6 +158,31 @@
+ 	return 0;
+ }
+ 
++
++int
++adf_cfg_get_ring_pairs_from_bundle(struct adf_cfg_bundle *bundle,
++    struct adf_cfg_instance *inst, const char *process_name,
++    struct adf_cfg_instance *bundle_inst)
++{
++    return adf_cfg_assign_ring_pairs(bundle, inst, process_name, bundle_inst,
++        false);
++}
++
++int
++adf_cfg_get_kernel_ring_pairs_from_bundle(struct adf_cfg_bundle *bundle,
++    struct adf_cfg_instance *inst, const char *process_name,
++    struct adf_cfg_instance *bundle_inst)
++{
++    if (strcmp(process_name, ADF_KERNEL_SAL_SEC) != 0 ||
++        (bundle->type != FREE && bundle->type != KERNEL) ||
++        bundle_inst->bundle != bundle->number ||
++        (inst->polling_mode != ADF_CFG_STATIC_CONF_IRQ &&
++         inst->polling_mode != ADF_CFG_RESP_POLL))
++        return EINVAL;
++    return adf_cfg_assign_ring_pairs(bundle, inst, process_name, bundle_inst,
++        true);
++}
++
+ static void
+ adf_cfg_init_and_insert_inst(struct adf_cfg_bundle *bundle,
+ 			     struct adf_cfg_device *device,
+--- a/sys/dev/qat/qat_common/adf_cfg_bundle.h
++++ b/sys/dev/qat/qat_common/adf_cfg_bundle.h
+@@ -32,6 +32,10 @@
+ 				       struct adf_cfg_instance *inst,
+ 				       const char *process_name,
+ 				       struct adf_cfg_instance *bundle_inst);
++
++int adf_cfg_get_kernel_ring_pairs_from_bundle(struct adf_cfg_bundle *bundle,
++    struct adf_cfg_instance *inst, const char *process_name,
++    struct adf_cfg_instance *bundle_inst);
+ 
+ struct adf_cfg_instance *
+ adf_cfg_get_free_instance(struct adf_cfg_device *device,
+--- a/sys/dev/qat/qat_common/adf_cfg_section.c
++++ b/sys/dev/qat/qat_common/adf_cfg_section.c
+@@ -986,6 +986,12 @@
+ 			goto failed;
+ 
+ 		cpu = ADF_CFG_AFFINITY_WHATEVER;
++		if (adf_cfg_cpu_layout_enabled(accel_dev) && accel_dev->cfg->dev) {
++			struct adf_cfg_bundle *bundle = accel_dev->cfg->dev->bundles[index];
++			if (bundle->type == KERNEL &&
++			    bundle->polling_mode == ADF_CFG_STATIC_CONF_IRQ)
++				cpu = CPU_FFS(&bundle->affinity_mask) - 1;
++		}
+ 
+ 		snprintf(key,
+ 			 ADF_CFG_MAX_KEY_LEN_IN_BYTES,
+--- a/sys/dev/qat/include/adf_cfg_device.h
++++ b/sys/dev/qat/include/adf_cfg_device.h
+@@ -68,6 +68,8 @@
+ 		}                                                              \
+ 	} while (0)
+ 
++bool adf_cfg_cpu_layout_enabled(struct adf_accel_dev *accel_dev);
++
+ int adf_cfg_get_ring_pairs(struct adf_cfg_device *device,
+ 			   struct adf_cfg_instance *inst,
+ 			   const char *process_name,
+--- a/sys/dev/qat/qat_common/adf_isr.c
++++ b/sys/dev/qat/qat_common/adf_isr.c
+@@ -215,9 +215,12 @@
+ 					  msixe[i].cookie,
+ 					  "b%d",
+ 					  i);
+-			bus_bind_intr(info_pci_dev->pci_dev,
+-				      msixe[i].irq,
+-				      computed_core);
++			ret = bus_bind_intr(info_pci_dev->pci_dev,
++				      msixe[i].irq, computed_core);
++			if (ret && computed_core != ADF_CFG_AFFINITY_WHATEVER)
++				device_printf(GET_DEV(accel_dev),
++				    "bank %d IRQ CPU %d binding failed: %d\n",
++				    i, computed_core, ret);
+ 		}
+ 	}
+ 

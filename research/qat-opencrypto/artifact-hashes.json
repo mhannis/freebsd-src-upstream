@@ -1,4 +1,8 @@
 {
+  "qat-cpu-layout-20261213/15/baseline.ko": "c2affa1cf1a3114e44538d5a54ce1e2d5b7e15170199ddcab7a4cca9f1c41fce",
+  "qat-cpu-layout-20261213/15/candidate.ko": "7e3b609e768d47a065463e7b738915160d8a425be74ca63d7965d9c03bb24890",
+  "qat-cpu-layout-20261213/16/baseline.ko": "fc0cf2c96faeed87e5a36acb0180f38c5786529916df2aa873ae561007500253",
+  "qat-cpu-layout-20261213/16/candidate.ko": "f4e535ea22efa2154b77813d24f2e8ada6ab140d09d2117bbd2d889bff59c90e",
   "qat-pending-owner-20261213/16-baseline.ko": "0edf1876812e77bd68a84e4029608fb63ccc9380a3efaf38008004993719c446",
   "qat-pending-owner-20261213/16-candidate.ko": "d73ca9df8d4eaacfac940eae25c2f8a6e63ecf364faff854e1c6de9626563347",
   "qat-pending-owner-20261213/baseline.ko": "ae63af87a449e1e9e6eff398b77623eba9a5887970d7a2d79da194f6e632417d",

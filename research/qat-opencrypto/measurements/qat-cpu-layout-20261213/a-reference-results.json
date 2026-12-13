@@ -1,0 +1,54 @@
+[
+  {
+    "bits": 128,
+    "placement": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  },
+  {
+    "bits": 256,
+    "placement": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "threads": 32,
+    "iterations": 60,
+    "verified_operations": 3840,
+    "invalid_tags_rejected": 128,
+    "errors": 0
+  }
+]
