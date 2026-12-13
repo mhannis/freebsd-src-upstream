@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "sha256": "6b6e2023ddbebcc83fbfa477a663d91803cd2121c4a58c8bbf524915b3f7e8b1",
-    "bytes": 4572
+    "sha256": "bae9e36dfc7b9b4f59ee2d2c186d56bb79f4efb19986e56334532e63272de2bc",
+    "bytes": 4658
   },
   {
     "path": "CHANGELOG.md",
@@ -938,6 +938,16 @@
     "path": "measurements/pending-cbc-b-20261213-180411.json",
     "sha256": "bc8b481b6ddefaea4531c584e4e358f2ef7af3a81149f6b05d65dc7c4743dcbf",
     "bytes": 155
+  },
+  {
+    "path": "reports/QAT-HARDWARE-CONTROLS.md",
+    "sha256": "9a2fd4e970652375dc226d07afe24b75977705a3361bece12aa0d2f8edaa36c6",
+    "bytes": 5539
+  },
+  {
+    "path": "measurements/qat-hardware-controls-20261213.json",
+    "sha256": "80c24f2282614699da92ffe1826ccaed8500480655d41fa4a549bc5ac2a8a87b",
+    "bytes": 9240
   },
   {
     "path": "artifact-hashes.json",

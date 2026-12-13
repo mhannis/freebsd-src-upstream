@@ -1,0 +1,487 @@
+{
+  "date": "2026-12-13",
+  "read_only": true,
+  "performance_test": false,
+  "hosts": [
+    {
+      "host": "a",
+      "logical_cpus": 16,
+      "configuration": {
+        "Cy0CoreAffinity": 0,
+        "Cy0IsPolled": 0,
+        "Cy1CoreAffinity": 1,
+        "Cy1IsPolled": 0,
+        "Cy0BankNumber": 1,
+        "Cy1BankNumber": 2,
+        "Bank1InterruptCoalescingEnabled": 1,
+        "Bank1InterruptCoalescingTimerNs": 10000,
+        "Bank1InterruptCoalescingNumResponses": 0,
+        "Bank1CoreAffinity": 255,
+        "Bank2InterruptCoalescingEnabled": 1,
+        "Bank2InterruptCoalescingTimerNs": 10000,
+        "Bank2InterruptCoalescingNumResponses": 0,
+        "Bank2CoreAffinity": 255
+      },
+      "irq_masks": [
+        {
+          "irq": 147,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "irq": 148,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "tid": 104180,
+          "name": "kernel/qat_pending_0",
+          "sampled_or_last_cpu": 6,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 104181,
+          "name": "kernel/qat_pending_1",
+          "sampled_or_last_cpu": 5,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 100577,
+          "name": "intr/irq147: qat0:b1",
+          "sampled_or_last_cpu": 0,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 100578,
+          "name": "intr/irq148: qat0:b2",
+          "sampled_or_last_cpu": 1,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "topology_smt_adjacent_pairs": false,
+      "timer_csr_readback": false
+    },
+    {
+      "host": "b",
+      "logical_cpus": 16,
+      "configuration": {
+        "Cy0CoreAffinity": 0,
+        "Cy0IsPolled": 0,
+        "Cy1CoreAffinity": 1,
+        "Cy1IsPolled": 0,
+        "Cy0BankNumber": 1,
+        "Cy1BankNumber": 2,
+        "Bank1InterruptCoalescingEnabled": 1,
+        "Bank1InterruptCoalescingTimerNs": 10000,
+        "Bank1InterruptCoalescingNumResponses": 0,
+        "Bank1CoreAffinity": 255,
+        "Bank2InterruptCoalescingEnabled": 1,
+        "Bank2InterruptCoalescingTimerNs": 10000,
+        "Bank2InterruptCoalescingNumResponses": 0,
+        "Bank2CoreAffinity": 255
+      },
+      "irq_masks": [
+        {
+          "irq": 146,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "irq": 147,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "tid": 102041,
+          "name": "kernel/qat_pending_0",
+          "sampled_or_last_cpu": 10,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 102042,
+          "name": "kernel/qat_pending_1",
+          "sampled_or_last_cpu": 7,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 100576,
+          "name": "intr/irq146: qat0:b1",
+          "sampled_or_last_cpu": 15,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 100577,
+          "name": "intr/irq147: qat0:b2",
+          "sampled_or_last_cpu": 0,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "topology_smt_adjacent_pairs": false,
+      "timer_csr_readback": false
+    },
+    {
+      "host": "3400",
+      "logical_cpus": 16,
+      "configuration": {
+        "Cy0CoreAffinity": 0,
+        "Cy0IsPolled": 0,
+        "Cy1CoreAffinity": 1,
+        "Cy1IsPolled": 0,
+        "Cy0BankNumber": 1,
+        "Cy1BankNumber": 2,
+        "Bank1InterruptCoalescingEnabled": 1,
+        "Bank1InterruptCoalescingTimerNs": 10000,
+        "Bank1InterruptCoalescingNumResponses": 0,
+        "Bank1CoreAffinity": 255,
+        "Bank2InterruptCoalescingEnabled": 1,
+        "Bank2InterruptCoalescingTimerNs": 10000,
+        "Bank2InterruptCoalescingNumResponses": 0,
+        "Bank2CoreAffinity": 255
+      },
+      "irq_masks": [
+        {
+          "irq": 183,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "irq": 184,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "threads": [
+        {
+          "tid": 730126,
+          "name": "kernel/qat_pending_0",
+          "sampled_or_last_cpu": 10,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 730127,
+          "name": "kernel/qat_pending_1",
+          "sampled_or_last_cpu": 0,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 101234,
+          "name": "intr/irq183: qat0:b1",
+          "sampled_or_last_cpu": 6,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "tid": 101235,
+          "name": "intr/irq184: qat0:b2",
+          "sampled_or_last_cpu": 8,
+          "allowed_cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "topology_smt_adjacent_pairs": true,
+      "timer_csr_readback": false
+    }
+  ]
+}
