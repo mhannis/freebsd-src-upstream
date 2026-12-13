@@ -1,15 +1,27 @@
 # Checkpoint status — 2026-12-13
 
+## Latest direction and lab state
+
+The deployment target is now a QAT-only improvement on stock OpenCrypto.
+See [the ordered plan](reports/QAT-DRIVER-ONLY-PLAN.md); shared-framework
+experiments remain separate. No driver-local queue prototype is deployed.
+Both 680s currently run the combined experimental kernel/module in isolated
+one-boot environments with stock next-boot fallbacks. B independently passed
+20 null-fixture tests and the AES-GCM close/refill reference checks; its eight
+child SAs and listeners are restored. B throughput testing has not been run.
+The 3400 kernel is unchanged. The table below summarizes historical coverage;
+the [B report](reports/B-CORRECTNESS.md) adds correctness, not performance proof.
+
 | Work | Status | Evidence / qualification |
 |---|---|---|
 | C3xxx/C62x PCIe MPS | Submitted separately | PR #2637; configuration defect established, sole machine-check cause not conclusively established |
 | Arbiter/heartbeat | Separate human review | Final heartbeat layout is physical engine count |
 | QAT lifecycle/DMA correctness series | Per-fix physical tests and gaps | See tracker; a passing fixed-side test is not a stock/fixed reproduction |
-| Core unblock generation, admission fairness, unregister wakeup | Experimental, physically tested on A | pfSense core deployment needs its matching source/build |
+| Core unblock generation, admission fairness, unregister wakeup | Experimental, correctness tested on A and B | pfSense core deployment needs its matching source/build |
 | Prepared-cookie FIFO | Rejected/unloaded | Repeated forward throughput regression |
 | FIFO worker coalescing | Rejected/unloaded | No consistent recovery; multi-second outlier |
 | Native retry marker/deadline correction | Experimental | Reference/retry tests pass; no demonstrated throughput gain |
-| Least-session QAT placement | Promising, A tested | Prevents creator-CPU concentration; B/C62x validation pending |
+| Least-session QAT placement | Promising, A controls and A/B correctness | B performance and C62x validation pending |
 | Completion-notification coalescing | Not accepted as bottleneck fix | Same-session return control still collapses; selector off |
 | Wholly blocked queue scan fast path | Promising, A tested | 20 null tests passed; same-session on/off/on/off traffic improvement reproduced; broader acceptance pending |
 

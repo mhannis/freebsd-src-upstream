@@ -1,0 +1,530 @@
+{
+  "null_tests": [
+    {
+      "fastpath": 0,
+      "mode": 1,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 1
+    },
+    {
+      "fastpath": 0,
+      "mode": 2,
+      "rescues": 0,
+      "unregister_done": 1,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 0,
+      "migrated": 256,
+      "errors": 0,
+      "completed": 256,
+      "attempts": 2,
+      "busy": 0,
+      "run": 2
+    },
+    {
+      "fastpath": 0,
+      "mode": 3,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 3
+    },
+    {
+      "fastpath": 0,
+      "mode": 4,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 4
+    },
+    {
+      "fastpath": 0,
+      "mode": 5,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 64,
+      "old_bypassed": 256,
+      "active": 0,
+      "late": 256,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 324,
+      "busy": 0,
+      "run": 5
+    },
+    {
+      "fastpath": 1,
+      "mode": 1,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 1
+    },
+    {
+      "fastpath": 1,
+      "mode": 2,
+      "rescues": 0,
+      "unregister_done": 1,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 0,
+      "migrated": 256,
+      "errors": 0,
+      "completed": 256,
+      "attempts": 2,
+      "busy": 0,
+      "run": 2
+    },
+    {
+      "fastpath": 1,
+      "mode": 3,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 2,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 3
+    },
+    {
+      "fastpath": 1,
+      "mode": 4,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 4
+    },
+    {
+      "fastpath": 1,
+      "mode": 5,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 64,
+      "old_bypassed": 256,
+      "active": 0,
+      "late": 256,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 324,
+      "busy": 0,
+      "run": 5
+    },
+    {
+      "fastpath": 0,
+      "mode": 1,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 1
+    },
+    {
+      "fastpath": 0,
+      "mode": 2,
+      "rescues": 0,
+      "unregister_done": 1,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 0,
+      "migrated": 256,
+      "errors": 0,
+      "completed": 256,
+      "attempts": 2,
+      "busy": 0,
+      "run": 2
+    },
+    {
+      "fastpath": 0,
+      "mode": 3,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 3
+    },
+    {
+      "fastpath": 0,
+      "mode": 4,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 4
+    },
+    {
+      "fastpath": 0,
+      "mode": 5,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 64,
+      "old_bypassed": 256,
+      "active": 0,
+      "late": 256,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 324,
+      "busy": 0,
+      "run": 5
+    },
+    {
+      "fastpath": 1,
+      "mode": 1,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 1
+    },
+    {
+      "fastpath": 1,
+      "mode": 2,
+      "rescues": 0,
+      "unregister_done": 1,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 0,
+      "migrated": 256,
+      "errors": 0,
+      "completed": 256,
+      "attempts": 2,
+      "busy": 0,
+      "run": 2
+    },
+    {
+      "fastpath": 1,
+      "mode": 3,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 1,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 3
+    },
+    {
+      "fastpath": 1,
+      "mode": 4,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 0,
+      "old_bypassed": 0,
+      "active": 0,
+      "late": 0,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 322,
+      "busy": 0,
+      "run": 4
+    },
+    {
+      "fastpath": 1,
+      "mode": 5,
+      "rescues": 0,
+      "unregister_done": 0,
+      "independent_completed": 64,
+      "old_bypassed": 256,
+      "active": 0,
+      "late": 256,
+      "accepted": 320,
+      "migrated": 0,
+      "errors": 0,
+      "completed": 320,
+      "attempts": 324,
+      "busy": 0,
+      "run": 5
+    }
+  ],
+  "reference_tests": [
+    {
+      "iteration": 1,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          0,
+          16
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 128,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 1,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          16,
+          0
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 256,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 2,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          0,
+          16
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 128,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 2,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          16,
+          0
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 256,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 3,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          0,
+          16
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 128,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 3,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          16,
+          0
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 256,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 4,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          0,
+          16
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 128,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    },
+    {
+      "iteration": 4,
+      "counts": {
+        "placement": [
+          16,
+          16
+        ],
+        "released": [
+          16,
+          0
+        ],
+        "refilled": [
+          16,
+          16
+        ]
+      },
+      "bits": 256,
+      "threads": 32,
+      "iterations": 60,
+      "verified_operations": 3840,
+      "invalid_tags_rejected": 128,
+      "errors": 0
+    }
+  ]
+}

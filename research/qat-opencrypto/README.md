@@ -14,6 +14,8 @@ its `sys/` tree is not silently replaced by these experimental source snapshots.
 ## Read first
 
 * [Status and limitations](STATUS.md)
+* [Driver-only plan using stock OpenCrypto](reports/QAT-DRIVER-ONLY-PLAN.md)
+* [Second physical 680 correctness results](reports/B-CORRECTNESS.md)
 * [Physical correctness tracker](reports/UNPUBLISHED-QAT-TEST-TRACKER.md)
 * [Instance-selection experiment](experiments/qat-instance-balance-20261213/REVIEW.md)
 * [Native retry lock contention](experiments/qat-retry-notification-20261213/REVIEW.md)
@@ -50,7 +52,7 @@ helpers, credentials, production configuration, packet captures and unfiltered
 crash/console dumps remain in the protected local workspace. Binary hashes
 identify exact local artifacts; binaries are not advertised as generic pfSense
 downloads. The exact Netgate kernel source/configuration is unavailable, so the
-new OpenCrypto core is physically tested on FreeBSD 15.1 A, not transplanted
+new OpenCrypto core is physically tested on FreeBSD 15.1 A and B, not transplanted
 into pfSense. The established QAT-module build environment is tracked separately.
 
 ## Development and review disclosure

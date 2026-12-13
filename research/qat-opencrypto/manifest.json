@@ -1,13 +1,13 @@
 [
   {
     "path": "README.md",
-    "sha256": "d426f3188dbac0f9b1110c609d36023d247d49d7df5d3d375fac7a01d44c6b81",
-    "bytes": 3920
+    "sha256": "b075d530501606d27c49e298bfe1b2370bd12cb9e12ad9cc66cf6fed0c5cae6a",
+    "bytes": 4073
   },
   {
     "path": "CHANGELOG.md",
-    "sha256": "a0e3bf071a1069433252ab1dbdc6739493444d4b1b0511d5eac00cb775e20a7c",
-    "bytes": 1959
+    "sha256": "8f1cd07f3de631d7892b84d818b230295b4ac35453afc4c4e38a8bc5ecc28d80",
+    "bytes": 2614
   },
   {
     "path": "REPRODUCING.md",
@@ -16,8 +16,8 @@
   },
   {
     "path": "STATUS.md",
-    "sha256": "c94477d99f7732acd0d98baab4d510d1020d52fb1d2899c189a76ccd9c6f10bd",
-    "bytes": 6720
+    "sha256": "7a767d691d419dccbdcf08db80ecccaab7836c660a3e34b22154f82088c4e7b1",
+    "bytes": 7455
   },
   {
     "path": "historical-patches/audit-followup-1600028/0001-qat-size-heartbeat-state-by-highest-enabled-AE-index.patch",
@@ -258,6 +258,21 @@
     "path": "reports/UNPUBLISHED-QAT-TEST-TRACKER.md",
     "sha256": "8a4614b6e83eda60cd6def8673f6e4da24a09ac94514e88373993ad5f02e1cb2",
     "bytes": 6226
+  },
+  {
+    "path": "reports/QAT-DRIVER-ONLY-PLAN.md",
+    "sha256": "1907ea3b9432e0ce76699a9195c206f15478a8e4b70d3ecaf5da8c2103e18021",
+    "bytes": 12699
+  },
+  {
+    "path": "reports/B-CORRECTNESS.md",
+    "sha256": "71746fe807f4e18b0393fd33110a4fc5689ece3d2a5166840585b423e954a409",
+    "bytes": 2091
+  },
+  {
+    "path": "measurements/b-correctness-20261213.json",
+    "sha256": "a5fdf671e23945f5ccfdcea2a210f67bfa02e22dec254089c18e78ea72cd4aa9",
+    "bytes": 9935
   },
   {
     "path": "reports/COMBINED-ACCEPTANCE.md",
@@ -602,6 +617,11 @@
   {
     "path": "measurements/ocf-blocked-null-20261213-151558.json",
     "sha256": "788ae2617c3c7bdfce8baf06b4dafa6c21b493fa25b1571778ad30cc0a675b76",
+    "bytes": 6055
+  },
+  {
+    "path": "measurements/ocf-blocked-null-b-20261213-162557.json",
+    "sha256": "0d2013fc26f08bd98f6ba5eea2a9ab607f1f06710d219bbc12194bb7d007a5ba",
     "bytes": 6055
   },
   {

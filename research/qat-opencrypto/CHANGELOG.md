@@ -1,5 +1,16 @@
 # Research checkpoint history
 
+## 2026-12-13 — driver-only direction and second-appliance correctness
+
+* Documented a stock-OpenCrypto deployment target, bounded unprepared-request
+  queue candidate, independent submission batching, and acceptance gates.
+* B booted the exact experimental kernel/module used on A in a one-boot
+  environment with the stock next-boot fallback retained.
+* B passed 6,144 null-fixture completions, 30,720 reference operations and
+  1,024 invalid-tag checks; eight child SAs and lab listeners were restored.
+* These are experimental-core correctness results, not stock-core validation
+  or a B throughput comparison. No new PR or DCO sign-off was added.
+
 ## 2026-12-13 — fixed-flow confirmation and follow-up validation
 
 * Added fixed TCP tuples to the traffic runner and verified actual sockets;
