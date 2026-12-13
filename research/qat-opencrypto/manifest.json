@@ -1,8 +1,8 @@
 [
   {
     "path": "README.md",
-    "sha256": "bae9e36dfc7b9b4f59ee2d2c186d56bb79f4efb19986e56334532e63272de2bc",
-    "bytes": 4658
+    "sha256": "d8ac8a748d413e25a80d78e75658660557a7bd2c5cc779047dda81b776a7ffa4",
+    "bytes": 4749
   },
   {
     "path": "CHANGELOG.md",
@@ -948,6 +948,16 @@
     "path": "measurements/qat-hardware-controls-20261213.json",
     "sha256": "80c24f2282614699da92ffe1826ccaed8500480655d41fa4a549bc5ac2a8a87b",
     "bytes": 9240
+  },
+  {
+    "path": "reports/QAT-HARDWARE-INTERFACE-AUDIT.md",
+    "sha256": "82c5d5a122169bb33dc5273a2bb7a7d96d164ffb19f2b3c1a91c943be960119d",
+    "bytes": 10002
+  },
+  {
+    "path": "measurements/qat-hardware-interface-source-inventory-20261213.json",
+    "sha256": "f2e5cfa15f9d1d6fe2724f0858e946930c52ea2efd67f0ab5fb383fd061396cb",
+    "bytes": 20982
   },
   {
     "path": "artifact-hashes.json",

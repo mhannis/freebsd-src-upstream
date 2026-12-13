@@ -1,0 +1,823 @@
+{
+  "date": "2026-12-13",
+  "scope": "Low-level hardware interface only; not OpenCrypto algorithm coverage",
+  "basis": "Local FreeBSD 1600028 source; not complete loaded-binary attestation",
+  "files": [
+    {
+      "path": "sys/dev/qat/qat_hw/qat_c3xxx/adf_c3xxx_hw_data.c",
+      "sha256": "48c8a828967bfa7e32dcc30cb5ddc7273156a845f21c7fd129e240d10f92aee8",
+      "hardware_assignments": [
+        {
+          "line": 332,
+          "field": "dev_class",
+          "value": "&c3xxx_class"
+        },
+        {
+          "line": 333,
+          "field": "instance_id",
+          "value": "c3xxx_class.instances++"
+        },
+        {
+          "line": 334,
+          "field": "num_banks",
+          "value": "ADF_C3XXX_ETR_MAX_BANKS"
+        },
+        {
+          "line": 335,
+          "field": "num_rings_per_bank",
+          "value": "ADF_ETR_MAX_RINGS_PER_BANK"
+        },
+        {
+          "line": 336,
+          "field": "num_accel",
+          "value": "ADF_C3XXX_MAX_ACCELERATORS"
+        },
+        {
+          "line": 337,
+          "field": "num_logical_accel",
+          "value": "1"
+        },
+        {
+          "line": 338,
+          "field": "num_engines",
+          "value": "ADF_C3XXX_MAX_ACCELENGINES"
+        },
+        {
+          "line": 341,
+          "field": "tx_rx_gap",
+          "value": "ADF_C3XXX_RX_RINGS_OFFSET"
+        },
+        {
+          "line": 342,
+          "field": "tx_rings_mask",
+          "value": "ADF_C3XXX_TX_RINGS_MASK"
+        },
+        {
+          "line": 343,
+          "field": "alloc_irq",
+          "value": "adf_isr_resource_alloc"
+        },
+        {
+          "line": 344,
+          "field": "free_irq",
+          "value": "adf_isr_resource_free"
+        },
+        {
+          "line": 345,
+          "field": "enable_error_correction",
+          "value": "adf_enable_error_correction"
+        },
+        {
+          "line": 346,
+          "field": "print_err_registers",
+          "value": "adf_print_err_registers"
+        },
+        {
+          "line": 347,
+          "field": "get_accel_mask",
+          "value": "get_accel_mask"
+        },
+        {
+          "line": 348,
+          "field": "get_ae_mask",
+          "value": "get_ae_mask"
+        },
+        {
+          "line": 349,
+          "field": "get_num_accels",
+          "value": "get_num_accels"
+        },
+        {
+          "line": 350,
+          "field": "get_num_aes",
+          "value": "get_num_aes"
+        },
+        {
+          "line": 351,
+          "field": "get_sram_bar_id",
+          "value": "get_sram_bar_id"
+        },
+        {
+          "line": 352,
+          "field": "get_etr_bar_id",
+          "value": "get_etr_bar_id"
+        },
+        {
+          "line": 353,
+          "field": "get_misc_bar_id",
+          "value": "get_misc_bar_id"
+        },
+        {
+          "line": 354,
+          "field": "get_arb_info",
+          "value": "get_arb_info"
+        },
+        {
+          "line": 355,
+          "field": "get_admin_info",
+          "value": "get_admin_info"
+        },
+        {
+          "line": 356,
+          "field": "get_errsou_offset",
+          "value": "get_errsou_offset"
+        },
+        {
+          "line": 357,
+          "field": "get_clock_speed",
+          "value": "get_clock_speed"
+        },
+        {
+          "line": 358,
+          "field": "get_sku",
+          "value": "get_sku"
+        },
+        {
+          "line": 359,
+          "field": "heartbeat_ctr_num",
+          "value": "ADF_NUM_HB_CNT_PER_AE"
+        },
+        {
+          "line": 360,
+          "field": "fw_name",
+          "value": "ADF_C3XXX_FW"
+        },
+        {
+          "line": 361,
+          "field": "fw_mmp_name",
+          "value": "ADF_C3XXX_MMP"
+        },
+        {
+          "line": 362,
+          "field": "init_admin_comms",
+          "value": "adf_init_admin_comms"
+        },
+        {
+          "line": 363,
+          "field": "exit_admin_comms",
+          "value": "adf_exit_admin_comms"
+        },
+        {
+          "line": 364,
+          "field": "disable_iov",
+          "value": "adf_disable_sriov"
+        },
+        {
+          "line": 365,
+          "field": "send_admin_init",
+          "value": "adf_send_admin_init"
+        },
+        {
+          "line": 366,
+          "field": "init_arb",
+          "value": "adf_init_gen2_arb"
+        },
+        {
+          "line": 367,
+          "field": "exit_arb",
+          "value": "adf_exit_arb"
+        },
+        {
+          "line": 368,
+          "field": "get_arb_mapping",
+          "value": "adf_get_arbiter_mapping"
+        },
+        {
+          "line": 369,
+          "field": "enable_ints",
+          "value": "adf_enable_ints"
+        },
+        {
+          "line": 370,
+          "field": "set_ssm_wdtimer",
+          "value": "adf_set_ssm_wdtimer"
+        },
+        {
+          "line": 371,
+          "field": "check_slice_hang",
+          "value": "adf_check_slice_hang"
+        },
+        {
+          "line": 372,
+          "field": "restore_device",
+          "value": "adf_dev_restore"
+        },
+        {
+          "line": 373,
+          "field": "reset_device",
+          "value": "adf_reset_flr"
+        },
+        {
+          "line": 374,
+          "field": "measure_clock",
+          "value": "measure_clock"
+        },
+        {
+          "line": 375,
+          "field": "get_ae_clock",
+          "value": "get_ae_clock"
+        },
+        {
+          "line": 376,
+          "field": "reset_device",
+          "value": "adf_reset_flr"
+        },
+        {
+          "line": 377,
+          "field": "get_objs_num",
+          "value": "get_objs_num"
+        },
+        {
+          "line": 378,
+          "field": "get_obj_name",
+          "value": "get_obj_name"
+        },
+        {
+          "line": 379,
+          "field": "get_obj_cfg_ae_mask",
+          "value": "get_obj_cfg_ae_mask"
+        },
+        {
+          "line": 380,
+          "field": "get_accel_cap",
+          "value": "c3xxx_get_hw_cap"
+        },
+        {
+          "line": 381,
+          "field": "clock_frequency",
+          "value": "ADF_C3XXX_AE_FREQ"
+        },
+        {
+          "line": 382,
+          "field": "extended_dc_capabilities",
+          "value": "0"
+        },
+        {
+          "line": 383,
+          "field": "get_storage_enabled",
+          "value": "get_storage_enabled"
+        },
+        {
+          "line": 384,
+          "field": "query_storage_cap",
+          "value": "1"
+        },
+        {
+          "line": 385,
+          "field": "get_heartbeat_status",
+          "value": "adf_get_heartbeat_status"
+        },
+        {
+          "line": 386,
+          "field": "get_ae_clock",
+          "value": "get_ae_clock"
+        },
+        {
+          "line": 387,
+          "field": "storage_enable",
+          "value": "0"
+        },
+        {
+          "line": 388,
+          "field": "get_fw_image_type",
+          "value": "adf_cfg_get_fw_image_type"
+        },
+        {
+          "line": 389,
+          "field": "get_ring_to_svc_map",
+          "value": "adf_cfg_get_services_enabled"
+        },
+        {
+          "line": 390,
+          "field": "config_device",
+          "value": "adf_config_device"
+        },
+        {
+          "line": 391,
+          "field": "set_asym_rings_mask",
+          "value": "adf_cfg_set_asym_rings_mask"
+        },
+        {
+          "line": 392,
+          "field": "ring_to_svc_map",
+          "value": "ADF_DEFAULT_RING_TO_SRV_MAP"
+        },
+        {
+          "line": 393,
+          "field": "pre_reset",
+          "value": "adf_dev_pre_reset"
+        },
+        {
+          "line": 394,
+          "field": "post_reset",
+          "value": "adf_dev_post_reset"
+        },
+        {
+          "line": 404,
+          "field": "arb_map",
+          "value": "NULL"
+        }
+      ]
+    },
+    {
+      "path": "sys/dev/qat/qat_hw/qat_c62x/adf_c62x_hw_data.c",
+      "sha256": "57034388bdf7e11a9a04585bc91334e0519cf2a770873f7157a9e1b038d976f2",
+      "hardware_assignments": [
+        {
+          "line": 338,
+          "field": "dev_class",
+          "value": "&c62x_class"
+        },
+        {
+          "line": 339,
+          "field": "instance_id",
+          "value": "c62x_class.instances++"
+        },
+        {
+          "line": 340,
+          "field": "num_banks",
+          "value": "ADF_C62X_ETR_MAX_BANKS"
+        },
+        {
+          "line": 341,
+          "field": "num_rings_per_bank",
+          "value": "ADF_ETR_MAX_RINGS_PER_BANK"
+        },
+        {
+          "line": 342,
+          "field": "num_accel",
+          "value": "ADF_C62X_MAX_ACCELERATORS"
+        },
+        {
+          "line": 343,
+          "field": "num_logical_accel",
+          "value": "1"
+        },
+        {
+          "line": 344,
+          "field": "num_engines",
+          "value": "ADF_C62X_MAX_ACCELENGINES"
+        },
+        {
+          "line": 347,
+          "field": "tx_rx_gap",
+          "value": "ADF_C62X_RX_RINGS_OFFSET"
+        },
+        {
+          "line": 348,
+          "field": "tx_rings_mask",
+          "value": "ADF_C62X_TX_RINGS_MASK"
+        },
+        {
+          "line": 349,
+          "field": "alloc_irq",
+          "value": "adf_isr_resource_alloc"
+        },
+        {
+          "line": 350,
+          "field": "free_irq",
+          "value": "adf_isr_resource_free"
+        },
+        {
+          "line": 351,
+          "field": "enable_error_correction",
+          "value": "adf_enable_error_correction"
+        },
+        {
+          "line": 352,
+          "field": "print_err_registers",
+          "value": "adf_print_err_registers"
+        },
+        {
+          "line": 353,
+          "field": "get_accel_mask",
+          "value": "get_accel_mask"
+        },
+        {
+          "line": 354,
+          "field": "get_ae_mask",
+          "value": "get_ae_mask"
+        },
+        {
+          "line": 355,
+          "field": "get_num_accels",
+          "value": "get_num_accels"
+        },
+        {
+          "line": 356,
+          "field": "get_num_aes",
+          "value": "get_num_aes"
+        },
+        {
+          "line": 357,
+          "field": "get_sram_bar_id",
+          "value": "get_sram_bar_id"
+        },
+        {
+          "line": 358,
+          "field": "get_etr_bar_id",
+          "value": "get_etr_bar_id"
+        },
+        {
+          "line": 359,
+          "field": "get_misc_bar_id",
+          "value": "get_misc_bar_id"
+        },
+        {
+          "line": 360,
+          "field": "get_arb_info",
+          "value": "get_arb_info"
+        },
+        {
+          "line": 361,
+          "field": "get_admin_info",
+          "value": "get_admin_info"
+        },
+        {
+          "line": 362,
+          "field": "get_errsou_offset",
+          "value": "get_errsou_offset"
+        },
+        {
+          "line": 363,
+          "field": "get_clock_speed",
+          "value": "get_clock_speed"
+        },
+        {
+          "line": 364,
+          "field": "get_sku",
+          "value": "get_sku"
+        },
+        {
+          "line": 365,
+          "field": "heartbeat_ctr_num",
+          "value": "ADF_NUM_HB_CNT_PER_AE"
+        },
+        {
+          "line": 366,
+          "field": "fw_name",
+          "value": "ADF_C62X_FW"
+        },
+        {
+          "line": 367,
+          "field": "fw_mmp_name",
+          "value": "ADF_C62X_MMP"
+        },
+        {
+          "line": 368,
+          "field": "init_admin_comms",
+          "value": "adf_init_admin_comms"
+        },
+        {
+          "line": 369,
+          "field": "exit_admin_comms",
+          "value": "adf_exit_admin_comms"
+        },
+        {
+          "line": 370,
+          "field": "disable_iov",
+          "value": "adf_disable_sriov"
+        },
+        {
+          "line": 371,
+          "field": "send_admin_init",
+          "value": "adf_send_admin_init"
+        },
+        {
+          "line": 372,
+          "field": "init_arb",
+          "value": "adf_init_gen2_arb"
+        },
+        {
+          "line": 373,
+          "field": "exit_arb",
+          "value": "adf_exit_arb"
+        },
+        {
+          "line": 374,
+          "field": "get_arb_mapping",
+          "value": "adf_get_arbiter_mapping"
+        },
+        {
+          "line": 375,
+          "field": "enable_ints",
+          "value": "adf_enable_ints"
+        },
+        {
+          "line": 376,
+          "field": "set_ssm_wdtimer",
+          "value": "adf_set_ssm_wdtimer"
+        },
+        {
+          "line": 377,
+          "field": "check_slice_hang",
+          "value": "adf_check_slice_hang"
+        },
+        {
+          "line": 378,
+          "field": "restore_device",
+          "value": "adf_dev_restore"
+        },
+        {
+          "line": 379,
+          "field": "reset_device",
+          "value": "adf_reset_flr"
+        },
+        {
+          "line": 380,
+          "field": "get_objs_num",
+          "value": "get_objs_num"
+        },
+        {
+          "line": 381,
+          "field": "get_obj_name",
+          "value": "get_obj_name"
+        },
+        {
+          "line": 382,
+          "field": "get_obj_cfg_ae_mask",
+          "value": "get_obj_cfg_ae_mask"
+        },
+        {
+          "line": 383,
+          "field": "clock_frequency",
+          "value": "ADF_C62X_AE_FREQ"
+        },
+        {
+          "line": 384,
+          "field": "measure_clock",
+          "value": "measure_clock"
+        },
+        {
+          "line": 385,
+          "field": "get_ae_clock",
+          "value": "get_ae_clock"
+        },
+        {
+          "line": 386,
+          "field": "get_accel_cap",
+          "value": "c62x_get_hw_cap"
+        },
+        {
+          "line": 387,
+          "field": "reset_device",
+          "value": "adf_reset_flr"
+        },
+        {
+          "line": 388,
+          "field": "extended_dc_capabilities",
+          "value": "0"
+        },
+        {
+          "line": 389,
+          "field": "get_storage_enabled",
+          "value": "get_storage_enabled"
+        },
+        {
+          "line": 390,
+          "field": "query_storage_cap",
+          "value": "1"
+        },
+        {
+          "line": 391,
+          "field": "get_heartbeat_status",
+          "value": "adf_get_heartbeat_status"
+        },
+        {
+          "line": 392,
+          "field": "get_ae_clock",
+          "value": "get_ae_clock"
+        },
+        {
+          "line": 393,
+          "field": "storage_enable",
+          "value": "0"
+        },
+        {
+          "line": 394,
+          "field": "get_fw_image_type",
+          "value": "adf_cfg_get_fw_image_type"
+        },
+        {
+          "line": 395,
+          "field": "config_device",
+          "value": "adf_config_device"
+        },
+        {
+          "line": 396,
+          "field": "get_ring_to_svc_map",
+          "value": "adf_cfg_get_services_enabled"
+        },
+        {
+          "line": 397,
+          "field": "set_asym_rings_mask",
+          "value": "adf_cfg_set_asym_rings_mask"
+        },
+        {
+          "line": 398,
+          "field": "ring_to_svc_map",
+          "value": "ADF_DEFAULT_RING_TO_SRV_MAP"
+        },
+        {
+          "line": 399,
+          "field": "pre_reset",
+          "value": "adf_dev_pre_reset"
+        },
+        {
+          "line": 400,
+          "field": "post_reset",
+          "value": "adf_dev_post_reset"
+        },
+        {
+          "line": 410,
+          "field": "arb_map",
+          "value": "NULL"
+        }
+      ]
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_gen2_hw_data.c",
+      "sha256": "62a3fb721709a44a1134dad84aa1c22692301cfa6e82bf6c5d709a5e86a5fabd",
+      "hardware_assignments": [
+        {
+          "line": 136,
+          "field": "arb_enable_mask",
+          "value": "0xFF"
+        },
+        {
+          "line": 138,
+          "field": "csr_addr_offset",
+          "value": "ADF_RING_CSR_ADDR_OFFSET"
+        },
+        {
+          "line": 139,
+          "field": "ring_bundle_size",
+          "value": "ADF_RING_BUNDLE_SIZE"
+        },
+        {
+          "line": 140,
+          "field": "num_rings_per_int_srcsel",
+          "value": "ADF_RINGS_PER_INT_SRCSEL"
+        },
+        {
+          "line": 142,
+          "field": "build_csr_ring_base_addr",
+          "value": "build_csr_ring_base_addr"
+        },
+        {
+          "line": 143,
+          "field": "read_csr_ring_head",
+          "value": "read_csr_ring_head"
+        },
+        {
+          "line": 144,
+          "field": "write_csr_ring_head",
+          "value": "write_csr_ring_head"
+        },
+        {
+          "line": 145,
+          "field": "read_csr_ring_tail",
+          "value": "read_csr_ring_tail"
+        },
+        {
+          "line": 146,
+          "field": "write_csr_ring_tail",
+          "value": "write_csr_ring_tail"
+        },
+        {
+          "line": 147,
+          "field": "read_csr_e_stat",
+          "value": "read_csr_e_stat"
+        },
+        {
+          "line": 148,
+          "field": "write_csr_ring_config",
+          "value": "write_csr_ring_config"
+        },
+        {
+          "line": 149,
+          "field": "read_csr_ring_base",
+          "value": "read_csr_ring_base"
+        },
+        {
+          "line": 150,
+          "field": "write_csr_ring_base",
+          "value": "write_csr_ring_base"
+        },
+        {
+          "line": 151,
+          "field": "write_csr_int_flag",
+          "value": "write_csr_int_flag"
+        },
+        {
+          "line": 152,
+          "field": "write_csr_int_srcsel",
+          "value": "write_csr_int_srcsel"
+        },
+        {
+          "line": 153,
+          "field": "write_csr_int_col_en",
+          "value": "write_csr_int_col_en"
+        },
+        {
+          "line": 154,
+          "field": "write_csr_int_col_ctl",
+          "value": "write_csr_int_col_ctl"
+        },
+        {
+          "line": 155,
+          "field": "write_csr_int_flag_and_col",
+          "value": "write_csr_int_flag_and_col"
+        },
+        {
+          "line": 156,
+          "field": "read_csr_ring_srv_arb_en",
+          "value": "read_csr_ring_srv_arb_en"
+        },
+        {
+          "line": 157,
+          "field": "write_csr_ring_srv_arb_en",
+          "value": "write_csr_ring_srv_arb_en"
+        },
+        {
+          "line": 158,
+          "field": "get_int_col_ctl_enable_mask",
+          "value": "get_int_col_ctl_enable_mask"
+        },
+        {
+          "line": 159,
+          "field": "get_src_sel_mask",
+          "value": "get_src_sel_mask"
+        }
+      ]
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_transport.c",
+      "sha256": "0b1839d8e27728dbbf1299473596d5585cc811bc80e6dbd392a6789fd060be2b"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_isr.c",
+      "sha256": "3610f36472bc851adad3c21121867fb563f51ebf1482b6a763ae791ce8755bc9"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_cfg_section.c",
+      "sha256": "3adcc1eba442fc06b57e0286fbc4bb140b8f47044b742e847b9d6e9602e230d3"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_hw_arbiter.c",
+      "sha256": "8fe7c6d6769656ad08f8761d7d8128407eefdd54c6f19807a90f8c02f42c258b"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_freebsd_admin.c",
+      "sha256": "4c1f044e91c5c028a32399811a545859fd5d4d16ffe17e06b01a5b9722d13db1"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_clock.c",
+      "sha256": "323b257c162af5a0f22ada8abb5611c096db6ef262c23393ba4e69b85d51a227"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_heartbeat.c",
+      "sha256": "9a72f3a51124262c46d20ed158ae72bbb745d634cebfced28898fadce3ffcad4"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_aer.c",
+      "sha256": "e44349d2f9cc7611e7f84b3ccb584bace9f636b8f44dd3a4bc8866a656d8909b"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_dev_err.c",
+      "sha256": "47196852b87c76acb9447a1a087aaab946e0e08571e1b5abb3290883750fa36f"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/adf_accel_engine.c",
+      "sha256": "0683452b6382667370518cd0c7513f76be376f2c461b6517613cd2526c7ae2eb"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/qat_hal.c",
+      "sha256": "3445b0fe222b3a9f1f4911e673dc5291d69d6e55168fa5adb5e7bc34310ef506"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/qat_uclo.c",
+      "sha256": "a36b30641124077bc5edbe773e4ecdb5f836c626c98256dd0cd42963bffee941"
+    },
+    {
+      "path": "sys/dev/qat/qat_common/qat_freebsd.c",
+      "sha256": "cd2dfa78f7666d73fabb14cb7b39603aba1584d3f2f5c73beeaeffb1471cffd0"
+    },
+    {
+      "path": "sys/dev/qat/include/adf_gen2_pfvf.h",
+      "sha256": "b15661f45073450cfc84375ca3d542f22e3513955b2fab57538ffe9907be7833"
+    },
+    {
+      "path": "sys/dev/qat/include/common/adf_common_drv.h",
+      "sha256": "f28466dbebb649af9eaa7099fc4ef84ad5a74809a4bf07d28f00467bc7ed4da5"
+    },
+    {
+      "path": "sys/dev/qat/include/common/adf_transport_access_macros.h",
+      "sha256": "9503a7991fe81dca1d9e4b56e818c243a2bae937d7bea0db9c7ffc4ade15696d"
+    },
+    {
+      "path": "sys/modules/qat/qat_common/Makefile",
+      "sha256": "cd3313df071b70e2d4cfb1357135aea825ba37e780daf0ceb53fb476ee23f887"
+    }
+  ]
+}
